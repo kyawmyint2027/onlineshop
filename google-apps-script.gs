@@ -102,7 +102,8 @@ function doPost(e) {
     if (d.action === "order") return json(placeOrder(d));
     if (d.action === "slip") return json(saveSlip(d));
     if (d.action === "reserve") {
-      sheet("Reservations").appendRow([new Date(), d.name, "'" + d.phone, d.date, d.time, d.guests, d.note || ""]);
+      const rs = sheet("Reservations");
+      rs.getRange(firstEmptyRow(rs, 1), 1, 1, 7).setValues([[new Date(), d.name, "'" + d.phone, d.date, d.time, d.guests, d.note || ""]]);
       MailApp.sendEmail(ownerMail(), "📅 ကြိုတင်မှာယူမှုအသစ် - " + d.name, `${d.name} (${d.phone})\n${d.date} ${d.time} · ${d.guests} ယောက်\n${d.note || ""}`);
       return json({ ok: true });
     }
@@ -130,9 +131,13 @@ function placeOrder(d) {
   const id = "SM" + Utilities.formatDate(new Date(), "Asia/Seoul", "MMddHHmmss");
   const text = d.items.map(i => `${i.name} x${i.qty}`).join("\n");
   const o = sheet("Orders");
-  o.appendRow([new Date(), id, d.table, text, d.total, d.note || "", "new", "", false]);
-  o.getRange(o.getLastRow(), 9).insertCheckboxes();
-  o.getRange(o.getLastRow(), 1, 1, 9).setBackground("#fff4d6");
+  // The confirmed column already holds checkboxes (FALSE) far down, so
+  // appendRow would add the order below row 1000. Use the first row whose
+  // order_id is empty instead.
+  const r = firstEmptyRow(o, 2);
+  o.getRange(r, 1, 1, 9).setValues([[new Date(), id, d.table, text, d.total, d.note || "", "new", "", false]]);
+  o.getRange(r, 9).insertCheckboxes();
+  o.getRange(r, 1, 1, 9).setBackground("#fff4d6");
   MailApp.sendEmail(ownerMail(), `🍜 Order အသစ် ${id} — ခုံ ${d.table}`, `${text}\n\nစုစုပေါင်း: ${d.total}\n${d.note || ""}`);
   return { ok: true, orderId: id };
 }
@@ -172,4 +177,12 @@ function onEdit(e) {
   const on = e.range.getValue() === true;
   sh.getRange(e.range.getRow(), 7).setValue(on ? "✅ confirmed" : "💰 slip received");
   sh.getRange(e.range.getRow(), 1, 1, 9).setBackground(on ? "#d9f2dd" : "#ffd6d6");
+}
+
+
+/** First row (after the header) whose given column is empty. */
+function firstEmptyRow(sh, col) {
+  const vals = sh.getRange(2, col, Math.max(sh.getMaxRows() - 1, 1), 1).getValues();
+  for (let i = 0; i < vals.length; i++) if (vals[i][0] === "" || vals[i][0] === null) return i + 2;
+  return sh.getMaxRows() + 1;
 }
