@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Myanmar restaurant demo website in Myanmar, Korean and English.">
+<title>ရွှေမြန်မာ စားသောက်ဆိုင် | Shwe Myanmar Restaurant</title>
+<style>
+:root{--ink:#211b16;--muted:#6d6258;--cream:#fffaf2;--paper:#fff;--red:#9d2e24;--gold:#d6a84f;--line:#eadfce;--green:#345b43}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Myanmar","Noto Sans KR",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#fffaf2ed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0}.brand{font-weight:900;font-size:1.12rem;letter-spacing:.02em;color:var(--red)}.brand small{display:block;font-size:.68rem;color:var(--muted);font-weight:600;letter-spacing:.12em}
+nav{display:flex;gap:20px;font-size:.9rem;color:#4e4339}.navright{display:flex;align-items:center;gap:10px}.languageSelect{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 34px 9px 12px;color:var(--ink);font:700 .9rem system-ui,-apple-system,"Noto Sans Myanmar","Noto Sans KR",sans-serif;cursor:pointer;max-width:100%;}.menuBtn{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:7px 10px}
+.hero{padding:65px 0 56px;background:radial-gradient(circle at 85% 20%,#f1dfbd 0,transparent 28%),linear-gradient(120deg,#fff6e8,#f8ead6)}
+.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.eyebrow{color:var(--red);font-size:.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hero h1{font-family:Georgia,serif;font-size:clamp(2.5rem,5vw,4.7rem);line-height:1.08;margin:13px 0 18px;letter-spacing:-.04em}.hero p{max-width:560px;color:var(--muted);font-size:1.06rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-flex;justify-content:center;align-items:center;padding:12px 19px;border-radius:7px;font-weight:800;border:1px solid var(--red);background:var(--red);color:white}.btn.alt{background:transparent;color:var(--red)}.heroPhoto{min-height:360px;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px #55391d25;position:relative;background:#dfc6a1}.heroPhoto img{width:100%;height:100%;min-height:360px;object-fit:cover;display:block}.photoTag{position:absolute;bottom:18px;left:18px;background:#fffaf0ed;padding:10px 15px;border-radius:8px;font-weight:800}
+section{padding:70px 0}.sectionHead{text-align:center;max-width:650px;margin:0 auto 34px}.sectionHead .eyebrow{margin-bottom:7px}.sectionHead h2{font-family:Georgia,serif;font-size:clamp(2rem,3.5vw,3rem);margin:0 0 9px}.sectionHead p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden}.card img{width:100%;height:205px;object-fit:cover;display:block;background:#eadfce}.cardBody{padding:18px}.card h3{margin:0 0 5px;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.92rem}.tag{display:inline-block;margin-top:12px;color:var(--red);font-size:.78rem;font-weight:800;background:#f8eee2;padding:4px 9px;border-radius:99px}
+.about{background:#f4eadb}.aboutGrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:center}.aboutGrid img{width:100%;height:350px;object-fit:cover;border-radius:14px}.aboutText h2{font:700 clamp(2rem,3vw,2.8rem)/1.15 Georgia,serif;margin:10px 0 16px}.aboutText p{color:var(--muted)}
+.infoGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.infoBox{background:#fff;border:1px solid var(--line);border-radius:13px;padding:24px}.infoBox h3{margin:0 0 12px;color:var(--red)}.infoBox p{margin:6px 0;color:var(--muted)}
+.cta{background:var(--green);color:#fff;text-align:center;padding:58px 0}.cta p{color:#e6eee7}.cta .btn{background:var(--gold);border-color:var(--gold);color:#211b16}.cta .btn.alt{background:transparent;color:white;border-color:#ffffff88}
+footer{background:#211b16;color:#f8eee2;padding:28px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot small{color:#c7b9a8}
+.note{background:#fff4d9;border:1px solid #ead49e;border-radius:9px;padding:12px 15px;color:#6b5121;font-size:.85rem;margin:25px auto 0;max-width:900px}
+@media(max-width:800px){nav{display:none}.menuBtn{display:block}.hero{padding:42px 0}.heroGrid,.aboutGrid{grid-template-columns:1fr}.heroPhoto,.heroPhoto img{min-height:260px}.cards{grid-template-columns:1fr 1fr}.infoGrid{grid-template-columns:1fr}}
+@media(max-width:540px){.cards{grid-template-columns:1fr}.nav{flex-wrap:wrap}.brand{font-size:1rem}.hero h1{font-size:2.7rem}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#">ရွှေမြန်မာ <small>SHWE MYANMAR RESTAURANT</small></a>
+  <nav><a href="#menu" data-i="navMenu">မီနူး</a><a href="#about" data-i="navAbout">ဆိုင်အကြောင်း</a><a href="#visit" data-i="navVisit">တည်နေရာ</a></nav>
+  <div class="navright">
+   <label class="languageWrap">
+    <span class="srOnly" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Choose language</span>
+    <select class="languageSelect" id="languageSelect" aria-label="Choose language">
+     <option value="my">🌐 မြန်မာ</option>
+     <option value="en">🌐 English</option>
+     <option value="ko">🌐 한국어</option>
+    </select>
+   </label>
+   <button class="menuBtn" onclick="document.querySelector('#menu').scrollIntoView()">☰</button>
+  </div>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap heroGrid">
+  <div>
+   <div class="eyebrow" data-i="eyebrow">AUTHENTIC MYANMAR FOOD</div>
+   <h1 data-i="heroTitle">မြန်မာ့အရသာစစ်စစ်<br>နွေးထွေးစွာ ကြိုဆိုပါတယ်။</h1>
+   <p data-i="heroDesc">အိမ်အရသာကို သတိရစေမယ့် မြန်မာ့ရိုးရာဟင်းလျာများကို သန့်ရှင်းလတ်ဆတ်စွာ ပြင်ဆင်ပေးနေပါတယ်။</p>
+   <div class="actions"><a class="btn" href="#menu" data-i="viewMenu">မီနူးကြည့်ရန်</a><a class="btn alt" href="#visit" data-i="contactUs">ဆက်သွယ်ရန်</a></div>
+  </div>
+  <div class="heroPhoto">
+   <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85" alt="Myanmar-style food spread">
+   <div class="photoTag" data-i="heroTag">ရိုးရာအရသာ • နွေးထွေးသောဝန်ဆောင်မှု</div>
+  </div>
+ </div>
+</section>
+<section id="menu">
+ <div class="wrap">
+  <div class="sectionHead"><div class="eyebrow" data-i="menuEyebrow">OUR MENU</div><h2 data-i="menuTitle">အကြိုက်ဆုံး ဟင်းလျာများ</h2><p data-i="menuDesc">အောက်ပါမီနူးများသည် ဒီဇိုင်းနမူနာအတွက်သာ ဖြစ်ပါတယ်။ ဆိုင်ရဲ့ တကယ့်မီနူးနဲ့ ဈေးနှုန်းများကို အစားထိုးထည့်သွင်းပါ။</p></div>
+  <div class="cards">
+   <article class="card"><img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=900&q=80" alt="Noodle soup"><div class="cardBody"><h3 data-i="dish1">မုန့်ဟင်းခါး</h3><p data-i="dish1desc">မြန်မာ့ရိုးရာ ငါးဟင်းရည်ခေါက်ဆွဲ</p><span class="tag" data-i="priceAsk">ဈေးနှုန်း စုံစမ်းရန်</span></div></article>
+   <article class="card"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80" alt="Fresh salad"><div class="cardBody"><h3 data-i="dish2">လက်ဖက်သုပ်</h3><p data-i="dish2desc">လက်ဖက်၊ ပဲကြော်နှင့် အရသာစုံသုပ်</p><span class="tag" data-i="priceAsk">ဈေးနှုန်း စုံစမ်းရန်</span></div></article>
+   <article class="card"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80" alt="Rice meal"><div class="cardBody"><h3 data-i="dish3">မြန်မာထမင်းဟင်း</h3><p data-i="dish3desc">နေ့စဉ်ဟင်းလျာများနှင့် ထမင်း</p><span class="tag" data-i="priceAsk">ဈေးနှုန်း စုံစမ်းရန်</span></div></article>
+  </div>
+  <div class="note" data-i="demoNote">သတိပြုရန် - ဤသည် Demo Website ဖြစ်သည်။ အစားအသောက်ပုံများသည် နမူနာပုံများဖြစ်ပြီး ဆိုင်၏ တကယ့်ပုံများ၊ မီနူးနှင့် ဈေးနှုန်းများဖြင့် အစားထိုးပါ။</div>
+ </div>
+</section>
+<section class="about" id="about">
+ <div class="wrap aboutGrid">
+  <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=85" alt="Restaurant dining atmosphere">
+  <div class="aboutText"><div class="eyebrow" data-i="aboutEyebrow">OUR STORY</div><h2 data-i="aboutTitle">အိမ်နဲ့ဝေးတဲ့နေရာမှာ အိမ်အရသာ</h2><p data-i="aboutDesc">ကျွန်ုပ်တို့၏ စားသောက်ဆိုင်သည် မြန်မာ့ရိုးရာအရသာနှင့် ဧည့်ဝတ်ကျေပွန်မှုကို မျှဝေပေးရန် ရည်ရွယ်ထားသော နမူနာလုပ်ငန်းတစ်ခုဖြစ်ပါသည်။ ဤနေရာတွင် ဆိုင်၏ တကယ့်သမိုင်းကြောင်း၊ ချက်ပြုတ်မှုအကြောင်းနှင့် ထူးခြားချက်များကို ရေးသားနိုင်ပါသည်။</p><a class="btn alt" href="#visit" data-i="findUs">လာရောက်လည်ပတ်ရန်</a></div>
+ </div>
+</section>
+<section id="visit">
+ <div class="wrap">
+  <div class="sectionHead"><div class="eyebrow" data-i="visitEyebrow">FIND US</div><h2 data-i="visitTitle">လာရောက်လည်ပတ်ပါ</h2><p data-i="visitDesc">ဆိုင်တည်နေရာနှင့် ဆက်သွယ်ရန် အချက်အလက်များကို ဤနေရာတွင် ထည့်သွင်းပါ။</p></div>
+  <div class="infoGrid">
+   <div class="infoBox"><h3 data-i="contactTitle">ဆက်သွယ်ရန်</h3><p><strong data-i="addressLabel">လိပ်စာ:</strong> [ဆိုင်လိပ်စာ ထည့်ရန်]</p><p><strong data-i="phoneLabel">ဖုန်း:</strong> [ဖုန်းနံပါတ် ထည့်ရန်]</p><p><strong data-i="hoursLabel">ဖွင့်ချိန်:</strong> [ဖွင့်ချိန် ထည့်ရန်]</p></div>
+   <div class="infoBox"><h3 data-i="orderTitle">အော်ဒါ စုံစမ်းရန်</h3><p data-i="orderDesc">အော်ဒါ၊ မီနူးနှင့် စားပွဲကြိုတင်မှာယူမှုအတွက် ဖုန်း သို့မဟုတ် KakaoTalk မှ ဆက်သွယ်နိုင်ပါတယ်။</p><div class="actions"><a class="btn" href="tel:+820000000000" data-i="callBtn">ဖုန်းခေါ်ရန်</a><a class="btn alt" href="https://pf.kakao.com/" target="_blank" rel="noopener" data-i="kakaoBtn">KakaoTalk</a></div></div>
+  </div>
+ </div>
+</section>
+<section class="cta">
+ <div class="wrap"><div class="eyebrow" style="color:#f0c96f" data-i="ctaEyebrow">WE LOOK FORWARD TO SEEING YOU</div><h2 data-i="ctaTitle">မြန်မာ့အရသာကို အတူခံစားကြရအောင်</h2><p data-i="ctaDesc">မီနူးနှင့် အော်ဒါအကြောင်း သိလိုပါက ကျွန်ုပ်တို့ကို ဆက်သွယ်ပါ။</p><a class="btn" href="tel:+820000000000" data-i="ctaBtn">ယခုပဲ ဆက်သွယ်ရန်</a></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><strong>ရွှေမြန်မာ | SHWE MYANMAR</strong><br><small data-i="footerText">မြန်မာ့ရိုးရာအရသာကို မျှဝေခြင်း</small></div><small>© <span id="year"></span> Shwe Myanmar Restaurant — Demo Template</small></div></footer>
+<script>
+const translations={
+my:{
+navMenu:"မီနူး",navAbout:"ဆိုင်အကြောင်း",navVisit:"တည်နေရာ",eyebrow:"AUTHENTIC MYANMAR FOOD",
+heroTitle:"မြန်မာ့အရသာစစ်စစ်<br>နွေးထွေးစွာ ကြိုဆိုပါတယ်။",heroDesc:"အိမ်အရသာကို သတိရစေမယ့် မြန်မာ့ရိုးရာဟင်းလျာများကို သန့်ရှင်းလတ်ဆတ်စွာ ပြင်ဆင်ပေးနေပါတယ်။",viewMenu:"မီနူးကြည့်ရန်",contactUs:"ဆက်သွယ်ရန်",heroTag:"ရိုးရာအရသာ • နွေးထွေးသောဝန်ဆောင်မှု",
+menuEyebrow:"OUR MENU",menuTitle:"အကြိုက်ဆုံး ဟင်းလျာများ",menuDesc:"အောက်ပါမီနူးများသည် ဒီဇိုင်းနမူနာအတွက်သာ ဖြစ်ပါတယ်။ ဆိုင်ရဲ့ တကယ့်မီနူးနဲ့ ဈေးနှုန်းများကို အစားထိုးထည့်သွင်းပါ။",dish1:"မုန့်ဟင်းခါး",dish1desc:"မြန်မာ့ရိုးရာ ငါးဟင်းရည်ခေါက်ဆွဲ",dish2:"လက်ဖက်သုပ်",dish2desc:"လက်ဖက်၊ ပဲကြော်နှင့် အရသာစုံသုပ်",dish3:"မြန်မာထမင်းဟင်း",dish3desc:"နေ့စဉ်ဟင်းလျာများနှင့် ထမင်း",priceAsk:"ဈေးနှုန်း စုံစမ်းရန်",demoNote:"သတိပြုရန် - ဤသည် Demo Website ဖြစ်သည်။ အစားအသောက်ပုံများသည် နမူနာပုံများဖြစ်ပြီး ဆိုင်၏ တကယ့်ပုံများ၊ မီနူးနှင့် ဈေးနှုန်းများဖြင့် အစားထိုးပါ။",
+aboutEyebrow:"OUR STORY",aboutTitle:"အိမ်နဲ့ဝေးတဲ့နေရာမှာ အိမ်အရသာ",aboutDesc:"ကျွန်ုပ်တို့၏ စားသောက်ဆိုင်သည် မြန်မာ့ရိုးရာအရသာနှင့် ဧည့်ဝတ်ကျေပွန်မှုကို မျှဝေပေးရန် ရည်ရွယ်ထားသော နမူနာလုပ်ငန်းတစ်ခုဖြစ်ပါသည်။ ဤနေရာတွင် ဆိုင်၏ တကယ့်သမိုင်းကြောင်း၊ ချက်ပြုတ်မှုအကြောင်းနှင့် ထူးခြားချက်များကို ရေးသားနိုင်ပါသည်။",findUs:"လာရောက်လည်ပတ်ရန်",
+visitEyebrow:"FIND US",visitTitle:"လာရောက်လည်ပတ်ပါ",visitDesc:"ဆိုင်တည်နေရာနှင့် ဆက်သွယ်ရန် အချက်အလက်များကို ဤနေရာတွင် ထည့်သွင်းပါ။",contactTitle:"ဆက်သွယ်ရန်",addressLabel:"လိပ်စာ:",phoneLabel:"ဖုန်း:",hoursLabel:"ဖွင့်ချိန်:",orderTitle:"အော်ဒါ စုံစမ်းရန်",orderDesc:"အော်ဒါ၊ မီနူးနှင့် စားပွဲကြိုတင်မှာယူမှုအတွက် ဖုန်း သို့မဟုတ် KakaoTalk မှ ဆက်သွယ်နိုင်ပါတယ်။",callBtn:"ဖုန်းခေါ်ရန်",kakaoBtn:"KakaoTalk",ctaEyebrow:"WE LOOK FORWARD TO SEEING YOU",ctaTitle:"မြန်မာ့အရသာကို အတူခံစားကြရအောင်",ctaDesc:"မီနူးနှင့် အော်ဒါအကြောင်း သိလိုပါက ကျွန်ုပ်တို့ကို ဆက်သွယ်ပါ။",ctaBtn:"ယခုပဲ ဆက်သွယ်ရန်",footerText:"မြန်မာ့ရိုးရာအရသာကို မျှဝေခြင်း"
+},
+ko:{
+navMenu:"메뉴",navAbout:"식당 소개",navVisit:"위치",eyebrow:"정통 미얀마 음식",
+heroTitle:"정통 미얀마의 맛을<br>따뜻하게 환영합니다.",heroDesc:"고향의 맛을 떠올리게 하는 미얀마 전통 요리를 정성껏 준비합니다.",viewMenu:"메뉴 보기",contactUs:"문의하기",heroTag:"전통의 맛 • 따뜻한 서비스",
+menuEyebrow:"OUR MENU",menuTitle:"추천 메뉴",menuDesc:"아래 메뉴는 디자인 예시입니다. 실제 메뉴와 가격으로 교체해 주세요.",dish1:"모힝가",dish1desc:"미얀마 전통 생선 국수",dish2:"러펫 똑",dish2desc:"발효 찻잎과 콩을 곁들인 샐러드",dish3:"미얀마 정식",dish3desc:"밥과 매일 준비하는 반찬",priceAsk:"가격 문의",demoNote:"안내: 이 웹사이트는 데모입니다. 음식 사진, 메뉴와 가격을 실제 매장 정보로 교체해 주세요.",
+aboutEyebrow:"OUR STORY",aboutTitle:"고향을 떠나도 고향의 맛",aboutDesc:"저희 식당은 미얀마 전통의 맛과 따뜻한 환대를 나누기 위한 예시 브랜드입니다. 이곳에 실제 식당의 역사와 요리 철학을 소개해 주세요.",findUs:"방문 안내",
+visitEyebrow:"FIND US",visitTitle:"매장 방문",visitDesc:"매장 주소와 연락처를 입력해 주세요.",contactTitle:"연락처",addressLabel:"주소:",phoneLabel:"전화:",hoursLabel:"영업시간:",orderTitle:"주문 및 문의",orderDesc:"주문, 메뉴 및 예약 문의는 전화 또는 카카오톡으로 연락해 주세요.",callBtn:"전화하기",kakaoBtn:"카카오톡",ctaEyebrow:"WE LOOK FORWARD TO SEEING YOU",ctaTitle:"미얀마의 맛을 함께 즐겨요",ctaDesc:"메뉴와 주문 문의는 언제든 연락해 주세요.",ctaBtn:"지금 문의하기",footerText:"미얀마 전통의 맛을 나눕니다"
+},
+en:{
+navMenu:"Menu",navAbout:"About",navVisit:"Location",eyebrow:"AUTHENTIC MYANMAR FOOD",
+heroTitle:"A taste of Myanmar,<br>a warm welcome.",heroDesc:"Enjoy traditional Myanmar dishes prepared with care, bringing the comfort of home to your table.",viewMenu:"View Menu",contactUs:"Contact Us",heroTag:"Traditional flavors • Warm hospitality",
+menuEyebrow:"OUR MENU",menuTitle:"Guest Favorites",menuDesc:"The menu below is a design sample. Replace it with the restaurant’s actual dishes and prices.",dish1:"Mohinga",dish1desc:"Traditional Myanmar fish noodle soup",dish2:"Tea Leaf Salad",dish2desc:"Fermented tea leaves with crunchy beans",dish3:"Myanmar Rice Set",dish3desc:"Rice served with daily side dishes",priceAsk:"Ask for price",demoNote:"Demo notice: Food photos are sample images. Replace them with the restaurant’s own photos, menu and prices.",
+aboutEyebrow:"OUR STORY",aboutTitle:"A taste of home, wherever you are",aboutDesc:"This is a sample restaurant profile celebrating Myanmar flavors and warm hospitality. Add the restaurant’s real story, cooking style and specialties here.",findUs:"Visit Us",
+visitEyebrow:"FIND US",visitTitle:"Come Visit Us",visitDesc:"Add the restaurant’s address and contact details below.",contactTitle:"Contact Details",addressLabel:"Address:",phoneLabel:"Phone:",hoursLabel:"Opening hours:",orderTitle:"Order & Enquiries",orderDesc:"For orders, menu questions and table reservations, contact us by phone or KakaoTalk.",callBtn:"Call Now",kakaoBtn:"KakaoTalk",ctaEyebrow:"WE LOOK FORWARD TO SEEING YOU",ctaTitle:"Let’s enjoy the flavors of Myanmar",ctaDesc:"Get in touch for menu and ordering enquiries.",ctaBtn:"Contact Us Now",footerText:"Sharing the flavors of Myanmar"
+}};
+function setLang(lang){
+ document.documentElement.lang=lang;
+ document.getElementById("languageSelect").value=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{const key=el.dataset.i;if(translations[lang][key])el.innerHTML=translations[lang][key]});
+}
+document.getElementById("languageSelect").addEventListener("change",e=>setLang(e.target.value));
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body></html>
