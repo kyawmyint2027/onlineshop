@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shwe Myanmar — Myanmar restaurant demo website in Myanmar, English and Korean.">
+<title>ရွှေမြန်မာ အစားအသောက်ဆိုင် | Shwe Myanmar Food Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="food">
+<div id="pre"><div class="em"><svg viewBox="0 0 100 100"><path d="M50 6 L58 30 L50 26 L42 30 Z M50 26 V44 M30 56 Q50 30 70 56 M22 70 Q50 40 78 70 M14 84 H86 M20 84 V70 M80 84 V70 M50 44 L64 56 L50 66 L36 56 Z"/></svg><b data-s="brand">ရွှေမြန်မာ</b><small data-s="brandEn">SHWE MYANMAR</small></div></div>
+<div id="pgx"><div class="pgxIn"><b>✦</b><span id="pgxL"></span></div></div>
+<div id="mnav"><button class="x" onclick="mnav.classList.remove('open')">×</button><a href="#menu" data-i="navMenu"></a><a href="#gallery" data-i="navGallery"></a><a href="#menu" onclick="mnav.classList.remove('open');openCart();return false" data-i="navOrder"></a><a class="oct solid caps" href="#reserve" style="font-size:.8rem"><span></span><em data-i="reserve"></em></a><div class="orn"><i>◆</i></div><a class="mfash" href="index.html" onclick="return goPage(event,'index.html','navHome')">← <span data-i="navHome"></span></a><a class="mfash" href="fashion.html" onclick="return goPage(event,'fashion.html','navFashion')">✦ <span data-i="navFashion"></span></a></div>
+<div id="lb"><button class="lbx" aria-label="Close" onclick="lbClose()">×</button><button class="lbn prev" aria-label="Previous" onclick="lbGo(-1)">‹</button><button class="lbn next" aria-label="Next" onclick="lbGo(1)">›</button><figure><img alt=""><figcaption><div class="lbc" id="lbcnt"></div><div class="orn"><i>◆</i></div><p id="lbcap"></p></figcaption></figure></div>
+<button id="totop" aria-label="Top" onclick="scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg>↑</button>
+<div id="notice"><span id="noticeTx"></span><button onclick="notice.remove()">×</button></div>
+<header id="hdr">
+ <div class="wrap nav">
+  <a class="homeBack" href="index.html" onclick="return goPage(event,'index.html','navHome')"><span>←</span><span class="hb" data-s="brand">ရွှေမြန်မာ</span></a>
+  <nav class="links caps" id="links">
+   <a href="#menu" data-i="navMenu"></a><a href="#gallery" data-i="navGallery"></a><a href="#menu" onclick="openCart();return false" data-i="navOrder"></a>
+  </nav>
+  <div class="right">
+   <select class="lang" id="lang" aria-label="Language"><option value="my">မြန်မာ</option><option value="en">English</option><option value="ko">한국어</option></select>
+   <a class="fashTab caps" href="fashion.html" onclick="return goPage(event,'fashion.html','navFashion')"><i>✦</i><em data-i="navFashion"></em></a>
+   <a class="oct caps" href="#reserve"><span></span><em data-i="reserve"></em></a>
+   <button class="burger" aria-label="Menu" onclick="mnav.classList.add('open')">☰</button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <div class="slide on" style="background-image:url(img/shannoodle.webp)"></div>
+ <div class="slide" style="background-image:url(img/porkcurry.webp)"></div>
+ <div class="slide" style="background-image:url(https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=80)"></div>
+ <div class="frame"></div><div class="side caps">EST. 2026 · AUTHENTIC MYANMAR KITCHEN</div><div class="count"><b id="cnum">01</b> / 03</div>
+ <div class="dots" id="dots"><b class="on"></b><b></b><b></b></div>
+ <a class="scroll caps" href="#journey">SCROLL</a>
+</section>
+
+<div class="marq"><div class="tr" id="marq"></div></div>
+
+<section class="bg2">
+ <div class="wrap split">
+  <div class="pic rv"><img src="img/chickencurry.webp" alt=""><div class="badge"><b data-i="badge1"></b><span data-i="badge1s"></span></div></div>
+  <div class="rv d1"><span class="eyebrow caps" data-i="foodEyebrow"></span><h2 data-i="foodTitle"></h2><div class="orn left"><i>◆</i></div><p class="lead" data-i="foodDesc"></p><p style="margin-top:34px"><a class="oct caps" href="#menu"><span></span><em data-i="viewMenu"></em></a></p></div>
+ </div>
+ <div class="wrap split rev" style="margin-top:120px">
+  <div class="pic rv"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80" alt=""><div class="badge"><b data-i="badge2"></b><span data-i="badge2s"></span></div></div>
+  <div class="rv d1"><span class="eyebrow caps" data-i="spaceEyebrow"></span><h2 data-i="spaceTitle"></h2><div class="orn left"><i>◆</i></div><p class="lead" data-i="spaceDesc"></p><p style="margin-top:34px"><a class="oct caps" href="#reserve"><span></span><em data-i="reserve"></em></a></p></div>
+ </div>
+</section>
+
+<div class="pband"><div class="bgi" style="background-image:url(img/nangyi.webp)"></div>
+ <div class="in rv"><span class="eyebrow caps" data-i="pb1E"></span><h2 data-i="pb1T"></h2><div class="orn"><i>◆</i></div><p data-i="pb1D"></p><div class="acts"><a class="oct solid caps big" href="#menu"><span></span><em data-i="viewMenu"></em></a><a class="oct caps big" href="#reserve"><span></span><em data-i="reserve"></em></a></div></div></div>
+
+<section class="border">
+ <div class="wrap">
+  <div class="center rv"><span class="eyebrow caps" data-i="sigEyebrow"></span><h2 data-i="sigTitle"></h2><div class="orn"><i>◆</i></div></div>
+  <div class="sig" id="sig"></div>
+ </div>
+</section>
+
+<section id="menu" class="bg2">
+ <div class="wrap">
+  <div class="center rv"><span class="eyebrow caps" data-i="menuEyebrow"></span><h2 data-i="menuTitle"></h2><div class="orn"><i>◆</i></div><p class="lead" data-i="menuDesc"></p></div>
+  <div class="center"><span class="live" id="live"><i></i><span></span></span></div>
+  <div class="vtog" id="vtog"><button data-v="book" data-i="viewBook"></button><button data-v="list" data-i="viewList"></button></div>
+  <div id="bookArea">
+   <div class="btabs" id="btabs"></div>
+   <div class="bookShell">
+    <button class="bside p" id="bprev2" aria-label="Previous page" onclick="flipTo(bp-1)">‹</button>
+    <div id="book" aria-live="polite"></div>
+    <button class="bside n" id="bnext2" aria-label="Next page" onclick="flipTo(bp+1)">›</button>
+   </div>
+   <div class="bnav"><button id="bprev" aria-label="Previous page" onclick="flipTo(bp-1)">←</button><span id="bpn"></span><button id="bnext" aria-label="Next page" onclick="flipTo(bp+1)">→</button></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="mlist" id="mlist"></div>
+  <div class="note" data-i="demoNote"></div>
+ </div>
+</section>
+
+<div class="band"><div class="wrap rv"><q data-i="quote"></q><cite class="caps" data-i="quoteBy"></cite></div></div>
+
+<div class="pband"><div class="bgi" style="background-image:url(img/milktea.webp)"></div>
+ <div class="in rv"><span class="eyebrow caps" data-i="pb2E"></span><h2 data-i="pb2T"></h2><div class="orn"><i>◆</i></div><p data-i="pb2D"></p></div></div>
+
+<section id="gallery">
+ <div class="wrap">
+  <div class="center rv"><span class="eyebrow caps" data-i="galEyebrow"></span><h2 data-i="galTitle"></h2><div class="orn"><i>◆</i></div></div>
+  <div class="gal rv d1">
+   <a href="#menu"><img loading="lazy" src="img/nangyi.webp" alt=""></a>
+   <a href="#menu"><img loading="lazy" src="img/jelly.webp" alt=""></a>
+   <a href="#menu"><img loading="lazy" src="img/montletsaung.webp" alt=""></a>
+   <a href="#menu"><img loading="lazy" src="img/fritters.webp" alt=""></a>
+   <a href="#menu"><img loading="lazy" src="img/montletsaung2.webp" alt=""></a>
+   <a href="#menu"><img loading="lazy" src="img/porkcurry.webp" alt=""></a>
+  </div>
+ </div>
+</section>
+
+<div class="tiles">
+ <a class="tile" href="#menu"><img loading="lazy" src="img/teaLeafSalad-sm.webp" alt=""><span class="oct caps"><span></span><em data-i="tileMenu"></em></span></a>
+ <a class="tile" href="#reserve"><img loading="lazy" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=70" alt=""><span class="oct caps"><span></span><em data-i="tileReserve"></em></span></a>
+ <a class="tile" href="javascript:openCart()"><img loading="lazy" src="img/fritters-sm.webp" alt=""><span class="oct caps"><span></span><em data-i="tileOrder"></em></span></a>
+</div>
+
+<section id="reserve" class="border">
+ <div class="wrap resv">
+  <div class="rv"><span class="eyebrow caps" data-i="resEyebrow"></span><h2 data-i="resTitle"></h2><div class="orn left"><i>◆</i></div><p class="lead" data-i="resDesc"></p>
+   <div class="info" style="margin-top:30px"><p><b>☎</b><span data-s="phone">+82 00-0000-0000</span></p><p id="freeLine" style="display:none"><b>◈</b><span id="freeTx"></span></p><p><b>◷</b><span data-i="resHours"></span></p><p><b>⌖</b><span data-i="address"></span></p></div></div>
+  <form class="rf rv d1" id="rf">
+   <label><span data-i="fName"></span><input required name="name"></label>
+   <label><span data-i="fPhone"></span><input required name="phone" type="tel"></label>
+   <label><span data-i="fDate"></span><input required name="date" type="date"></label>
+   <label><span data-i="fTime"></span><select name="time"><option>11:30</option><option>12:30</option><option>13:30</option><option>17:30</option><option selected>18:30</option><option>19:30</option><option>20:30</option></select></label>
+   <label class="full"><span><span data-i="rTable"></span> <span class="free" id="rfree"></span></span><div class="tables" id="rtables"></div><small class="rsel" id="rsel"></small><input type="hidden" name="table" id="rtable"></label>
+   <label class="full"><span data-i="fGuests"></span><select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10+</option></select></label>
+   <label class="full"><span data-i="fNote"></span><textarea name="note" rows="2"></textarea></label>
+   <button class="oct solid caps full" type="submit"><span></span><em data-i="fSubmit"></em></button>
+   <div class="ok" id="rok"></div>
+   <div class="rebox full" id="rebox" style="display:none"><p id="reinfo"></p>
+    <button type="button" class="oct caps" onclick="openEdit()"><span></span><em data-i="rEdit"></em></button>
+    <div class="redit" id="redit"><p class="lead" data-i="rEditTip"></p><div class="tables" id="etables"></div>
+     <div class="eacts"><button type="button" class="oct solid caps" id="esave" onclick="saveEdit()"><span></span><em data-i="rSave"></em></button><button type="button" class="oct caps" onclick="closeEdit()"><span></span><em data-i="rCancel"></em></button></div></div>
+    <div class="status" id="estat"></div></div>
+  </form>
+ </div>
+</section>
+
+<section id="faq" class="bg2">
+ <div class="wrap"><div class="center rv"><span class="eyebrow caps">FAQ</span><h2 data-i="faqTitle"></h2><div class="orn"><i>◆</i></div></div>
+  <div class="faq rv d1">
+   <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+   <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+   <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+   <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
+  </div></div>
+</section>
+</main>
+
+<footer id="visit">
+ <div class="wrap">
+  <div class="ftop"><a class="brand" href="#top"><b data-s="brand">ရွှေမြန်မာ</b><small data-s="brandEn">SHWE MYANMAR</small></a></div>
+  <div class="fgrid">
+   <div><h4 data-i="locTitle"></h4><div class="orn left"><i>◆</i></div><p data-i="address"></p><a class="flink caps" data-sh="mapUrl" href="https://maps.google.com/" target="_blank" rel="noopener">⌖ <span data-i="directions"></span> ↗</a></div>
+   <div><h4 data-i="followTitle"></h4><div class="orn left"><i>◆</i></div><a class="flink caps" data-sh="instagram" href="https://instagram.com/" target="_blank" rel="noopener">◎ Instagram ↗</a><a class="flink caps" data-sh="facebook" href="https://facebook.com/" target="_blank" rel="noopener">ⓕ Facebook ↗</a><a class="flink caps" data-sh="kakao" href="https://pf.kakao.com/" target="_blank" rel="noopener">💬 KakaoTalk ↗</a></div>
+   <div class="hours"><h4 data-i="hoursTitle"></h4><div class="orn left"><i>◆</i></div>
+    <div><span data-i="lunch"></span><b data-s="hours1">11:30 – 15:00</b></div><div><span data-i="dinner1"></span><b data-s="hours2">17:30 – 22:00</b></div><div><span data-i="dinner2"></span><b data-s="hours3">17:30 – 23:30</b></div></div>
+  </div>
+  <div class="copy"><span>© <span id="year"></span> Shwe Myanmar — Demo Website</span><span data-i="footerText"></span></div>
+ </div>
+</footer>
+
+<button class="cartbtn" id="cartbtn" onclick="openCart()">🧾 <span data-i="myOrder"></span> <b id="ccount">0</b><em id="cbtot"></em></button>
+<a class="callcard" id="callcard" href="tel:+820000000000"><div class="ic">☎</div><div><small data-s="brandEn">SHWE MYANMAR</small><b data-i="callUs"></b><em data-s="phone">+82 00-0000-0000</em></div></a>
+
+<div class="drawer" id="drawer"><div class="shade" onclick="closeCart()"></div>
+ <div class="panel"><button class="x" onclick="closeCart()">×</button>
+  <span class="eyebrow caps" data-i="orderEyebrow"></span><h3 data-i="myOrder"></h3>
+  <div id="citems"></div>
+  <div class="tot"><span data-i="total"></span><span id="ctotal"></span></div>
+  <div class="rf">
+   <label><span><span data-i="tableNo"></span> <span class="free" id="free"></span></span><div class="tables" id="tables"></div></label>
+   <label><span data-i="fNote"></span><textarea id="onote" rows="2"></textarea></label>
+   <div class="err" id="oerr"></div>
+   <button class="oct solid caps" id="osend" onclick="sendOrder()"><span></span><em data-i="sendOrder"></em></button>
+  </div>
+  <div id="paybox" style="display:none">
+   <div class="ok show" id="ook"></div>
+   <div class="paycard">
+    <span class="eyebrow caps" data-i="payEyebrow"></span>
+    <p class="lead" data-i="payDesc"></p>
+    <div class="acct"><div><small data-s="payLabel1">KBZPay / WavePay</small><b data-s="payNo1">09-000-000-000</b></div><div><small data-i="bank"></small><b data-s="payNo2">000-0000-0000-00</b></div><div><small data-i="accName"></small><b data-s="payName">Shwe Myanmar</b></div></div>
+    <label class="drop" id="drop"><input type="file" id="slip" accept="image/*" hidden><span id="dropTx" data-i="chooseSlip"></span><img id="slipPrev" alt=""></label>
+    <button class="oct solid caps" id="slipSend" onclick="sendSlip()" style="width:100%"><span></span><em data-i="sendSlip"></em></button>
+    <div class="status" id="pstat"></div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="modal" id="modal"><div class="mbox"><div class="seal">✓</div><h3 id="mTitle"></h3><p id="mText"></p><button class="oct solid caps" onclick="modal.classList.remove('open')"><span></span><em>OK</em></button></div></div>
+<script src="assets/site.js"></script>
+</body>
+</html>
