@@ -579,7 +579,7 @@ function startPoll(){clearInterval(poll);
  poll=setInterval(async()=>{try{const r=await fetch(API_URL+"?action=status&id="+encodeURIComponent(orderId)).then(r=>r.json());if(r.confirmed)confirmed();}catch(e){}},8000);}
 function confirmed(){clearInterval(poll);localStorage.removeItem("sm_order");$("#mTitle").textContent=t("okTitle");$("#mText").textContent=t("okText",{id:orderId});$("#modal").classList.add("open");
  try{const a=new (window.AudioContext||window.webkitAudioContext)();[880,1320].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.0001,a.currentTime+i*.18);g.gain.exponentialRampToValueAtTime(.2,a.currentTime+i*.18+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+i*.18+.5);o.start(a.currentTime+i*.18);o.stop(a.currentTime+i*.18+.55)})}catch(e){}
- $("#pstat").textContent="✓ "+t("okTitle");$("#paybox").style.display="none";document.querySelector(".panel .rf").style.display="";$("#citems").style.opacity=1;closeCart();}
+ $("#pstat").textContent="✓ "+t("okTitle");$("#paybox").style.display="none";document.querySelector(".panel .rf").style.display="";$("#citems").style.opacity=1;closeCart();renderCart();}
 
 /* load menu & tables from Google Sheet */
 async function loadMenu(){if(!API_URL){live=false;return}
