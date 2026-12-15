@@ -64,8 +64,17 @@ function readMenu() {
     price: Number(r[c("price")]) || 0,
     stock: r[c("stock")] === "" ? "" : Number(r[c("stock")]),
     available: bool(r[c("available")]),
-    img: r[c("image")] || "", sig: bool(r[c("signature")]), tag: r[c("tag")] || ""
+    img: imgOf(r[c("image")]), sig: bool(r[c("signature")]), tag: r[c("tag")] || ""
   }));
+}
+/* image column: Sheet ထဲ ပုံထည့်ထားတာ (Insert → Image → Image in cell)၊ Drive link၊ ဒါမှမဟုတ် ပုံ URL — ဘယ်ဟာမဆို ရ */
+function imgOf(v) {
+  if (!v) return "";
+  if (typeof v === "object" && v.getContentUrl) { try { return v.getContentUrl() || v.getUrl() || ""; } catch (e) { return ""; } }
+  const s = String(v).trim();
+  const m = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/);
+  if (m) return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w800";
+  return s;
 }
 function readTables() {
   const { v } = rows("Tables");
@@ -138,7 +147,17 @@ function saveSlip(d) {
   const file = folder.createFile(blob);
   const o = sheet("Orders"), row = i + 2;
   o.getRange(row, h.indexOf("status") + 1).setValue("💰 slip received");
-  o.getRange(row, h.indexOf("slip") + 1).setValue(file.getUrl());
+  const slipCell = o.getRange(row, h.indexOf("slip") + 1);
+  try {
+    // ပြေစာပုံကို ဇယားထဲမှာ တိုက်ရိုက်ပြ
+    slipCell.setValue(SpreadsheetApp.newCellImage().setSourceUrl(d.image).setAltTextTitle(d.orderId).build());
+  } catch (err) {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    slipCell.setFormula('=IMAGE("https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w400")');
+  }
+  slipCell.setNote("ပုံအကြီး: " + file.getUrl());
+  o.setColumnWidth(h.indexOf("slip") + 1, 160);
+  o.setRowHeight(row, 160);
   o.getRange(row, 1, 1, h.length).setBackground("#ffd6d6");   // ပြေစာဝင် = အနီရောင် highlight (alert)
   MailApp.sendEmail(ownerMail(), `💰 ငွေလွှဲပြေစာ ဝင်လာပါပြီ — ${d.orderId}`,
     `Order ${d.orderId} (ခုံ ${v[i][h.indexOf("table")]}) အတွက် ပြေစာ ရောက်ပါပြီ။\n${file.getUrl()}\n\nစစ်ပြီးရင် Orders sheet မှာ "confirmed" ကို ✓ ခြစ်ပါ။ ဝယ်သူဆီ "လက်ခံရရှိပါပြီ" ပေါ်သွားပါမယ်။`,

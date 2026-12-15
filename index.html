@@ -206,6 +206,7 @@ footer p{color:var(--muted);margin:0 0 12px}
 @media(max-width:600px){.sig,.stats{grid-template-columns:1fr}.stats div+div{border-left:0;border-top:1px solid var(--line)}form.rf{grid-template-columns:1fr;padding:24px}.brand b{font-size:1.25rem}.callcard{right:12px;bottom:12px}.callcard em{display:none}}
 
 /* ordering */
+.mi.hasimg{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:start}.mi .th{width:76px;height:76px;object-fit:cover;border:1px solid var(--line)}
 .mi.out{opacity:.45}.mi.out h4{text-decoration:line-through;text-decoration-color:#c9a86a88}
 .mi .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
 .mi .left{font-size:.74rem;color:var(--gold)}
@@ -536,8 +537,8 @@ function renderAll(){renderSig();renderTabs();renderMenu();renderCart();
 function renderSig(){$("#sig").innerHTML=MENU.filter(m=>m.sig).slice(0,3).map((m,i)=>`<article class="card rv in ${isOut(m)?"out":""}"><div class="im"><img loading="lazy" src="${m.img||U("1547592180-85f173990554")}" alt=""></div><div class="tx"><h3>${m.name[lang]}</h3><p>${m.desc[lang]}</p><span class="pr">${money(m.price)}</span><br>${isOut(m)?`<span class="so">${t("soldOut")}</span>`:`<button class="add" style="margin-top:12px" onclick="addItem('${m.id}')">${t("add")}</button>`}</div></article>`).join("");}
 function renderTabs(){const cats=["all",...new Set(MENU.map(m=>m.cat))];$("#tabs").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}" onclick="cat='${c}';renderTabs();renderMenu()">${t("cat_"+c)||c}</button>`).join("");}
 function renderMenu(){$("#mlist").innerHTML=MENU.filter(m=>cat==="all"||m.cat===cat).map(m=>{const o=isOut(m);const s=Number(m.stock);
- return `<div class="mi ${o?"out":""}"><div class="row"><h4>${m.name[lang]}${m.tag?`<span class="tag">${m.tag}</span>`:""}</h4><span class="dots2"></span><span class="pr">${money(m.price)}</span></div><p>${m.desc[lang]||""}</p>
- <div class="meta"><span>${o?`<span class="so">${t("soldOut")}</span>`:(m.stock!==""&&m.stock!=null&&s<=10?`<span class="left">${t("left",{n:s})}</span>`:"")}</span><button class="add" ${o?"disabled":""} onclick="addItem('${m.id}')">${o?t("soldOut"):t("add")}</button></div></div>`}).join("");}
+ return `<div class="mi ${o?"out":""} ${m.img?"hasimg":""}">${m.img?`<img class="th" loading="lazy" src="${m.img}" alt="">`:""}<div><div class="row"><h4>${m.name[lang]}${m.tag?`<span class="tag">${m.tag}</span>`:""}</h4><span class="dots2"></span><span class="pr">${money(m.price)}</span></div><p>${m.desc[lang]||""}</p>
+ <div class="meta"><span>${o?`<span class="so">${t("soldOut")}</span>`:(m.stock!==""&&m.stock!=null&&s<=10?`<span class="left">${t("left",{n:s})}</span>`:"")}</span><button class="add" ${o?"disabled":""} onclick="addItem('${m.id}')">${o?t("soldOut"):t("add")}</button></div></div></div>`}).join("");}
 
 function addItem(id){const m=MENU.find(x=>x.id===id);if(!m||isOut(m))return;const q=(cart[id]||0)+1;if(m.stock!==""&&m.stock!=null&&q>Number(m.stock))return;cart[id]=q;renderCart();
  const b=$("#cartbtn");b.animate([{transform:"scale(1)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:350});}
