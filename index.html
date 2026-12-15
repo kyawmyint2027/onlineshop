@@ -522,13 +522,60 @@ html:lang(my) .toc .g{letter-spacing:0}
 @media(max-width:600px){.bnav{gap:12px;margin-top:16px;position:sticky;bottom:10px;z-index:30}.bnav button{width:46px;height:46px;background:rgba(26,18,14,.85)}.bnav span{min-width:110px;background:rgba(26,18,14,.85);padding:6px 12px;border-radius:999px}.buy .bp{font-size:1.7rem}.story{font-size:.93rem}}
 @media(prefers-reduced-motion:reduce){.leaf.go{transition-duration:.01s}}
 html{overflow-x:clip}
+.memMore[hidden]{display:none}.brand small{white-space:nowrap}
+@media(max-width:1480px){.right .oct{display:none}}
+nav.links a{white-space:nowrap}
+@media(min-width:961px) and (max-width:1360px){nav.links{display:none}.burger{display:block}.right .oct{display:none}}
 @media(max-width:600px){.brand b{white-space:nowrap;font-size:1.15rem}.brand small{display:none}.nav .right{gap:8px}.lang{padding:6px 4px;font-size:.72rem}.fashTab{padding:6px 10px;font-size:.6rem;letter-spacing:0}body.hasCart .callcard{display:none}}
+/* ===== customer memories ===== */
+.memGrid{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:44px;align-items:start;margin-top:10px}
+.memForm{position:sticky;top:100px;background:var(--bg3);border:1px solid var(--line);padding:32px;display:grid;gap:18px}
+.memForm:before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,168,106,.18);pointer-events:none}
+.memForm h3{font-size:1.7rem;color:var(--cream);margin:0}
+.memForm label{display:flex;flex-direction:column;gap:7px;color:var(--gold);font-size:.74rem}
+.memForm label small{color:var(--muted);font-size:.7rem}
+.memForm input,.memForm textarea{background:var(--bg);border:1px solid var(--line);color:var(--cream);padding:12px 14px;font:400 .95rem Montserrat,"Noto Sans Myanmar","Noto Sans KR",sans-serif;outline:none;transition:border-color .3s;width:100%}
+.memForm input:focus,.memForm textarea:focus{border-color:var(--gold)}
+.memForm textarea{min-height:150px;resize:vertical;line-height:1.8}
+.stars{display:flex;gap:4px;align-items:center}
+.stars button{background:none;border:0;padding:2px;font-size:1.7rem;line-height:1;color:#5a4636;cursor:pointer;transition:color .2s,transform .2s}
+.stars button.on{color:var(--gold2);text-shadow:0 0 12px rgba(232,207,152,.35)}
+.stars button:hover{transform:scale(1.15)}
+.stars .clr{font-size:.72rem;color:var(--muted);margin-left:8px;text-decoration:underline}
+.mcount{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin-top:-8px}
+.mcount b{font-weight:500;transition:color .3s}
+.mcount.warn b{color:#f0b37a}.mcount.max b{color:#e07a63}
+.mbar{height:2px;background:var(--line);margin-top:-12px;overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s,background .3s}
+.mcount.warn+.mbar i{background:#f0b37a}.mcount.max+.mbar i{background:#e07a63}
+.memMsg{font-size:.86rem;min-height:1.3em;color:var(--gold2)}
+.memMsg.err{color:#e07a63}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.memWall{columns:2 280px;column-gap:20px}
+.mcard{break-inside:avoid;margin:0 0 20px;background:linear-gradient(160deg,#2b1d16,#1f150f);border:1px solid var(--line);padding:24px 24px 20px;position:relative;transition:border-color .3s,transform .3s}
+.mcard:hover{border-color:rgba(201,168,106,.6);transform:translateY(-3px)}
+.mcard:before{content:"“";position:absolute;top:6px;right:18px;font:500 4rem/1 "Cormorant Garamond",serif;color:rgba(201,168,106,.22)}
+.mcard.new{animation:memIn .8s var(--ease) both;border-color:var(--gold)}
+@keyframes memIn{from{opacity:0;transform:translateY(-16px) scale(.98)}to{opacity:1;transform:none}}
+.mcard .st{color:var(--gold2);letter-spacing:2px;font-size:.95rem}
+.mcard .st i{font-style:normal;color:#5a4636}
+.mcard p{color:#dccfb9;margin:10px 0 16px;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
+.mcard .who{display:flex;align-items:center;gap:12px;border-top:1px dashed var(--line);padding-top:14px}
+.mcard .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--bg);font-weight:600;flex:none}
+.mcard .who b{display:block;color:var(--cream);font-weight:500;font-size:.92rem}
+.mcard .who small{color:var(--muted);font-size:.74rem}
+.mcard .mine{position:absolute;top:14px;left:24px;font-size:.62rem;color:var(--bg);background:var(--gold);padding:1px 8px;border-radius:99px;display:none}
+.mcard.mineC .mine{display:inline-block}.mcard.mineC .st{margin-top:14px}
+.memMore{display:block;margin:6px auto 0}
+@media(max-width:899px){.memGrid{grid-template-columns:1fr}.memForm{position:relative;top:0}.memWall{columns:1}}
+@media(max-width:600px){.memForm{padding:22px}.mcard{padding:20px 18px 16px}}
+.memForm .oct{border:0;cursor:pointer;width:100%}.memForm .oct:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
 <div id="pre"><div class="em"><svg viewBox="0 0 100 100"><path d="M50 6 L58 30 L50 26 L42 30 Z M50 26 V44 M30 56 Q50 30 70 56 M22 70 Q50 40 78 70 M14 84 H86 M20 84 V70 M80 84 V70 M50 44 L64 56 L50 66 L36 56 Z"/></svg><b data-s="brand">ရွှေမြန်မာ</b><small data-s="brandEn">SHWE MYANMAR</small></div></div>
 <div id="pgx"><div class="pgxIn"><b>✦</b><span data-i="navFashion"></span></div></div>
-<div id="mnav"><button class="x" onclick="mnav.classList.remove('open')">×</button><a href="#journey" data-i="navAbout"></a><a href="#menu" data-i="navMenu"></a><a href="#gallery" data-i="navGallery"></a><a href="#reserve" data-i="navReserve"></a><a href="#visit" data-i="navVisit"></a><a class="mfash" href="fashion.html" onclick="return goFashion(event)">✦ <span data-i="navFashion"></span></a><div class="orn"><i>◆</i></div><a class="oct solid caps" href="#reserve" style="font-size:.8rem"><span></span><em data-i="reserve"></em></a></div>
+<div id="mnav"><button class="x" onclick="mnav.classList.remove('open')">×</button><a href="#journey" data-i="navAbout"></a><a href="#menu" data-i="navMenu"></a><a href="#gallery" data-i="navGallery"></a><a href="#reserve" data-i="navReserve"></a><a href="#memories" data-i="navMem"></a><a href="#visit" data-i="navVisit"></a><a class="mfash" href="fashion.html" onclick="return goFashion(event)">✦ <span data-i="navFashion"></span></a><div class="orn"><i>◆</i></div><a class="oct solid caps" href="#reserve" style="font-size:.8rem"><span></span><em data-i="reserve"></em></a></div>
 <div id="lb"><button class="lbx" aria-label="Close" onclick="lbClose()">×</button><button class="lbn prev" aria-label="Previous" onclick="lbGo(-1)">‹</button><button class="lbn next" aria-label="Next" onclick="lbGo(1)">›</button><figure><img alt=""><figcaption><div class="lbc" id="lbcnt"></div><div class="orn"><i>◆</i></div><p id="lbcap"></p></figcaption></figure></div>
 <button id="totop" aria-label="Top" onclick="scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg>↑</button>
 <div id="notice"><span id="noticeTx"></span><button onclick="notice.remove()">×</button></div>
@@ -536,7 +583,7 @@ html{overflow-x:clip}
  <div class="wrap nav">
   <a class="brand" href="#top"><b data-s="brand">ရွှေမြန်မာ</b><small data-s="brandEn">SHWE MYANMAR</small></a>
   <nav class="links caps" id="links">
-   <a href="#journey" data-i="navAbout"></a><a href="#menu" data-i="navMenu"></a><a href="#gallery" data-i="navGallery"></a><a href="#reserve" data-i="navReserve"></a><a href="#visit" data-i="navVisit"></a>
+   <a href="#journey" data-i="navAbout"></a><a href="#menu" data-i="navMenu"></a><a href="#gallery" data-i="navGallery"></a><a href="#reserve" data-i="navReserve"></a><a href="#memories" data-i="navMem"></a><a href="#visit" data-i="navVisit"></a>
   </nav>
   <div class="right">
    <select class="lang" id="lang" aria-label="Language"><option value="my">မြန်မာ</option><option value="en">English</option><option value="ko">한국어</option></select>
@@ -664,6 +711,24 @@ html{overflow-x:clip}
    <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
    <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
   </div></div>
+</section>
+<section id="memories" class="border">
+ <div class="wrap">
+  <div class="center rv"><span class="eyebrow caps" data-i="memEyebrow"></span><h2 data-i="memTitle"></h2><div class="orn"><i>◆</i></div><p class="lead" data-i="memDesc"></p></div>
+  <div class="memGrid">
+   <form class="memForm rv" id="memForm" novalidate>
+    <h3 data-i="memFormTitle"></h3>
+    <label><span data-i="mName"></span><input name="name" maxlength="60" autocomplete="name" required></label>
+    <div><label style="margin-bottom:6px"><span><span data-i="mRating"></span> <small data-i="mOptional"></small></span></label><div class="stars" id="mStars" role="radiogroup"></div></div>
+    <label><span data-i="mMsg"></span><textarea name="msg" id="mMsg" maxlength="500" required></textarea></label>
+    <div class="mcount" id="mCount"><span data-i="mHint"></span><b></b></div><div class="mbar"><i id="mBar"></i></div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="oct solid big" type="submit" id="mSend"><span></span><em data-i="mSubmit"></em></button>
+    <div class="memMsg" id="mStatus" role="status"></div>
+   </form>
+   <div><div class="memWall" id="memWall"></div><button class="oct memMore" id="memMore" type="button" hidden><span></span><em data-i="mMore"></em></button></div>
+  </div>
+ </div>
 </section>
 </main>
 
@@ -919,8 +984,51 @@ document.querySelectorAll("#vtog button").forEach(b=>b.onclick=()=>setView(b.dat
  el.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)flipTo(bp+(dx<0?1:-1));},{passive:true});
  addEventListener("keydown",e=>{if($("#lb").classList.contains("open")||viewMode!=="book"||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const r=$("#bookArea").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==="ArrowRight")flipTo(bp+1);if(e.key==="ArrowLeft")flipTo(bp-1);});
  let w=isSingle();addEventListener("resize",()=>{if(isSingle()!==w){w=isSingle();renderBook();}});})();
+/* ===== customer memories & feedback =====
+   Sheet ချိတ်ပြီးရင် API_URL (မီနူးနဲ့ အတူတူ) ကိုပဲ သုံးပါတယ်:
+   GET  ?action=reviews            → {ok:true, reviews:[{name,rating,msg,time}]}
+   POST {action:"review",name,rating,msg} → {ok:true}
+   Sheet မချိတ်ရသေးရင် (သို့) ပို့မရရင် browser ရဲ့ localStorage ထဲ သိမ်းပြီး ချက်ချင်း ပြပါတယ်။ */
+const MT={my:{navMem:"အမှတ်တရ",memEyebrow:"Memories & Feedback",memTitle:"အမှတ်တရစကားနှင့် အကြံပြုချက်များ",memDesc:"ဒီမှာ စားခဲ့တဲ့ ညနေလေးတွေ၊ သတိရမိတဲ့ အရသာလေးတွေ၊ ပိုကောင်းအောင် အကြံပြုချင်တာလေးတွေ — ရေးခဲ့ပေးပါ။ စာတစ်ကြောင်းချင်းစီကို ဆိုင်က လေးလေးစားစား ဖတ်ပါတယ်။",memFormTitle:"စာလေးတစ်စောင် ရေးခဲ့ပါ",mName:"အမည်",mRating:"အရသာနှင့် ဝန်ဆောင်မှု",mOptional:"(မဖြစ်မနေ မဟုတ်ပါ)",mMsg:"အမှတ်တရစကား / အရသာအပေါ် အကြံပြုချက်",mHint:"စာလုံးရေ",mCount:"{n} / 500 စာလုံး",mSubmit:"အမှတ်တရစကား ပေးပို့မည်",mSending:"ပို့နေပါတယ်...",mOk:"ကျေးဇူးအများကြီး တင်ပါတယ် {name} 🙏 သင့်စာလေးကို အပေါ်မှာ တင်ထားပါပြီ။",mErrName:"အမည် ရေးပေးပါ",mErrMsg:"စာလေး တစ်ကြောင်းလောက် ရေးပေးပါ",mWait:"ခဏနေမှ ထပ်ပို့ပေးပါ",mMore:"နောက်ထပ် ကြည့်ရန်",mMine:"သင့်စာ",mClear:"ဖျက်ရန်",mStar:"ကြယ် {n} ပွင့်"},
+en:{navMem:"Memories",memEyebrow:"Memories & Feedback",memTitle:"Customer Memories & Feedback",memDesc:"An evening you spent here, a taste that took you home, an idea to make us better — leave it here. We read every single note.",memFormTitle:"Leave us a note",mName:"Name",mRating:"Taste & service",mOptional:"(optional)",mMsg:"Your memory / feedback on the food",mHint:"Characters",mCount:"{n} / 500 characters",mSubmit:"Send my note",mSending:"Sending...",mOk:"Thank you so much, {name} 🙏 Your note is now on the wall.",mErrName:"Please enter your name",mErrMsg:"Please write a short message",mWait:"Please wait a moment before sending again",mMore:"Show more",mMine:"Yours",mClear:"clear",mStar:"{n} stars"},
+ko:{navMem:"추억",memEyebrow:"Memories & Feedback",memTitle:"고객님의 추억과 의견",memDesc:"이곳에서 보낸 저녁, 고향이 떠오른 맛, 더 나아지기 위한 의견을 남겨 주세요. 한 줄 한 줄 소중히 읽겠습니다.",memFormTitle:"한마디 남기기",mName:"이름",mRating:"맛과 서비스",mOptional:"(선택)",mMsg:"추억 / 맛에 대한 의견",mHint:"글자 수",mCount:"{n} / 500자",mSubmit:"보내기",mSending:"보내는 중...",mOk:"{name}님, 정말 감사합니다 🙏 남겨 주신 글이 게시되었습니다.",mErrName:"이름을 입력해 주세요",mErrMsg:"짧은 메시지를 남겨 주세요",mWait:"잠시 후 다시 보내 주세요",mMore:"더 보기",mMine:"내 글",mClear:"지우기",mStar:"별 {n}개"}};
+for(const l in MT)Object.assign(T[l],MT[l]);
+const SAMPLE_REVIEWS=[
+ {name:"မသီတာ (ဆိုးလ်)",rating:5,time:"2026-12-10",msg:{my:"ကိုရီးယားရောက်တာ ၄ နှစ်ရှိပြီ။ ဒီက မုန့်ဟင်းခါး တစ်ဇွန်းသောက်လိုက်တာနဲ့ အမေ ချက်ပေးခဲ့တဲ့ မနက်ခင်းတွေကို ပြန်ရောက်သွားသလိုပဲ။ ပဲကြော်လေး ကြွပ်ကြွပ်နဲ့ ဟင်းရည်က တကယ် မွှေးတယ်။ ကျေးဇူးပါ ❤️",en:"Four years in Korea, and one spoonful of mohinga here took me straight back to my mother's kitchen. Crispy fritters, fragrant broth. Thank you ❤️",ko:"한국에 온 지 4년. 이곳 모힝가 한 숟갈에 어머니가 끓여 주시던 아침이 떠올랐어요. 바삭한 튀김과 향긋한 국물, 감사합니다 ❤️"}},
+ {name:"ကိုဇော်မင်းထွန်း",rating:5,time:"2026-12-03",msg:{my:"သူငယ်ချင်းတွေနဲ့ လက်ဖက်ရည်သောက်ပြီး စကားပြောရင်း ညနေတစ်ခုလုံး ကုန်သွားတယ်။ ရန်ကုန်က လမ်းဘေးဆိုင်လေးကို လွမ်းနေတာ ဒီရောက်မှ ပြေသွားတယ်။ ဝက်သားနီလည်း အရမ်းကောင်းတယ်ဗျ။",en:"Spent a whole evening here with friends over milk tea. Finally cured my homesickness for Yangon's street tea shops. The pork curry is excellent too.",ko:"친구들과 밀크티를 마시며 저녁 내내 이야기했어요. 양곤의 길거리 찻집이 그리웠는데 여기서 풀렸네요. 돼지고기 커리도 최고예요."}},
+ {name:"박지우 (Ji-woo)",rating:4,time:"2026-11-28",msg:{my:"မြန်မာအစားအစာ ပထမဆုံး စားဖူးတာပါ။ လက်ဖက်သုပ်က ထူးဆန်းပေမယ့် အရမ်းစွဲဖို့ကောင်းတယ်! နောက်တစ်ခါ ကြက်သားဆီပြန် စားဖို့ ပြန်လာမယ်။ ဆိုင်က လူတွေလည်း ဖော်ရွေတယ်။",en:"My first time trying Burmese food. The tea leaf salad was unusual but so addictive! Coming back for the chicken curry. Very friendly staff.",ko:"미얀마 음식은 처음이었어요. 찻잎 샐러드가 낯설지만 정말 중독성 있어요! 다음엔 치킨 커리 먹으러 다시 올게요. 직원분들도 친절해요."}}];
+let mRate=0,mShown=6,mRemote=[],mLast=0;
+const mLocal=()=>JSON.parse(localStorage.getItem("sm_reviews")||"[]");
+function mFmtDate(s){const d=new Date(s);if(isNaN(d))return String(s||"");return d.toLocaleDateString(lang==="ko"?"ko-KR":lang==="my"?"my-MM":"en-GB",{year:"numeric",month:"short",day:"numeric"});}
+function mAll(){const mine=mLocal().map(r=>({...r,mine:1}));const seen=new Set(mRemote.map(r=>r.name+"|"+String(r.msg).slice(0,40)));
+ const list=[...mine.filter(r=>!seen.has(r.name+"|"+String(r.msg).slice(0,40))),...mRemote].sort((a,b)=>new Date(b.time)-new Date(a.time));
+ return mRemote.length>=3?list:[...list,...SAMPLE_REVIEWS];}
+function renderStars(){$("#mStars").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${n===mRate}" aria-label="${esc(t("mStar",{n}))}" class="${n<=mRate?"on":""}" onclick="mRate=${n}===mRate?0:${n};renderStars()" onmouseenter="mHover(${n})" onmouseleave="mHover(0)">★</button>`).join("")+(mRate?`<a class="clr" href="#" onclick="mRate=0;renderStars();return false">${t("mClear")}</a>`:"");}
+function mHover(n){document.querySelectorAll("#mStars button").forEach((b,i)=>b.classList.toggle("on",n?i<n:i<mRate));}
+function mCountUpd(){const n=$("#mMsg").value.length;const c=$("#mCount");c.lastElementChild.textContent=t("mCount",{n});c.classList.toggle("warn",n>=430&&n<500);c.classList.toggle("max",n>=500);$("#mBar").style.width=(n/5)+"%";}
+function renderWall(newKey){const all=mAll();
+ $("#memWall").innerHTML=all.slice(0,mShown).map(r=>{const msg=typeof r.msg==="object"?(r.msg[lang]||r.msg.my):r.msg;const rt=Math.max(0,Math.min(5,Number(r.rating)||0));const key=r.name+"|"+r.time;
+  return `<article class="mcard ${r.mine?"mineC":""} ${newKey&&key===newKey?"new":""}"><span class="mine">${t("mMine")}</span>${rt?`<div class="st" aria-label="${esc(t("mStar",{n:rt}))}">${"★".repeat(rt)}<i>${"★".repeat(5-rt)}</i></div>`:""}<p>${esc(msg)}</p><div class="who"><span class="av">${esc([...String(r.name||"?").trim()][0]||"?")}</span><div><b>${esc(r.name)}</b><small>${esc(mFmtDate(r.time))}</small></div></div></article>`}).join("");
+ $("#memMore").hidden=all.length<=mShown;}
+async function loadReviews(){if(!API_URL)return;try{const r=await fetch(API_URL+"?action=reviews").then(r=>r.json());if(r&&Array.isArray(r.reviews)){mRemote=r.reviews.filter(x=>x&&x.msg).map(x=>({name:String(x.name||"").slice(0,60),rating:Number(x.rating)||0,msg:String(x.msg).slice(0,500),time:x.time}));renderWall();}}catch(e){}}
+$("#memForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,st=$("#mStatus");st.className="memMsg";
+ const F=f.elements,name=F.name.value.trim().slice(0,60),msg=F.msg.value.trim().slice(0,500);
+ if(F.website.value)return;
+ if(!name){st.classList.add("err");st.textContent=t("mErrName");F.name.focus();return}
+ if(!msg){st.classList.add("err");st.textContent=t("mErrMsg");F.msg.focus();return}
+ if(Date.now()-mLast<30000){st.classList.add("err");st.textContent=t("mWait");return}
+ const btn=$("#mSend");btn.disabled=true;st.textContent=t("mSending");
+ const rec={name,rating:mRate,msg,time:new Date().toISOString()};
+ const mine=mLocal();mine.unshift(rec);localStorage.setItem("sm_reviews",JSON.stringify(mine.slice(0,20)));
+ if(API_URL){try{await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"review",...rec,lang})});}catch(err){}}
+ mLast=Date.now();renderWall(rec.name+"|"+rec.time);st.textContent=t("mOk",{name});
+ f.reset();mRate=0;renderStars();mCountUpd();btn.disabled=false;
+ const first=$("#memWall .mcard");if(first&&innerWidth<900)first.scrollIntoView({behavior:"smooth",block:"center"});});
+$("#mMsg").addEventListener("input",mCountUpd);
+$("#memMore").onclick=()=>{mShown+=6;renderWall();};
+function renderMem(){renderStars();mCountUpd();renderWall();}
 
-function renderAll(){renderSig();renderTabs();renderMenu();renderCart();if(viewMode==="book")renderBook();
+function renderAll(){renderMem();renderSig();renderTabs();renderMenu();renderCart();if(viewMode==="book")renderBook();
  const lv=$("#live");lv.classList.toggle("off",!live);lv.lastElementChild.textContent=live?t("liveOn"):t("liveOff");}
 function renderSig(){$("#sig").innerHTML=MENU.filter(m=>m.sig).slice(0,3).map((m,i)=>`<article class="card rv in ${isOut(m)?"out":""}"><div class="im"><img loading="lazy" src="${m.img||U("1547592180-85f173990554")}" alt=""></div><div class="tx"><h3>${m.name[lang]}</h3><p>${m.desc[lang]}</p><span class="pr">${money(m.price)}</span>${!isOut(m)&&m.stock!==""&&m.stock!=null?` <span class="left${Number(m.stock)<=5?" low":""}">${t("left",{n:Number(m.stock)})}</span>`:""}<br>${isOut(m)?`<span class="so">${t("soldOut")}</span>`:`<button class="add" style="margin-top:12px" onclick="addItem('${m.id}')">${t("add")}</button>`}</div></article>`).join("");}
 function renderTabs(){const cats=["all",...new Set(MENU.map(m=>m.cat))];$("#tabs").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}" onclick="cat='${c}';renderTabs();renderMenu()">${t("cat_"+c)||c}</button>`).join("");}
@@ -1025,7 +1133,7 @@ $("#year").textContent=new Date().getFullYear();
 document.querySelector('#rf [name=date]').min=new Date().toISOString().slice(0,10);
 
 MENU.forEach(m=>{const li=localImg(m);if(li&&(!m.img||m.img.includes("images.unsplash.com")))m.img=li});
-setView(viewMode);setLang(localStorage.getItem("sm_lang")||"my");loadMenu();setInterval(loadMenu,15000);
+setView(viewMode);setLang(localStorage.getItem("sm_lang")||"my");loadMenu();loadReviews();setInterval(loadMenu,15000);
 const pending=localStorage.getItem("sm_order");if(pending&&API_URL){orderId=pending;startPoll();}
 
 /* ===== premium layer ===== */

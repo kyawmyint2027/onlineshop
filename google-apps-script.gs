@@ -13,7 +13,7 @@ const SLIP_FOLDER = "Shwe Myanmar Slips"; // ပြေစာပုံတွေ �
 /* ---------- one-time setup ---------- */
 function setup() {
   const ss = SpreadsheetApp.getActive();
-  setupSettings(); setupGallery();
+  setupSettings(); setupGallery(); setupReviews();
   const make = (name, header, rows) => {
     let sh = ss.getSheetByName(name);
     if (!sh) sh = ss.insertSheet(name);
@@ -91,6 +91,7 @@ function doGet(e) {
     if (!r) return json({ ok: false });
     return json({ ok: true, status: r[h.indexOf("status")], confirmed: bool(r[h.indexOf("confirmed")]) });
   }
+  if (a === "reviews") return json({ ok: true, reviews: readReviews() });
   return json({ ok: true, menu: readMenu(), tables: readTables(), settings: readSettings(), gallery: readGallery() });
 }
 
@@ -104,6 +105,7 @@ function doPost(e) {
     if (d.action === "slip") return json(saveSlip(d));
     if (d.action === "reserve") return json(reserve(d));
     if (d.action === "reserveAdd") return json(reserveAdd(d));
+    if (d.action === "review") return json(addReview(d));
     return json({ ok: false, error: "unknown action" });
   } finally { lock.releaseLock(); }
 }
@@ -335,4 +337,37 @@ function reserveAdd(d) {
   closeTables(list);
   MailApp.sendEmail(ownerMail(), `📅 ခုံထပ်ယူ - ${v[i][1]} (${d.id})`, `${v[i][1]} က ခုံ ${list.join(", ")} ကို ထပ်ယူပါတယ်။\nစုစုပေါင်း ခုံ: ${all.join(", ")}\n${v[i][3]} ${v[i][4]}`);
   return { ok: true, tables: all };
+}
+
+/* ---------- Customer memories & feedback ----------
+   Reviews tab: time | name | rating | message | show
+   "show" ကို ✓ ဖြုတ်လိုက်ရင် website မှာ မပြတော့ပါ (မသင့်တော်တဲ့ စာတွေ ဖျောက်ဖို့)။ */
+function setupReviews() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName("Reviews");
+  if (sh) return sh;
+  sh = ss.insertSheet("Reviews");
+  sh.getRange(1, 1, 1, 5).setValues([["time", "name", "rating", "message", "show"]]).setFontWeight("bold").setBackground("#c9a86a");
+  sh.setColumnWidth(1, 150); sh.setColumnWidth(2, 140); sh.setColumnWidth(4, 420); sh.setFrozenRows(1);
+  return sh;
+}
+function addReview(d) {
+  const sh = SpreadsheetApp.getActive().getSheetByName("Reviews") || setupReviews();
+  const name = String(d.name || "").trim().slice(0, 60);
+  const msg = String(d.msg || "").trim().slice(0, 500);
+  if (!name || !msg) return { ok: false, error: "empty" };
+  const rating = Math.max(0, Math.min(5, Math.round(Number(d.rating) || 0)));
+  const clean = x => /^[=+\-@]/.test(x) ? "'" + x : x;   // formula injection ကာကွယ်
+  const r = firstEmptyRow(sh, 1);
+  sh.getRange(r, 1, 1, 5).setValues([[new Date(), clean(name), rating, clean(msg), true]]);
+  sh.getRange(r, 5).insertCheckboxes().setValue(true);
+  return { ok: true };
+}
+function readReviews() {
+  const sh = SpreadsheetApp.getActive().getSheetByName("Reviews");
+  if (!sh) return [];
+  const v = sh.getDataRange().getValues(); v.shift();
+  return v.filter(r => r[1] && r[3] && r[4] !== false)
+    .map(r => ({ time: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), name: String(r[1]).replace(/^'/, ""), rating: Number(r[2]) || 0, msg: String(r[3]).replace(/^'/, "") }))
+    .reverse().slice(0, 60);
 }
