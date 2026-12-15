@@ -1,0 +1,156 @@
+/**
+ * Shwe Myanmar — Google Sheet backend (Google Apps Script)
+ *
+ * Google Sheet → Extensions → Apps Script ထဲမှာ ဒီကုတ်ကို ကူးထည့်ပါ။
+ * ပြီးရင် setup() ကို တစ်ခါ Run ပါ (Sheet ၄ ခု အလိုအလျောက် ဖန်တီးပေးပါမယ်)။
+ * Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone → Deploy
+ * ရလာတဲ့ URL ကို index.html ထဲက API_URL မှာ ထည့်ပါ။
+ */
+
+const OWNER_EMAIL = "";           // Order / ပြေစာ ဝင်ရင် alert ပို့မယ့် email (ဗလာထားရင် Sheet ပိုင်ရှင်ကို ပို့)
+const SLIP_FOLDER = "Shwe Myanmar Slips"; // ပြေစာပုံတွေ သိမ်းမယ့် Drive folder
+
+/* ---------- one-time setup ---------- */
+function setup() {
+  const ss = SpreadsheetApp.getActive();
+  const make = (name, header, rows) => {
+    let sh = ss.getSheetByName(name);
+    if (!sh) sh = ss.insertSheet(name);
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(header);
+      if (rows && rows.length) sh.getRange(2, 1, rows.length, header.length).setValues(rows);
+      sh.getRange(1, 1, 1, header.length).setFontWeight("bold").setBackground("#c9a86a");
+      sh.setFrozenRows(1);
+    }
+    return sh;
+  };
+  const menu = make("Menu",
+    ["id","category","name_my","name_en","name_ko","desc_my","desc_en","desc_ko","price","stock","available","image","signature","tag"],
+    [
+      ["m1","noodle","မုန့်ဟင်းခါး","Mohinga","모힝가","ငါးဟင်းရည် ခေါက်ဆွဲ၊ ပဲကြော်၊ ဘဲဥ","Fish broth rice noodles, fritters, egg","생선 육수 쌀국수, 튀김, 달걀",12000,9,true,"https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=75",true,""],
+      ["m2","starter","လက်ဖက်သုပ်","Tea Leaf Salad","러펫 똑","ရှမ်းလက်ဖက်၊ ပဲကြော်စုံ၊ ခရမ်းချဉ်","Shan tea leaves, crunchy beans, tomato","샨 찻잎, 바삭한 콩, 토마토",11000,15,true,"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=75",true,""],
+      ["m3","main","ကြက်သားဆီပြန်","Chicken Curry","치킨 커리","မြန်မာ့ရိုးရာ ဆီပြန်ဟင်း၊ ထမင်းနှင့်","Classic Burmese oil curry with rice","전통 미얀마식 커리와 밥",16000,6,true,"https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=75",true,""],
+      ["m4","noodle","ရှမ်းခေါက်ဆွဲ","Shan Noodles","샨 누들","ကြက်သား/ဝက်သား ခေါက်ဆွဲ၊ မုန်ညင်းချဉ်","Rice noodles, minced meat, pickles","다진 고기 쌀국수, 피클",13000,10,true,"",false,"Shan"],
+      ["m5","starter","ပဲကြော်စုံ","Mixed Fritters","모둠 튀김","ဘူးသီးကြော်၊ ပဲကြော်၊ ကြက်သွန်ကြော်","Gourd, bean & onion fritters","박, 콩, 양파 튀김",7000,20,true,"",false,""],
+      ["m6","main","ဝက်သားနီ","Pork Belly Curry","돼지고기 커리","အနှစ်ကျ ဝက်သားဟင်း၊ ထမင်းနှင့်","Slow-cooked pork belly with rice","오래 익힌 삼겹 커리와 밥",18000,5,true,"",false,""],
+      ["m7","drink","လက်ဖက်ရည်","Burmese Milk Tea","미얀마 밀크티","ချိုဆိမ့် လက်ဖက်ရည်","Sweet and creamy","달콤하고 부드러운",4500,30,true,"",false,""]
+    ]);
+  menu.getRange("K2:K").insertCheckboxes();
+  menu.getRange("M2:M").insertCheckboxes();
+
+  const tables = make("Tables", ["table","open"], Array.from({length: 12}, (_, i) => [i + 1, true]));
+  tables.getRange("B2:B").insertCheckboxes();
+
+  const orders = make("Orders", ["time","order_id","table","items","total","note","status","slip","confirmed"], []);
+  orders.getRange("I2:I1000").insertCheckboxes();
+
+  make("Reservations", ["time","name","phone","date","time_slot","guests","note"], []);
+}
+
+/* ---------- helpers ---------- */
+const json = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+const sheet = n => SpreadsheetApp.getActive().getSheetByName(n);
+const rows = n => { const v = sheet(n).getDataRange().getValues(); const h = v.shift(); return { h, v }; };
+const ownerMail = () => OWNER_EMAIL || Session.getEffectiveUser().getEmail();
+const bool = x => x === true || String(x).toUpperCase() === "TRUE" || x === 1;
+
+function readMenu() {
+  const { h, v } = rows("Menu");
+  const c = k => h.indexOf(k);
+  return v.filter(r => r[c("id")] !== "").map(r => ({
+    id: String(r[c("id")]), cat: r[c("category")] || "main",
+    name: { my: r[c("name_my")], en: r[c("name_en")] || r[c("name_my")], ko: r[c("name_ko")] || r[c("name_en")] },
+    desc: { my: r[c("desc_my")], en: r[c("desc_en")], ko: r[c("desc_ko")] },
+    price: Number(r[c("price")]) || 0,
+    stock: r[c("stock")] === "" ? "" : Number(r[c("stock")]),
+    available: bool(r[c("available")]),
+    img: r[c("image")] || "", sig: bool(r[c("signature")]), tag: r[c("tag")] || ""
+  }));
+}
+function readTables() {
+  const { v } = rows("Tables");
+  return v.filter(r => r[0] !== "").map(r => ({ no: Number(r[0]), open: bool(r[1]) }));
+}
+
+/* ---------- GET: menu / status ---------- */
+function doGet(e) {
+  const a = (e.parameter.action || "menu");
+  if (a === "status") {
+    const { h, v } = rows("Orders");
+    const r = v.find(x => String(x[h.indexOf("order_id")]) === String(e.parameter.id));
+    if (!r) return json({ ok: false });
+    return json({ ok: true, status: r[h.indexOf("status")], confirmed: bool(r[h.indexOf("confirmed")]) });
+  }
+  return json({ ok: true, menu: readMenu(), tables: readTables() });
+}
+
+/* ---------- POST: order / slip / reserve ---------- */
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    if (d.action === "order") return json(placeOrder(d));
+    if (d.action === "slip") return json(saveSlip(d));
+    if (d.action === "reserve") {
+      sheet("Reservations").appendRow([new Date(), d.name, "'" + d.phone, d.date, d.time, d.guests, d.note || ""]);
+      MailApp.sendEmail(ownerMail(), "📅 ကြိုတင်မှာယူမှုအသစ် - " + d.name, `${d.name} (${d.phone})\n${d.date} ${d.time} · ${d.guests} ယောက်\n${d.note || ""}`);
+      return json({ ok: true });
+    }
+    return json({ ok: false, error: "unknown action" });
+  } finally { lock.releaseLock(); }
+}
+
+function placeOrder(d) {
+  const t = readTables().find(x => x.no === Number(d.table));
+  if (!t || !t.open) return { ok: false, error: "table closed" };
+
+  const sh = sheet("Menu");
+  const { h, v } = rows("Menu");
+  const ci = h.indexOf("id"), cs = h.indexOf("stock"), ca = h.indexOf("available");
+  for (const it of d.items) {
+    const r = v.find(x => String(x[ci]) === it.id);
+    if (!r || !bool(r[ca])) return { ok: false, error: "soldout", id: it.id };
+    if (r[cs] !== "" && Number(r[cs]) < it.qty) return { ok: false, error: "soldout", id: it.id };
+  }
+  // ပွဲရေ နုတ်ခြင်း — 0 ရောက်ရင် website မှာ "ကုန်သွားပါပြီ" အလိုအလျောက်ပြ
+  for (const it of d.items) {
+    const i = v.findIndex(x => String(x[ci]) === it.id);
+    if (v[i][cs] !== "") sh.getRange(i + 2, cs + 1).setValue(Number(v[i][cs]) - it.qty);
+  }
+  const id = "SM" + Utilities.formatDate(new Date(), "Asia/Seoul", "MMddHHmmss");
+  const text = d.items.map(i => `${i.name} x${i.qty}`).join("\n");
+  const o = sheet("Orders");
+  o.appendRow([new Date(), id, d.table, text, d.total, d.note || "", "new", "", false]);
+  o.getRange(o.getLastRow(), 9).insertCheckboxes();
+  o.getRange(o.getLastRow(), 1, 1, 9).setBackground("#fff4d6");
+  MailApp.sendEmail(ownerMail(), `🍜 Order အသစ် ${id} — ခုံ ${d.table}`, `${text}\n\nစုစုပေါင်း: ${d.total}\n${d.note || ""}`);
+  return { ok: true, orderId: id };
+}
+
+function saveSlip(d) {
+  const { h, v } = rows("Orders");
+  const i = v.findIndex(x => String(x[h.indexOf("order_id")]) === String(d.orderId));
+  if (i < 0) return { ok: false, error: "order not found" };
+  const it = DriveApp.getFoldersByName(SLIP_FOLDER);
+  const folder = it.hasNext() ? it.next() : DriveApp.createFolder(SLIP_FOLDER);
+  const blob = Utilities.newBlob(Utilities.base64Decode(d.image.split(",")[1]), "image/jpeg", d.orderId + ".jpg");
+  const file = folder.createFile(blob);
+  const o = sheet("Orders"), row = i + 2;
+  o.getRange(row, h.indexOf("status") + 1).setValue("💰 slip received");
+  o.getRange(row, h.indexOf("slip") + 1).setValue(file.getUrl());
+  o.getRange(row, 1, 1, h.length).setBackground("#ffd6d6");   // ပြေစာဝင် = အနီရောင် highlight (alert)
+  MailApp.sendEmail(ownerMail(), `💰 ငွေလွှဲပြေစာ ဝင်လာပါပြီ — ${d.orderId}`,
+    `Order ${d.orderId} (ခုံ ${v[i][h.indexOf("table")]}) အတွက် ပြေစာ ရောက်ပါပြီ။\n${file.getUrl()}\n\nစစ်ပြီးရင် Orders sheet မှာ "confirmed" ကို ✓ ခြစ်ပါ။ ဝယ်သူဆီ "လက်ခံရရှိပါပြီ" ပေါ်သွားပါမယ်။`,
+    { attachments: [blob] });
+  return { ok: true };
+}
+
+/* confirmed ✓ ခြစ်ရင် အစိမ်းရောင် ပြောင်း (Installable trigger မလိုပါ) */
+function onEdit(e) {
+  const sh = e.range.getSheet();
+  if (sh.getName() !== "Orders" || e.range.getColumn() !== 9 || e.range.getRow() < 2) return;
+  const on = e.range.getValue() === true;
+  sh.getRange(e.range.getRow(), 7).setValue(on ? "✅ confirmed" : "💰 slip received");
+  sh.getRange(e.range.getRow(), 1, 1, 9).setBackground(on ? "#d9f2dd" : "#ffd6d6");
+}
