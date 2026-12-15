@@ -13,6 +13,7 @@ const SLIP_FOLDER = "Shwe Myanmar Slips"; // ပြေစာပုံတွေ �
 /* ---------- one-time setup ---------- */
 function setup() {
   const ss = SpreadsheetApp.getActive();
+  setupSettings(); setupGallery();
   const make = (name, header, rows) => {
     let sh = ss.getSheetByName(name);
     if (!sh) sh = ss.insertSheet(name);
@@ -90,7 +91,7 @@ function doGet(e) {
     if (!r) return json({ ok: false });
     return json({ ok: true, status: r[h.indexOf("status")], confirmed: bool(r[h.indexOf("confirmed")]) });
   }
-  return json({ ok: true, menu: readMenu(), tables: readTables() });
+  return json({ ok: true, menu: readMenu(), tables: readTables(), settings: readSettings(), gallery: readGallery() });
 }
 
 /* ---------- POST: order / slip / reserve ---------- */
@@ -226,4 +227,72 @@ function fixOrders() {
   o.getRange(2, 9, Math.max(rows.length, 1), 1).insertCheckboxes();
   rows.forEach((r, i) => o.getRange(2 + i, 9).setValue(r[8] === true));
   SpreadsheetApp.getActive().toast(rows.length + " orders moved to the top");
+}
+
+
+/* ================= Settings (ဆိုင်ရှင် စိတ်ကြိုက်ပြင်ရန်) =================
+ * Settings tab ထဲက စာတွေကို ပြင်လိုက်တာနဲ့ website မှာ စက္ကန့် ၁၅ အတွင်း ပြောင်းပါမယ်။
+ * key ကော်လံကို မပြင်ပါနဲ့။ my / en / ko ကော်လံတွေကိုပဲ ပြင်ပါ။ ဘာသာတစ်ခုတည်း ဖြည့်ရင် ကျန်ဘာသာမှာလည်း အဲဒါပဲ ပြပါမယ်။
+ * Tab မရှိသေးရင် website က ပထမဆုံးဖွင့်တဲ့အခါ အလိုလို ဖန်တီးပေးပါမယ်။
+ */
+const SETTINGS_ROWS = [
+  ["brand", "ရွှေမြန်မာ", "", "", "ဆိုင်နာမည် (website ထိပ်ဆုံး logo)"],
+  ["brandEn", "SHWE MYANMAR", "", "", "ဆိုင်နာမည် အင်္ဂလိပ်လို (logo အောက်က စာလုံးသေး)"],
+  ["notice", "", "", "", "ကြေညာချက် — ဖြည့်ရင် website ထိပ်မှာ ရွှေရောင်ဘားနဲ့ ပြမယ် (ဥပမာ: ဒီနေ့ ၂၀% လျှော့စျေး)။ အလွတ်ထားရင် မပြ"],
+  ["heroTitle", "မြန်မာ့အရသာ<br>ရွှေရောင်ပွဲတော်", "The Golden Feast<br>of Myanmar", "미얀마의<br>황금빛 만찬", "ပထမစာမျက်နှာ ခေါင်းစဉ်ကြီး (<br> = စာကြောင်းခွဲ)"],
+  ["heroSub", "ရန်ကုန် <i>|</i> မန္တလေး <i>|</i> ရှမ်း <i>|</i> ရခိုင် <i>|</i> မွန် <i>|</i> ကချင်", "Yangon <i>|</i> Mandalay <i>|</i> Shan <i>|</i> Rakhine <i>|</i> Mon <i>|</i> Kachin", "양곤 <i>|</i> 만달레이 <i>|</i> 샨 <i>|</i> 라카인 <i>|</i> 몬 <i>|</i> 카친", "ခေါင်းစဉ်အောက်က စာကြောင်း"],
+  ["journeyDesc", "", "", "", "ဆိုင်အကြောင်း ရှင်းလင်းချက် (အလွတ်ထားရင် နမူနာစာ ပြ)"],
+  ["phone", "+82 00-0000-0000", "", "", "ဆိုင်ဖုန်းနံပါတ်"],
+  ["address", "ရွှေမြန်မာ, [ဆိုင်လိပ်စာ]", "Shwe Myanmar, [Address]", "쉐 미얀마, [주소]", "ဆိုင်လိပ်စာ"],
+  ["mapUrl", "https://maps.google.com/", "", "", "Google Maps link"],
+  ["resHours", "နေ့စဉ် 11:30 – 22:00", "Daily 11:30 – 22:00", "매일 11:30 – 22:00", "ဖွင့်ချိန် (အတိုချုပ်)"],
+  ["hours1", "11:30 – 15:00", "", "", "နေ့လယ်စာ အချိန်"],
+  ["hours2", "17:30 – 22:00", "", "", "ညစာ (တနင်္ဂနွေ–ကြာသပတေး)"],
+  ["hours3", "17:30 – 23:30", "", "", "ညစာ (သောကြာ–စနေ)"],
+  ["payLabel1", "KBZPay / WavePay", "", "", "ငွေလွှဲ app နာမည်"],
+  ["payNo1", "09-000-000-000", "", "", "ငွေလွှဲ ဖုန်းနံပါတ်"],
+  ["bank", "KBZ Bank", "", "", "ဘဏ်နာမည်"],
+  ["payNo2", "000-0000-0000-00", "", "", "ဘဏ်အကောင့်နံပါတ်"],
+  ["payName", "Shwe Myanmar", "", "", "အကောင့်ပိုင်ရှင် နာမည်"],
+  ["instagram", "https://instagram.com/", "", "", "Instagram link"],
+  ["facebook", "https://facebook.com/", "", "", "Facebook link"],
+  ["kakao", "https://pf.kakao.com/", "", "", "KakaoTalk link"]
+];
+function setupSettings() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName("Settings");
+  if (sh) return sh;
+  sh = ss.insertSheet("Settings", 0);
+  sh.getRange(1, 1, 1, 5).setValues([["key", "my (မြန်မာ)", "en (English)", "ko (한국어)", "ရှင်းလင်းချက်"]]).setFontWeight("bold").setBackground("#c8a165");
+  sh.getRange(2, 1, SETTINGS_ROWS.length, 5).setValues(SETTINGS_ROWS);
+  sh.getRange(2, 1, SETTINGS_ROWS.length, 1).setFontColor("#888888");
+  sh.getRange(2, 5, SETTINGS_ROWS.length, 1).setFontColor("#888888").setFontStyle("italic");
+  sh.setColumnWidths(2, 3, 260); sh.setColumnWidth(5, 420); sh.setFrozenRows(1);
+  return sh;
+}
+function readSettings() {
+  const sh = SpreadsheetApp.getActive().getSheetByName("Settings") || setupSettings();
+  const v = sh.getDataRange().getValues(); v.shift();
+  const out = {};
+  v.forEach(r => { if (r[0] !== "") out[String(r[0])] = { my: String(r[1] ?? ""), en: String(r[2] ?? ""), ko: String(r[3] ?? "") }; });
+  return out;
+}
+
+/* ================= Gallery (website ဓာတ်ပုံပြခန်း) =================
+ * image ကော်လံမှာ ပုံထည့်ပါ: Insert → Image → Image in cell၊ ဒါမှမဟုတ် Drive link / ပုံ URL။
+ * ပုံ ၆ ပုံအထိ website ရဲ့ ဓာတ်ပုံပြခန်းမှာ ပြပါမယ်။ အလွတ်ထားရင် နမူနာပုံတွေ ပြပါမယ်။
+ */
+function setupGallery() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName("Gallery");
+  if (sh) return sh;
+  sh = ss.insertSheet("Gallery");
+  sh.getRange(1, 1, 1, 2).setValues([["image", "caption"]]).setFontWeight("bold").setBackground("#c8a165");
+  sh.setColumnWidth(1, 220); sh.setColumnWidth(2, 260); sh.setFrozenRows(1);
+  return sh;
+}
+function readGallery() {
+  const sh = SpreadsheetApp.getActive().getSheetByName("Gallery") || setupGallery();
+  const v = sh.getDataRange().getValues(); v.shift();
+  return v.map(r => ({ img: imgOf(r[0]), cap: String(r[1] || "") })).filter(x => x.img).slice(0, 6);
 }

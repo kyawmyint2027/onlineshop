@@ -374,16 +374,23 @@ section .center h2{font-size:clamp(2.6rem,5.2vw,4.2rem)}
  .ftop,.fgrid,.copy{text-align:center}.fgrid .orn.left{justify-content:center}.fgrid .orn.left:before{display:block}.copy{flex-direction:column;gap:6px}
 }
 @media(hover:none){.card:hover{transform:none}.gal a:after{display:none}}
+
+#notice{display:none;position:relative;z-index:60;background:var(--gold);color:var(--bg);text-align:center;padding:9px 44px;font-size:.85rem;font-weight:600}
+#notice.show{display:block}#notice button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--bg)}
+body.has-notice header{top:var(--nh,0px)}
+.free{color:var(--gold);font-weight:600;font-size:.85em}
+.mi .left.low,.card .left.low{color:#ff8a65}
 </style>
 </head>
 <body>
-<div id="pre"><div class="em"><svg viewBox="0 0 100 100"><path d="M50 6 L58 30 L50 26 L42 30 Z M50 26 V44 M30 56 Q50 30 70 56 M22 70 Q50 40 78 70 M14 84 H86 M20 84 V70 M80 84 V70 M50 44 L64 56 L50 66 L36 56 Z"/></svg><b>ရွှေမြန်မာ</b><small>SHWE MYANMAR</small></div></div>
+<div id="pre"><div class="em"><svg viewBox="0 0 100 100"><path d="M50 6 L58 30 L50 26 L42 30 Z M50 26 V44 M30 56 Q50 30 70 56 M22 70 Q50 40 78 70 M14 84 H86 M20 84 V70 M80 84 V70 M50 44 L64 56 L50 66 L36 56 Z"/></svg><b data-s="brand">ရွှေမြန်မာ</b><small data-s="brandEn">SHWE MYANMAR</small></div></div>
 <div id="mnav"><button class="x" onclick="mnav.classList.remove('open')">×</button><a href="#journey" data-i="navAbout"></a><a href="#menu" data-i="navMenu"></a><a href="#gallery" data-i="navGallery"></a><a href="#reserve" data-i="navReserve"></a><a href="#visit" data-i="navVisit"></a><div class="orn"><i>◆</i></div><a class="oct solid caps" href="#reserve" style="font-size:.8rem"><span></span><em data-i="reserve"></em></a></div>
 <div id="lb" onclick="this.classList.remove('open')"><img alt=""></div>
 <button id="totop" aria-label="Top" onclick="scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg>↑</button>
+<div id="notice"><span id="noticeTx"></span><button onclick="notice.remove()">×</button></div>
 <header id="hdr">
  <div class="wrap nav">
-  <a class="brand" href="#top"><b>ရွှေမြန်မာ</b><small>SHWE MYANMAR</small></a>
+  <a class="brand" href="#top"><b data-s="brand">ရွှေမြန်မာ</b><small data-s="brandEn">SHWE MYANMAR</small></a>
   <nav class="links caps" id="links">
    <a href="#journey" data-i="navAbout"></a><a href="#menu" data-i="navMenu"></a><a href="#gallery" data-i="navGallery"></a><a href="#reserve" data-i="navReserve"></a><a href="#visit" data-i="navVisit"></a>
   </nav>
@@ -480,7 +487,7 @@ section .center h2{font-size:clamp(2.6rem,5.2vw,4.2rem)}
 <section id="reserve" class="border">
  <div class="wrap resv">
   <div class="rv"><span class="eyebrow caps" data-i="resEyebrow"></span><h2 data-i="resTitle"></h2><div class="orn left"><i>◆</i></div><p class="lead" data-i="resDesc"></p>
-   <div class="info" style="margin-top:30px"><p><b>☎</b><span>+82 00-0000-0000</span></p><p><b>◷</b><span data-i="resHours"></span></p><p><b>⌖</b><span data-i="address"></span></p></div></div>
+   <div class="info" style="margin-top:30px"><p><b>☎</b><span data-s="phone">+82 00-0000-0000</span></p><p id="freeLine" style="display:none"><b>◈</b><span id="freeTx"></span></p><p><b>◷</b><span data-i="resHours"></span></p><p><b>⌖</b><span data-i="address"></span></p></div></div>
   <form class="rf rv d1" id="rf">
    <label><span data-i="fName"></span><input required name="name"></label>
    <label><span data-i="fPhone"></span><input required name="phone" type="tel"></label>
@@ -507,19 +514,19 @@ section .center h2{font-size:clamp(2.6rem,5.2vw,4.2rem)}
 
 <footer id="visit">
  <div class="wrap">
-  <div class="ftop"><a class="brand" href="#top"><b>ရွှေမြန်မာ</b><small>SHWE MYANMAR</small></a></div>
+  <div class="ftop"><a class="brand" href="#top"><b data-s="brand">ရွှေမြန်မာ</b><small data-s="brandEn">SHWE MYANMAR</small></a></div>
   <div class="fgrid">
-   <div><h4 data-i="locTitle"></h4><div class="orn left"><i>◆</i></div><p data-i="address"></p><a class="flink caps" href="https://maps.google.com/" target="_blank" rel="noopener">⌖ <span data-i="directions"></span> ↗</a></div>
-   <div><h4 data-i="followTitle"></h4><div class="orn left"><i>◆</i></div><a class="flink caps" href="https://instagram.com/" target="_blank" rel="noopener">◎ Instagram ↗</a><a class="flink caps" href="https://facebook.com/" target="_blank" rel="noopener">ⓕ Facebook ↗</a><a class="flink caps" href="https://pf.kakao.com/" target="_blank" rel="noopener">💬 KakaoTalk ↗</a></div>
+   <div><h4 data-i="locTitle"></h4><div class="orn left"><i>◆</i></div><p data-i="address"></p><a class="flink caps" data-sh="mapUrl" href="https://maps.google.com/" target="_blank" rel="noopener">⌖ <span data-i="directions"></span> ↗</a></div>
+   <div><h4 data-i="followTitle"></h4><div class="orn left"><i>◆</i></div><a class="flink caps" data-sh="instagram" href="https://instagram.com/" target="_blank" rel="noopener">◎ Instagram ↗</a><a class="flink caps" data-sh="facebook" href="https://facebook.com/" target="_blank" rel="noopener">ⓕ Facebook ↗</a><a class="flink caps" data-sh="kakao" href="https://pf.kakao.com/" target="_blank" rel="noopener">💬 KakaoTalk ↗</a></div>
    <div class="hours"><h4 data-i="hoursTitle"></h4><div class="orn left"><i>◆</i></div>
-    <div><span data-i="lunch"></span><b>11:30 – 15:00</b></div><div><span data-i="dinner1"></span><b>17:30 – 22:00</b></div><div><span data-i="dinner2"></span><b>17:30 – 23:30</b></div></div>
+    <div><span data-i="lunch"></span><b data-s="hours1">11:30 – 15:00</b></div><div><span data-i="dinner1"></span><b data-s="hours2">17:30 – 22:00</b></div><div><span data-i="dinner2"></span><b data-s="hours3">17:30 – 23:30</b></div></div>
   </div>
   <div class="copy"><span>© <span id="year"></span> Shwe Myanmar — Demo Website</span><span data-i="footerText"></span></div>
  </div>
 </footer>
 
 <button class="cartbtn" id="cartbtn" onclick="openCart()">🧾 <span data-i="myOrder"></span> <b id="ccount">0</b></button>
-<a class="callcard" href="tel:+820000000000"><div class="ic">☎</div><div><small>SHWE MYANMAR</small><b data-i="callUs"></b><em>+82 00-0000-0000</em></div></a>
+<a class="callcard" id="callcard" href="tel:+820000000000"><div class="ic">☎</div><div><small data-s="brandEn">SHWE MYANMAR</small><b data-i="callUs"></b><em data-s="phone">+82 00-0000-0000</em></div></a>
 
 <div class="drawer" id="drawer"><div class="shade" onclick="closeCart()"></div>
  <div class="panel"><button class="x" onclick="closeCart()">×</button>
@@ -527,7 +534,7 @@ section .center h2{font-size:clamp(2.6rem,5.2vw,4.2rem)}
   <div id="citems"></div>
   <div class="tot"><span data-i="total"></span><span id="ctotal"></span></div>
   <div class="rf">
-   <label><span data-i="tableNo"></span><div class="tables" id="tables"></div></label>
+   <label><span><span data-i="tableNo"></span> <span class="free" id="free"></span></span><div class="tables" id="tables"></div></label>
    <label><span data-i="fNote"></span><textarea id="onote" rows="2"></textarea></label>
    <div class="err" id="oerr"></div>
    <button class="oct solid caps" id="osend" onclick="sendOrder()"><span></span><em data-i="sendOrder"></em></button>
@@ -537,7 +544,7 @@ section .center h2{font-size:clamp(2.6rem,5.2vw,4.2rem)}
    <div class="paycard">
     <span class="eyebrow caps" data-i="payEyebrow"></span>
     <p class="lead" data-i="payDesc"></p>
-    <div class="acct"><div><small>KBZPay / WavePay</small><b>09-000-000-000</b></div><div><small data-i="bank"></small><b>000-0000-0000-00</b></div><div><small data-i="accName"></small><b>Shwe Myanmar</b></div></div>
+    <div class="acct"><div><small data-s="payLabel1">KBZPay / WavePay</small><b data-s="payNo1">09-000-000-000</b></div><div><small data-i="bank"></small><b data-s="payNo2">000-0000-0000-00</b></div><div><small data-i="accName"></small><b data-s="payName">Shwe Myanmar</b></div></div>
     <label class="drop" id="drop"><input type="file" id="slip" accept="image/*" hidden><span id="dropTx" data-i="chooseSlip"></span><img id="slipPrev" alt=""></label>
     <button class="oct solid caps" id="slipSend" onclick="sendSlip()" style="width:100%"><span></span><em data-i="sendSlip"></em></button>
     <div class="status" id="pstat"></div>
@@ -583,7 +590,7 @@ slipNeed:"ပြေစာပုံ အရင်ရွေးပါ။",slipSent:"
 ex1T:"မူရင်းအရသာ",ex1D:"ဒေသအသီးသီးက မိသားစုချက်နည်းတွေကို နေ့စဉ် လတ်လတ်ဆတ်ဆတ် ချက်ပြုတ်ပါတယ်။",ex2T:"ဖုန်းနဲ့ မှာယူ",ex2D:"ခုံနံပါတ်ရွေးပြီး ဖုန်းကနေ တိုက်ရိုက်မှာ၊ ငွေလွှဲပြေစာပို့ရုံပါပဲ။",ex3T:"ပွဲတော်နှင့် အစည်းအဝေး",ex3D:"မွေးနေ့၊ မိသားစုစားပွဲ၊ ကုမ္ပဏီပွဲတွေအတွက် နေရာ သီးသန့် စီစဉ်ပေးပါတယ်။",
 pb1E:"Our Food",pb1T:"အရသာ <em>ခရီးစဉ်</em>",pb1D:"မုန့်ဟင်းခါး တစ်ပွဲကနေ ရှမ်းခေါက်ဆွဲအထိ — မြန်မာပြည်ရဲ့ ဒေသစုံ အရသာတွေကို စားပွဲတစ်ခုတည်းမှာ။",
 pb2E:"Tea & Evenings",pb2T:"လက်ဖက်ရည် <em>တစ်ခွက်</em>",pb2D:"ညနေခင်း စကားဝိုင်းအတွက် ချိုဆိမ့်တဲ့ လက်ဖက်ရည်နဲ့ အဆာပြေ။ ခုံကနေ တိုက်ရိုက် မှာလိုက်ပါ။",
-okTitle:"လက်ခံရရှိပါပြီ",okText:"Order {id} အတွက် ငွေလွှဲမှုကို ဆိုင်က အတည်ပြုပြီးပါပြီ။ ကျေးဇူးတင်ပါတယ်! 🙏"},
+freeTables:"(ခုံလွတ် {n} / {t})",freeToday:"ယခု ခုံလွတ် {n} / {t}",noTable:"ယခု ခုံလွတ် မရှိပါ",notice:"",okTitle:"လက်ခံရရှိပါပြီ",okText:"Order {id} အတွက် ငွေလွှဲမှုကို ဆိုင်က အတည်ပြုပြီးပါပြီ။ ကျေးဇူးတင်ပါတယ်! 🙏"},
 
 en:{navAbout:"About",navMenu:"Menu",navGallery:"Gallery",navReserve:"Reservations",navVisit:"Contact",reserve:"Reservations",
 heroEyebrow:"Authentic Myanmar Kitchen",heroTitle:"The Golden Feast<br>of Myanmar",heroSub:"Yangon <i>|</i> Mandalay <i>|</i> Shan <i>|</i> Rakhine <i>|</i> Mon <i>|</i> Kachin",viewMenu:"View Menu",
@@ -613,7 +620,7 @@ slipNeed:"Please choose a receipt image first.",slipSent:"Receipt sent. The rest
 ex1T:"Authentic Flavour",ex1D:"Family recipes from every region, cooked fresh every single day.",ex2T:"Order by Phone",ex2D:"Pick your table, order from your phone and simply send the transfer receipt.",ex3T:"Events & Gatherings",ex3D:"Birthdays, family feasts and company dinners — we set the space for you.",
 pb1E:"Our Food",pb1T:"A Journey of <em>Flavour</em>",pb1D:"From a bowl of mohinga to Shan noodles — every region of Myanmar, served at one table.",
 pb2E:"Tea & Evenings",pb2T:"One More <em>Cup</em>",pb2D:"Sweet, creamy Burmese milk tea and snacks for long evening conversations. Order straight from your table.",
-okTitle:"Payment Received",okText:"The restaurant has confirmed your payment for order {id}. Thank you! 🙏"},
+freeTables:"({n} of {t} free)",freeToday:"Tables free now: {n} / {t}",noTable:"No tables free right now",notice:"",okTitle:"Payment Received",okText:"The restaurant has confirmed your payment for order {id}. Thank you! 🙏"},
 
 ko:{navAbout:"소개",navMenu:"메뉴",navGallery:"갤러리",navReserve:"예약",navVisit:"문의",reserve:"예약하기",
 heroEyebrow:"Authentic Myanmar Kitchen",heroTitle:"미얀마의<br>황금빛 만찬",heroSub:"양곤 <i>|</i> 만달레이 <i>|</i> 샨 <i>|</i> 라카인 <i>|</i> 몬 <i>|</i> 카친",viewMenu:"메뉴 보기",
@@ -643,7 +650,7 @@ slipNeed:"영수증 이미지를 먼저 선택해 주세요.",slipSent:"영수�
 ex1T:"정통의 맛",ex1D:"각 지역의 가정식 레시피를 매일 신선하게 조리합니다.",ex2T:"휴대폰 주문",ex2D:"테이블을 고르고 휴대폰으로 주문한 뒤 이체 영수증만 보내 주세요.",ex3T:"행사 · 모임",ex3D:"생일, 가족 모임, 회식을 위한 공간을 준비해 드립니다.",
 pb1E:"Our Food",pb1T:"맛의 <em>여정</em>",pb1D:"모힝가 한 그릇부터 샨 누들까지 — 미얀마 각 지역의 맛을 한 테이블에서.",
 pb2E:"Tea & Evenings",pb2T:"한 잔의 <em>여유</em>",pb2D:"달콤하고 부드러운 미얀마 밀크티와 간식. 테이블에서 바로 주문하세요.",
-okTitle:"입금 확인 완료",okText:"주문 {id}의 입금이 매장에서 확인되었습니다. 감사합니다! 🙏"}};
+freeTables:"(빈 테이블 {n} / {t})",freeToday:"현재 빈 테이블 {n} / {t}",noTable:"현재 빈 테이블이 없습니다",notice:"",okTitle:"입금 확인 완료",okText:"주문 {id}의 입금이 매장에서 확인되었습니다. 감사합니다! 🙏"}};
 
 /* Demo menu (Google Sheet မချိတ်ရသေးရင် ဒါကိုသုံး) */
 const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=75`;
@@ -724,7 +731,7 @@ function confirmed(){clearInterval(poll);localStorage.removeItem("sm_order");$("
 
 /* load menu & tables from Google Sheet */
 async function loadMenu(){if(!API_URL){live=false;return}
- try{const r=await fetch(API_URL+"?action=menu").then(r=>r.json());if(r.menu&&r.menu.length){MENU=r.menu;live=true}if(r.tables&&r.tables.length)TABLES=r.tables;}catch(e){live=false}renderAll();}
+ try{const r=await fetch(API_URL+"?action=menu").then(r=>r.json());if(r.menu&&r.menu.length){MENU=r.menu;live=true}if(r.tables&&r.tables.length)TABLES=r.tables;if(r.gallery&&r.gallery.length){const im=[...document.querySelectorAll(".gal img")];r.gallery.forEach((g,i)=>{if(im[i]&&im[i].dataset.src!==g.img){im[i].src=g.img;im[i].dataset.src=g.img;im[i].alt=g.cap||""}})}if(r.settings&&JSON.stringify(r.settings)!==JSON.stringify(SETTINGS)){SETTINGS=r.settings;applySettings();setLang(lang);}}catch(e){live=false}renderAll();}
 
 /* reservation form */
 $("#rf").addEventListener("submit",async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
@@ -763,11 +770,28 @@ addEventListener("scroll",onScroll,{passive:true});onScroll();
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=el.dataset.s||"";const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1600);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
 document.querySelectorAll("[data-n]").forEach(e=>cio.observe(e));
 /* lightbox */
-document.querySelectorAll(".gal a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const src=a.querySelector("img").src.replace(/w=\d+/,"w=1800");$("#lb img").src=src;$("#lb").classList.add("open")}));
+document.querySelectorAll(".gal a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const im0=a.querySelector("img").src;const src=im0.includes("unsplash")?im0.replace(/w=\d+/,"w=1800"):im0;$("#lb img").src=src;$("#lb").classList.add("open")}));
 /* mobile nav close on click */
 document.querySelectorAll("#mnav a").forEach(a=>a.addEventListener("click",()=>mnav.classList.remove("open")));
 /* hero slide counter */
 setInterval(()=>{const i=[...document.querySelectorAll(".hero .slide")].findIndex(x=>x.classList.contains("on"));$("#cnum").textContent="0"+(i+1)},500);
+
+/* ===== owner settings from Google Sheet (Settings tab) ===== */
+let SETTINGS={};
+function applySettings(){
+ for(const [k,v] of Object.entries(SETTINGS)){
+  if(k in T.my){["my","en","ko"].forEach(l=>{const x=(v[l]||v.my||"");if(x!==""||k==="notice")T[l][k]=x;});continue;}
+  const val=v.my||v.en||"";if(val==="")continue;
+  document.querySelectorAll(`[data-s="${k}"]`).forEach(e=>e.textContent=val);
+  document.querySelectorAll(`[data-sh="${k}"]`).forEach(e=>e.href=val);
+  if(k==="phone")$("#callcard").href="tel:"+val.replace(/[^\d+]/g,"");
+  if(k==="brand")document.title=val+" | "+((SETTINGS.brandEn||{}).my||"Restaurant");
+ }}
+function renderFree(){const n=TABLES.filter(x=>x.open).length,tt=TABLES.length;
+ $("#free").textContent=t("freeTables",{n,t:tt});
+ $("#freeLine").style.display=tt?"":"none";$("#freeTx").textContent=n?t("freeToday",{n,t:tt}):t("noTable");
+ const nt=(T[lang].notice||"").trim();$("#noticeTx").textContent=nt;const nb=$("#notice");if(nb){nb.classList.toggle("show",!!nt);document.body.classList.toggle("has-notice",!!nt);document.documentElement.style.setProperty("--nh",nt?nb.offsetHeight+"px":"0px");}}
+const _renderAll2=renderAll;renderAll=function(){_renderAll2();renderFree();};
 setLang(lang);
 </script>
 </body></html>
