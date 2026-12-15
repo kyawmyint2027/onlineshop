@@ -237,14 +237,6 @@ footer p{color:var(--muted);margin:0 0 12px}
 .panel .rf{padding:0;border:0;background:none;grid-template-columns:1fr}
 .panel .err{color:#e6927f;font-size:.86rem;min-height:1.2em}
 .tables{display:flex;flex-wrap:wrap;gap:8px}
-.otype{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
-.otype button{background:var(--bg);border:1px solid var(--line);color:var(--cream);padding:12px 6px;cursor:pointer;font:500 .82rem "Noto Sans Myanmar",Montserrat,"Noto Sans KR",sans-serif;line-height:1.35}
-.otype button b{display:block;font-size:1.3rem;margin-bottom:4px}
-.otype button.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
-.free{font-size:.8rem;color:var(--gold);margin-left:8px;font-weight:600}
-.otip{font-size:.8rem;color:var(--muted);margin:0 0 4px}
-.due{display:flex;justify-content:space-between;margin:14px 0 4px;padding:12px 14px;border:1px solid var(--gold);color:var(--gold2);font-weight:600}
-.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.panel .rf input,.panel .rf textarea{width:100%;box-sizing:border-box;min-width:0}
 .tables button{width:52px;height:44px;background:var(--bg);border:1px solid var(--line);color:var(--cream);cursor:pointer;font:500 .95rem Montserrat,sans-serif}
 .tables button.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
 .tables button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
@@ -395,7 +387,7 @@ footer p{color:var(--muted);margin:0 0 12px}
  </div>
 </footer>
 
-<button class="cartbtn show" id="cartbtn" onclick="openCart()">🧾 <span data-i="myOrder"></span> <b id="ccount">0</b></button>
+<button class="cartbtn" id="cartbtn" onclick="openCart()">🧾 <span data-i="myOrder"></span> <b id="ccount">0</b></button>
 <a class="callcard" href="tel:+820000000000"><div class="ic">☎</div><div><small>SHWE MYANMAR</small><b data-i="callUs"></b><em>+82 00-0000-0000</em></div></a>
 
 <div class="drawer" id="drawer"><div class="shade" onclick="closeCart()"></div>
@@ -404,12 +396,7 @@ footer p{color:var(--muted);margin:0 0 12px}
   <div id="citems"></div>
   <div class="tot"><span data-i="total"></span><span id="ctotal"></span></div>
   <div class="rf">
-   <div class="otype" id="otype"></div>
-   <p class="otip" id="otip"></p>
-   <label id="tblWrap"><span><span data-i="tableNo"></span><span class="free" id="free"></span></span><div class="tables" id="tables"></div></label>
-   <div id="infoWrap"><div class="twocol"><label><span data-i="fName"></span><input id="oname"></label><label><span data-i="fPhone"></span><input id="ophone" type="tel"></label></div>
-   <label id="timeWrap"><span data-i="bookWhen"></span><input id="otime" type="datetime-local"></label></div>
-   <div class="due" id="due"></div>
+   <label><span data-i="tableNo"></span><div class="tables" id="tables"></div></label>
    <label><span data-i="fNote"></span><textarea id="onote" rows="2"></textarea></label>
    <div class="err" id="oerr"></div>
    <button class="oct solid caps" id="osend" onclick="sendOrder()"><span></span><em data-i="sendOrder"></em></button>
@@ -419,7 +406,6 @@ footer p{color:var(--muted);margin:0 0 12px}
    <div class="paycard">
     <span class="eyebrow caps" data-i="payEyebrow"></span>
     <p class="lead" data-i="payDesc"></p>
-    <div class="due" id="due2"></div>
     <div class="acct"><div><small>KBZPay / WavePay</small><b>09-000-000-000</b></div><div><small data-i="bank"></small><b>000-0000-0000-00</b></div><div><small data-i="accName"></small><b>Shwe Myanmar</b></div></div>
     <label class="drop" id="drop"><input type="file" id="slip" accept="image/*" hidden><span id="dropTx" data-i="chooseSlip"></span><img id="slipPrev" alt=""></label>
     <button class="oct solid caps" id="slipSend" onclick="sendSlip()" style="width:100%"><span></span><em data-i="sendSlip"></em></button>
@@ -463,10 +449,6 @@ errTable:"ခုံနံပါတ် ရွေးပေးပါ။",errEmpty:"
 orderOk:"✓ Order {id} (ခုံ {t}) မီးဖိုချောင်ကို ရောက်ပါပြီ။",
 payEyebrow:"ငွေပေးချေရန်",payDesc:"အောက်ပါအကောင့်သို့ ငွေလွှဲပြီး ပြေစာ (screenshot) ကို ပို့ပေးပါ။",bank:"KBZ Bank",accName:"အကောင့်အမည်",chooseSlip:"📎 ငွေလွှဲပြေစာပုံ ရွေးရန်",sendSlip:"ပြေစာ ပို့မည်",
 slipNeed:"ပြေစာပုံ အရင်ရွေးပါ။",slipSent:"ပြေစာ ပို့ပြီးပါပြီ။ ဆိုင်က စစ်ဆေးနေပါသည်...",
-otDine:"ဆိုင်ထဲမှာ စားမည်",otTake:"ပါဆယ် ယူမည်",otBook:"ခုံ ကြိုတင်ယူမည်",
-tipDine:"ခုံနံပါတ်ရွေးပြီး ဟင်းမှာပါ။ ငွေအပြည့်လွှဲပြီး ပြေစာပို့ပါ။",tipTake:"ခုံမလိုပါ။ ဟင်းမှာပြီး ငွေအပြည့်လွှဲကာ ပြေစာပို့ပါ။",tipBook:"ခုံကြိုတင်ယူရန် ငွေ 50% (ဟင်းမမှာရင် ₩{d}) ကြိုလွှဲပါ။ ဟင်းမမှာလည်း ရပါတယ်။",
-freeTables:"(ခုံလွတ် {n} / {t})",bookWhen:"လာမည့် ရက်/အချိန်",payNow:"ယခု လွှဲရမည့်ငွေ",errInfo:"အမည်နဲ့ ဖုန်းနံပါတ် ထည့်ပါ။",errWhen:"လာမည့် ရက်/အချိန် ရွေးပါ။",errNoTable:"ခုံလွတ် မရှိတော့ပါ။",
-takeaway:"ပါဆယ်",orderOkTake:"✓ Order {id} (ပါဆယ်) ဆိုင်ကို ရောက်ပါပြီ။",orderOkBook:"✓ ခုံ {t} ကို {id} ဖြင့် ယာယီ ထိန်းထားပါပြီ။ ငွေ 50% လွှဲပြီး ပြေစာပို့မှ အတည်ဖြစ်ပါမည်။",
 okTitle:"လက်ခံရရှိပါပြီ",okText:"Order {id} အတွက် ငွေလွှဲမှုကို ဆိုင်က အတည်ပြုပြီးပါပြီ။ ကျေးဇူးတင်ပါတယ်! 🙏"},
 
 en:{navAbout:"About",navMenu:"Menu",navGallery:"Gallery",navReserve:"Reservations",navVisit:"Contact",reserve:"Reservations",
@@ -494,10 +476,6 @@ errTable:"Please choose a table number.",errEmpty:"Please add a dish first.",err
 orderOk:"✓ Order {id} (table {t}) has reached the kitchen.",
 payEyebrow:"Payment",payDesc:"Transfer to the account below and send us the receipt screenshot.",bank:"KBZ Bank",accName:"Account name",chooseSlip:"📎 Choose receipt image",sendSlip:"Send Receipt",
 slipNeed:"Please choose a receipt image first.",slipSent:"Receipt sent. The restaurant is checking...",
-otDine:"Dine in",otTake:"Takeaway",otBook:"Book a table",
-tipDine:"Pick your table and dishes. Transfer the full amount and send the receipt.",tipTake:"No table needed. Order, transfer the full amount and send the receipt.",tipBook:"Pay a 50% deposit to hold the table (₩{d} if you order no dishes). Dishes are optional.",
-freeTables:"({n} of {t} free)",bookWhen:"Arrival date & time",payNow:"Amount to transfer now",errInfo:"Please enter your name and phone number.",errWhen:"Please choose your arrival time.",errNoTable:"No tables are free right now.",
-takeaway:"Takeaway",orderOkTake:"✓ Order {id} (takeaway) has reached the restaurant.",orderOkBook:"✓ Table {t} is on hold as {id}. Send the 50% deposit receipt to confirm.",
 okTitle:"Payment Received",okText:"The restaurant has confirmed your payment for order {id}. Thank you! 🙏"},
 
 ko:{navAbout:"소개",navMenu:"메뉴",navGallery:"갤러리",navReserve:"예약",navVisit:"문의",reserve:"예약하기",
@@ -525,10 +503,6 @@ errTable:"테이블 번호를 선택해 주세요.",errEmpty:"먼저 요리를 �
 orderOk:"✓ 주문 {id} (테이블 {t})이 주방에 전달되었습니다.",
 payEyebrow:"결제",payDesc:"아래 계좌로 이체 후 영수증 캡처를 보내 주세요.",bank:"KBZ Bank",accName:"예금주",chooseSlip:"📎 영수증 이미지 선택",sendSlip:"영수증 보내기",
 slipNeed:"영수증 이미지를 먼저 선택해 주세요.",slipSent:"영수증 전송 완료. 매장에서 확인 중입니다...",
-otDine:"매장 식사",otTake:"포장",otBook:"테이블 예약",
-tipDine:"테이블과 메뉴를 고르세요. 전액 이체 후 영수증을 보내 주세요.",tipTake:"테이블이 필요 없습니다. 주문 후 전액 이체하고 영수증을 보내 주세요.",tipBook:"예약금 50%를 이체하면 테이블이 확보됩니다 (메뉴 없이 예약 시 ₩{d}). 메뉴 주문은 선택입니다.",
-freeTables:"(빈 테이블 {n} / {t})",bookWhen:"방문 날짜·시간",payNow:"지금 이체할 금액",errInfo:"이름과 전화번호를 입력해 주세요.",errWhen:"방문 시간을 선택해 주세요.",errNoTable:"현재 빈 테이블이 없습니다.",
-takeaway:"포장",orderOkTake:"✓ 주문 {id} (포장)이 매장에 전달되었습니다.",orderOkBook:"✓ 테이블 {t}이(가) {id}로 임시 확보되었습니다. 예약금 50% 영수증을 보내면 확정됩니다.",
 okTitle:"입금 확인 완료",okText:"주문 {id}의 입금이 매장에서 확인되었습니다. 감사합니다! 🙏"}};
 
 /* Demo menu (Google Sheet မချိတ်ရသေးရင် ဒါကိုသုံး) */
@@ -548,8 +522,6 @@ let MENU=[
 {id:"m12",cat:"drink",price:4000,stock:25,available:true,name:{my:"ရှောက်သီးဖျော်ရည်",en:"Lime Soda",ko:"라임 소다"},desc:{my:"အေးအေး လန်းလန်း",en:"Cold and refreshing",ko:"시원하고 상큼한"}}];
 let TABLES=Array.from({length:12},(_,i)=>({no:i+1,open:![4,9].includes(i+1)}));
 
-const TABLE_DEPOSIT=10000; /* ဟင်းမမှာဘဲ ခုံကြိုယူရင် ကြိုလွှဲရမည့်ငွေ */
-let otype="dine",dueNow=0;
 let lang="my",cat="all",cart={},table=null,orderId=null,poll=null,live=false;
 const $=s=>document.querySelector(s);
 const t=(k,v={})=>(T[lang][k]||T.en[k]||"").replace(/\{(\w+)\}/g,(_,x)=>v[x]??"");
@@ -571,41 +543,28 @@ function renderMenu(){$("#mlist").innerHTML=MENU.filter(m=>cat==="all"||m.cat===
 function addItem(id){const m=MENU.find(x=>x.id===id);if(!m||isOut(m))return;const q=(cart[id]||0)+1;if(m.stock!==""&&m.stock!=null&&q>Number(m.stock))return;cart[id]=q;renderCart();
  const b=$("#cartbtn");b.animate([{transform:"scale(1)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:350});}
 function chg(id,d){cart[id]=(cart[id]||0)+d;const m=MENU.find(x=>x.id===id);if(m&&m.stock!==""&&m.stock!=null&&cart[id]>Number(m.stock))cart[id]=Number(m.stock);if(cart[id]<=0)delete cart[id];renderCart();}
-function renderCart(){const ids=Object.keys(cart);const n=ids.reduce((s,i)=>s+cart[i],0);$("#ccount").textContent=n;
+function renderCart(){const ids=Object.keys(cart);const n=ids.reduce((s,i)=>s+cart[i],0);$("#ccount").textContent=n;$("#cartbtn").classList.toggle("show",n>0);
  $("#citems").innerHTML=ids.length?ids.map(i=>{const m=MENU.find(x=>x.id===i);return m?`<div class="ci"><div class="nm">${m.name[lang]}<small>${money(m.price)}</small></div><div class="qty"><button onclick="chg('${i}',-1)">−</button><span>${cart[i]}</span><button onclick="chg('${i}',1)">+</button></div></div>`:""}).join(""):`<p class="lead" style="margin:20px 0">${t("empty")}</p>`;
  $("#ctotal").textContent=money(ids.reduce((s,i)=>{const m=MENU.find(x=>x.id===i);return s+(m?m.price*cart[i]:0)},0));
- const tot=cartTotal();
- $("#otype").innerHTML=[["dine","🍽"],["take","🛍"],["book","📅"]].map(([k,e])=>`<button type="button" class="${otype===k?"on":""}" onclick="otype='${k}';renderCart()"><b>${e}</b>${t("ot"+k[0].toUpperCase()+k.slice(1))}</button>`).join("");
- $("#otip").textContent=t("tip"+otype[0].toUpperCase()+otype.slice(1),{d:TABLE_DEPOSIT.toLocaleString()});
- $("#tblWrap").style.display=otype==="take"?"none":"";$("#infoWrap").style.display=otype==="dine"?"none":"";$("#timeWrap").style.display=otype==="book"?"":"none";
- const free=TABLES.filter(x=>x.open).length;$("#free").textContent=t("freeTables",{n:free,t:TABLES.length});
- if(table&&!(TABLES.find(x=>x.no===table)||{}).open)table=null;
- $("#tables").innerHTML=TABLES.map(x=>`<button type="button" class="${table===x.no?"on":""}" ${x.open?"":"disabled"} onclick="table=${x.no};renderCart()">${x.no}</button>`).join("");
- dueNow=otype==="book"?(tot?Math.ceil(tot/2):TABLE_DEPOSIT):tot;$("#due").innerHTML=`<span>${t("payNow")}</span><span>${money(dueNow)}</span>`;}
-function cartTotal(){return Object.keys(cart).reduce((s,i)=>{const m=MENU.find(x=>x.id===i);return s+(m?m.price*cart[i]:0)},0)}
+ $("#tables").innerHTML=TABLES.map(x=>`<button type="button" class="${table===x.no?"on":""}" ${x.open?"":"disabled"} onclick="table=${x.no};renderCart()">${x.no}</button>`).join("");}
 function openCart(){$("#drawer").classList.add("open");renderCart();}
 function closeCart(){$("#drawer").classList.remove("open");}
 
 async function api(body){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});return r.json();}
 
 async function sendOrder(){const err=$("#oerr");err.textContent="";const ids=Object.keys(cart);
- if(!ids.length&&otype!=="book")return err.textContent=t("errEmpty");
- if(otype!=="take"&&!TABLES.some(x=>x.open))return err.textContent=t("errNoTable");
- if(otype!=="take"&&!table)return err.textContent=t("errTable");
- const name=$("#oname").value.trim(),phone=$("#ophone").value.trim(),when=$("#otime").value;
- if(otype!=="dine"&&(!name||!phone))return err.textContent=t("errInfo");
- if(otype==="book"&&!when)return err.textContent=t("errWhen");
+ if(!ids.length)return err.textContent=t("errEmpty");if(!table)return err.textContent=t("errTable");
  const items=ids.map(i=>{const m=MENU.find(x=>x.id===i);return{id:i,name:m.name.my+" / "+m.name.en,qty:cart[i],price:m.price}});
  const total=items.reduce((s,i)=>s+i.qty*i.price,0);const btn=$("#osend");btn.disabled=true;btn.querySelector("em").textContent=t("sending");
  try{let res;
-  if(API_URL){res=await api({action:"order",type:otype,table:otype==="take"?"":table,items,total,due:dueNow,name,phone,when,note:$("#onote").value,lang});}
+  if(API_URL){res=await api({action:"order",table,items,total,note:$("#onote").value,lang});}
   else{for(const it of items){const m=MENU.find(x=>x.id===it.id);if(isOut(m)||it.qty>m.stock){res={ok:false,error:"soldout",id:it.id};break}}
-   if(!res){items.forEach(it=>{MENU.find(x=>x.id===it.id).stock-=it.qty});if(otype==="book"){const tb=TABLES.find(x=>x.no===table);if(tb)tb.open=false}res={ok:true,orderId:"SM"+String(Date.now()).slice(-5)};await new Promise(r=>setTimeout(r,700));}}
+   if(!res){items.forEach(it=>{MENU.find(x=>x.id===it.id).stock-=it.qty});res={ok:true,orderId:"SM"+String(Date.now()).slice(-5)};await new Promise(r=>setTimeout(r,700));}}
   if(!res.ok){if(res.error==="soldout"){const m=MENU.find(x=>x.id===res.id);err.textContent=t("errSold",{name:m?m.name[lang]:res.id});await loadMenu();}else err.textContent=res.error||t("errNet");return;}
   orderId=res.orderId;localStorage.setItem("sm_order",orderId);
-  $("#ook").textContent=t(otype==="take"?"orderOkTake":otype==="book"?"orderOkBook":"orderOk",{id:orderId,t:table});$("#due2").innerHTML=`<span>${t("payNow")}</span><span>${money(dueNow)}</span>`;$("#paybox").style.display="block";
+  $("#ook").textContent=t("orderOk",{id:orderId,t:table});$("#paybox").style.display="block";
   document.querySelector(".panel .rf").style.display="none";$("#citems").style.opacity=.5;
-  cart={};table=null;renderAll();
+  cart={};renderAll();$("#cartbtn").classList.add("show");
  }catch(e){err.textContent=t("errNet")}finally{btn.disabled=false;btn.querySelector("em").textContent=t("sendOrder")}}
 
 /* receipt slip */
