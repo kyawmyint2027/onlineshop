@@ -27,7 +27,7 @@ function setup() {
   const menu = make("Menu",
     ["id","category","name_my","name_en","name_ko","desc_my","desc_en","desc_ko","price","stock","available","image","signature","tag"],
     [
-      ["m1","noodle","မုန့်ဟင်းခါး","Mohinga","모힝가","ငါးဟင်းရည် ခေါက်ဆွဲ၊ ပဲကြော်၊ ဘဲဥ","Fish broth rice noodles, fritters, egg","생선 육수 쌀국수, 튀김, 달걀",12000,9,true,"https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=75",true,""],
+      ["m1","noodle","မုန့်ဟင်းခါး","Mohinga","모힝가","ငါးဟင်းရည် ခေါက်ဆွဲ၊ ပဲကြော်၊ ဘဲဥ","Fish broth rice noodles, fritters, egg","생선 육수 쌀국수, 튀김, 달걀",12000,9,true,"https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=800&q=75",true,""],
       ["m2","starter","လက်ဖက်သုပ်","Tea Leaf Salad","러펫 똑","ရှမ်းလက်ဖက်၊ ပဲကြော်စုံ၊ ခရမ်းချဉ်","Shan tea leaves, crunchy beans, tomato","샨 찻잎, 바삭한 콩, 토마토",11000,15,true,"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=75",true,""],
       ["m3","main","ကြက်သားဆီပြန်","Chicken Curry","치킨 커리","မြန်မာ့ရိုးရာ ဆီပြန်ဟင်း၊ ထမင်းနှင့်","Classic Burmese oil curry with rice","전통 미얀마식 커리와 밥",16000,6,true,"https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=75",true,""],
       ["m4","noodle","ရှမ်းခေါက်ဆွဲ","Shan Noodles","샨 누들","ကြက်သား/ဝက်သား ခေါက်ဆွဲ၊ မုန်ညင်းချဉ်","Rice noodles, minced meat, pickles","다진 고기 쌀국수, 피클",13000,10,true,"",false,"Shan"],
