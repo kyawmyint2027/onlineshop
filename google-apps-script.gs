@@ -41,7 +41,7 @@ function setup() {
   const tables = make("Tables", ["table","open"], Array.from({length: 12}, (_, i) => [i + 1, true]));
   tables.getRange("B2:B").insertCheckboxes();
 
-  const orders = make("Orders", ["time","order_id","table","items","total","note","status","slip","confirmed"], []);
+  const orders = make("Orders", ["time","order_id","table","items","total","note","status","slip","confirmed","type","to_pay"], []);
   orders.getRange("I2:I1000").insertCheckboxes();
 
   make("Reservations", ["time","name","phone","date","time_slot","guests","note"], []);
@@ -112,8 +112,13 @@ function doPost(e) {
 }
 
 function placeOrder(d) {
-  const t = readTables().find(x => x.no === Number(d.table));
-  if (!t || !t.open) return { ok: false, error: "table closed" };
+  const type = d.type || "dine";                       // dine = ဆိုင်ထဲစား, take = ပါဆယ်, book = ခုံကြိုယူ
+  d.items = d.items || [];
+  if (type !== "take") {
+    const t = readTables().find(x => x.no === Number(d.table));
+    if (!t || !t.open) return { ok: false, error: "table closed" };
+  }
+  if (!d.items.length && type !== "book") return { ok: false, error: "empty" };
 
   const sh = sheet("Menu");
   const { h, v } = rows("Menu");
@@ -129,16 +134,27 @@ function placeOrder(d) {
     if (v[i][cs] !== "") sh.getRange(i + 2, cs + 1).setValue(Number(v[i][cs]) - it.qty);
   }
   const id = "SM" + Utilities.formatDate(new Date(), "Asia/Seoul", "MMddHHmmss");
-  const text = d.items.map(i => `${i.name} x${i.qty}`).join("\n");
+  const typeTx = { dine: "🍽 ဆိုင်ထဲစား", take: "🛍 ပါဆယ်", book: "📅 ခုံကြိုယူ" }[type];
+  const text = d.items.length ? d.items.map(i => `${i.name} x${i.qty}`).join("\n") : "(ခုံသာ — ဟင်းမမှာ)";
+  const who = [d.name, d.phone ? "📞 " + d.phone : "", d.when ? "လာမည်: " + String(d.when).replace("T", " ") : ""].filter(Boolean).join(" · ");
+  const note = [who, d.note || ""].filter(Boolean).join("\n");
+  const tableTx = type === "take" ? "🛍 ပါဆယ်" : d.table;
   const o = sheet("Orders");
+  if (o.getRange(1, 10).getValue() !== "type") o.getRange(1, 10, 1, 2).setValues([["type", "to_pay"]]).setFontWeight("bold").setBackground("#c8a165");
   // The confirmed column already holds checkboxes (FALSE) far down, so
   // appendRow would add the order below row 1000. Use the first row whose
   // order_id is empty instead.
   const r = firstEmptyRow(o, 2);
-  o.getRange(r, 1, 1, 9).setValues([[new Date(), id, d.table, text, d.total, d.note || "", "new", "", false]]);
+  o.getRange(r, 1, 1, 11).setValues([[new Date(), id, tableTx, text, d.total, note, "new", "", false, typeTx, d.due || d.total]]);
   o.getRange(r, 9).insertCheckboxes();
-  o.getRange(r, 1, 1, 9).setBackground("#fff4d6");
-  MailApp.sendEmail(ownerMail(), `🍜 Order အသစ် ${id} — ခုံ ${d.table}`, `${text}\n\nစုစုပေါင်း: ${d.total}\n${d.note || ""}`);
+  o.getRange(r, 1, 1, 11).setBackground("#fff4d6");
+  // ခုံကြိုယူရင် ခုံကို အလိုအလျောက်ပိတ် (website မှာ ခုံလွတ် အရေအတွက် လျော့) — ပြန်လွတ်ရင် Tables မှာ open ✓ ပြန်ခြစ်ပါ
+  if (type === "book") {
+    const tv = sheet("Tables").getRange(2, 1, Math.max(sheet("Tables").getLastRow() - 1, 1), 1).getValues();
+    const ti = tv.findIndex(x => Number(x[0]) === Number(d.table));
+    if (ti >= 0) sheet("Tables").getRange(ti + 2, 2).setValue(false);
+  }
+  MailApp.sendEmail(ownerMail(), `🍜 ${typeTx} ${id} — ${tableTx}`, `${text}\n\nစုစုပေါင်း: ${d.total}\nယခုလွှဲရမည်: ${d.due || d.total}\n${note}`);
   return { ok: true, orderId: id };
 }
 
@@ -156,6 +172,7 @@ function saveSlip(d) {
   try {
     // ပြေစာပုံကို ဇယားထဲမှာ တိုက်ရိုက်ပြ
     slipCell.setValue(SpreadsheetApp.newCellImage().setSourceUrl(d.image).setAltTextTitle(d.orderId).build());
+    SpreadsheetApp.flush();
   } catch (err) {
     file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
     slipCell.setFormula('=IMAGE("https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w400")');
@@ -163,9 +180,9 @@ function saveSlip(d) {
   slipCell.setNote("ပုံအကြီး: " + file.getUrl());
   o.setColumnWidth(h.indexOf("slip") + 1, 160);
   o.setRowHeight(row, 160);
-  o.getRange(row, 1, 1, h.length).setBackground("#ffd6d6");   // ပြေစာဝင် = အနီရောင် highlight (alert)
+  o.getRange(row, 1, 1, Math.max(h.length, 11)).setBackground("#ffd6d6");   // ပြေစာဝင် = အနီရောင် highlight (alert)
   MailApp.sendEmail(ownerMail(), `💰 ငွေလွှဲပြေစာ ဝင်လာပါပြီ — ${d.orderId}`,
-    `Order ${d.orderId} (ခုံ ${v[i][h.indexOf("table")]}) အတွက် ပြေစာ ရောက်ပါပြီ။\n${file.getUrl()}\n\nစစ်ပြီးရင် Orders sheet မှာ "confirmed" ကို ✓ ခြစ်ပါ။ ဝယ်သူဆီ "လက်ခံရရှိပါပြီ" ပေါ်သွားပါမယ်။`,
+    `Order ${d.orderId} (${v[i][h.indexOf("table")]}) အတွက် ပြေစာ ရောက်ပါပြီ။\n${file.getUrl()}\n\nစစ်ပြီးရင် Orders sheet မှာ "confirmed" ကို ✓ ခြစ်ပါ။ ဝယ်သူဆီ "လက်ခံရရှိပါပြီ" ပေါ်သွားပါမယ်။`,
     { attachments: [blob] });
   return { ok: true };
 }
@@ -176,7 +193,7 @@ function onEdit(e) {
   if (sh.getName() !== "Orders" || e.range.getColumn() !== 9 || e.range.getRow() < 2) return;
   const on = e.range.getValue() === true;
   sh.getRange(e.range.getRow(), 7).setValue(on ? "✅ confirmed" : "💰 slip received");
-  sh.getRange(e.range.getRow(), 1, 1, 9).setBackground(on ? "#d9f2dd" : "#ffd6d6");
+  sh.getRange(e.range.getRow(), 1, 1, 11).setBackground(on ? "#d9f2dd" : "#ffd6d6");
 }
 
 
@@ -195,16 +212,16 @@ function fixOrders() {
   const o = sheet("Orders");
   const last = o.getLastRow();
   if (last < 2) return;
-  const rng = o.getRange(2, 1, last - 1, 9);
+  const rng = o.getRange(2, 1, last - 1, 11);
   const vals = rng.getValues();
   const rows = vals.filter(r => r[1] !== "" && r[1] !== null);   // rows with an order_id
   const formulas = rng.getFormulas().filter((f, i) => vals[i][1] !== "" && vals[i][1] !== null);
   rng.clearContent().setBackground(null);
   rows.forEach((r, i) => {
     const row = 2 + i;
-    o.getRange(row, 1, 1, 9).setValues([r]);
+    o.getRange(row, 1, 1, 11).setValues([r]);
     if (formulas[i][7]) o.getRange(row, 8).setFormula(formulas[i][7]);
-    o.getRange(row, 1, 1, 9).setBackground(r[8] === true ? "#d9f2dd" : "#fff4d6");
+    o.getRange(row, 1, 1, 11).setBackground(r[8] === true ? "#d9f2dd" : "#fff4d6");
   });
   o.getRange(2, 9, Math.max(rows.length, 1), 1).insertCheckboxes();
   rows.forEach((r, i) => o.getRange(2 + i, 9).setValue(r[8] === true));
