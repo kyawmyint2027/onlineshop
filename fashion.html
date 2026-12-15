@@ -485,7 +485,7 @@ let tt;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on
 /* header + page transition */
 addEventListener("scroll",()=>$("#hdr").classList.toggle("solid",scrollY>30),{passive:true});
 function goFood(e){e.preventDefault();const x=$("#pgx");x.classList.remove("off");x.classList.add("back");void x.offsetWidth;x.classList.add("go");setTimeout(()=>location.href="index.html",650);return false;}
-addEventListener("pageshow",()=>{const x=$("#pgx");x.className="";requestAnimationFrame(()=>requestAnimationFrame(()=>x.classList.add("off")));});
+addEventListener("pageshow",()=>{const x=$("#pgx");x.className="";setTimeout(()=>x.classList.add("off"),60);});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();});
 $("#yr").textContent=new Date().getFullYear();
 setLang(lang);
