@@ -186,3 +186,27 @@ function firstEmptyRow(sh, col) {
   for (let i = 0; i < vals.length; i++) if (vals[i][0] === "" || vals[i][0] === null) return i + 2;
   return sh.getMaxRows() + 1;
 }
+
+/**
+ * One-time fix: orders that were written below row 1000 are moved up
+ * to the top of the Orders sheet. Run it once from the Apps Script editor.
+ */
+function fixOrders() {
+  const o = sheet("Orders");
+  const last = o.getLastRow();
+  if (last < 2) return;
+  const rng = o.getRange(2, 1, last - 1, 9);
+  const vals = rng.getValues();
+  const rows = vals.filter(r => r[1] !== "" && r[1] !== null);   // rows with an order_id
+  const formulas = rng.getFormulas().filter((f, i) => vals[i][1] !== "" && vals[i][1] !== null);
+  rng.clearContent().setBackground(null);
+  rows.forEach((r, i) => {
+    const row = 2 + i;
+    o.getRange(row, 1, 1, 9).setValues([r]);
+    if (formulas[i][7]) o.getRange(row, 8).setFormula(formulas[i][7]);
+    o.getRange(row, 1, 1, 9).setBackground(r[8] === true ? "#d9f2dd" : "#fff4d6");
+  });
+  o.getRange(2, 9, Math.max(rows.length, 1), 1).insertCheckboxes();
+  rows.forEach((r, i) => o.getRange(2 + i, 9).setValue(r[8] === true));
+  SpreadsheetApp.getActive().toast(rows.length + " orders moved to the top");
+}
