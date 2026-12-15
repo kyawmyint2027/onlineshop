@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ရွှေမြန်မာ Fashion | SHWE MYANMAR</title>
+<meta name="description" content="Shwe Myanmar Fashion — အမျိုးသား၊ အမျိုးသမီး ဖက်ရှင် အွန်လိုင်းဆိုင်">
+<meta name="theme-color" content="#1a120e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a120e;--bg2:#221711;--bg3:#2b1d16;--gold:#c9a86a;--gold2:#e8cf98;--cream:#f4ead9;--muted:#b6a690;--line:#46332a;--red:#d8775f;--green:#8fbf8a;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Montserrat,"Noto Sans Myanmar","Noto Sans KR",system-ui,sans-serif;line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.serif,h1,h2,h3,h4{font-family:"Cormorant Garamond","Noto Sans Myanmar","Noto Sans KR",Georgia,serif;font-weight:500;margin:0}
+.caps{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:500}
+.wrap{width:min(1240px,100% - 40px);margin:0 auto}
+.eyebrow{color:var(--gold);display:block;margin-bottom:12px}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 24px;color:var(--gold);font-size:.7rem}
+.orn:before,.orn:after{content:"";width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn:after{transform:scaleX(-1)}
+
+/* page enter / leave */
+#pgx{position:fixed;inset:0;z-index:400;background:linear-gradient(135deg,#120c09,#2b1d16);transform:none;transition:transform .65s cubic-bezier(.77,0,.18,1);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#pgx.off{transform:translateX(-100%)}
+#pgx.back{transition:none;transform:translateX(100%)}
+#pgx.back.go{transition:transform .65s cubic-bezier(.77,0,.18,1);transform:none}
+.pgxIn{text-align:center;color:var(--gold2);font:500 2rem "Cormorant Garamond","Noto Sans Myanmar",serif}
+.pgxIn b{display:block;color:var(--gold);font-size:1.4rem;margin-bottom:8px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s,box-shadow .4s}
+header.solid{background:rgba(26,18,14,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;height:74px}
+.back{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--gold2);font-size:.78rem;transition:border-color .3s,background .3s;white-space:nowrap}
+.back .m{display:none}
+.back:hover{border-color:var(--gold);background:rgba(201,168,106,.1)}
+.brand{color:var(--gold2);text-align:center;line-height:1.05}
+.brand b{display:block;font:500 1.5rem "Cormorant Garamond","Noto Sans Myanmar",serif}
+.brand small{font-size:.54rem;letter-spacing:.42em;color:var(--gold)}
+.right{display:flex;align-items:center;gap:10px}
+.lang{background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:var(--cream);font-size:.78rem;cursor:pointer}
+.lang option{background:var(--bg2)}
+.cartBtn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.cartBtn:hover{background:rgba(201,168,106,.15)}
+.cartBtn svg{width:20px;height:20px}
+.cartBtn .n{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:var(--bg);font-size:.7rem;font-weight:600;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .3s var(--ease)}
+.cartBtn .n.on{transform:scale(1)}
+.cartBtn.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.18)}}
+
+/* hero */
+.hero{position:relative;height:min(92vh,820px);min-height:560px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s linear}
+.slide.on img{transform:scale(1)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,9,.88) 0%,rgba(18,12,9,.55) 45%,rgba(18,12,9,.15) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.heroIn{position:absolute;inset:0;z-index:2;display:flex;align-items:center}
+.heroIn .wrap{max-width:1240px}
+.heroTx{max-width:560px;animation:rise 1.1s .5s both var(--ease)}
+.heroTx h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;color:var(--cream)}
+.heroTx h1 em{font-style:italic;color:var(--gold2)}
+.heroTx p{color:var(--muted);margin:18px 0 30px;max-width:460px}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 30px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--bg);font-weight:600;cursor:pointer;transition:background .3s,color .3s,transform .2s}
+.btn:hover{background:var(--gold2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--gold2)}
+.btn.ghost:hover{background:rgba(201,168,106,.15)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.dots{position:absolute;z-index:3;bottom:36px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.dots button{width:34px;height:3px;border:0;background:rgba(244,234,217,.3);cursor:pointer;padding:0;transition:background .3s}
+.dots button.on{background:var(--gold)}
+
+/* collections strip */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-70px;position:relative;z-index:5}
+.col{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;border:1px solid var(--line)}
+.col img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.col:hover img{transform:scale(1.07)}
+.col:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,12,9,.85),transparent 60%)}
+.col span{position:absolute;z-index:2;left:20px;bottom:16px;font:500 1.5rem "Cormorant Garamond","Noto Sans Myanmar",serif;color:var(--cream)}
+.col small{display:block;font:500 .66rem Montserrat,sans-serif;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+
+/* shop */
+section{padding:90px 0}
+.head{text-align:center;max-width:620px;margin:0 auto 30px}
+.head h2{font-size:clamp(2rem,4.4vw,3rem);color:var(--cream)}
+.head p{color:var(--muted);margin:0}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;position:sticky;top:74px;z-index:20;padding:12px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.tabs button{padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:all .3s;font-size:.85rem}
+.tabs button:hover{color:var(--cream);border-color:var(--gold)}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(24px);animation:rise .7s forwards var(--ease)}
+.pic{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg3)}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .pic img{transform:scale(1.06)}
+.badges{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.bdg{padding:4px 10px;border-radius:999px;font-size:.66rem;font-weight:600;letter-spacing:.06em;backdrop-filter:blur(6px)}
+.bdg.new{background:var(--gold);color:var(--bg)}
+.bdg.in{background:rgba(26,18,14,.75);color:var(--green);border:1px solid rgba(143,191,138,.5)}
+.bdg.low{background:rgba(26,18,14,.75);color:var(--gold2);border:1px solid var(--gold)}
+.bdg.out{background:rgba(26,18,14,.85);color:var(--red);border:1px solid rgba(216,119,95,.6)}
+.card.sold .pic img{filter:grayscale(.85) brightness(.6)}
+.info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.info h3{font-size:1.28rem;line-height:1.25;color:var(--cream)}
+.price{color:var(--gold2);font-weight:600;font-size:1.02rem}
+.price s{color:var(--muted);font-weight:400;font-size:.82rem;margin-left:8px}
+.opt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.opt label{font-size:.68rem;color:var(--muted);min-width:42px;text-transform:uppercase;letter-spacing:.1em}
+.sz{min-width:36px;height:32px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--cream);cursor:pointer;font-size:.78rem;transition:all .2s}
+.sz:hover{border-color:var(--gold)}
+.sz.on{background:var(--cream);color:var(--bg);border-color:var(--cream);font-weight:600}
+.sz:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.cl{width:24px;height:24px;border-radius:50%;border:2px solid var(--bg2);box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:box-shadow .2s,transform .2s;padding:0}
+.cl:hover{transform:scale(1.1)}
+.cl.on{box-shadow:0 0 0 2px var(--gold)}
+.clName{font-size:.74rem;color:var(--muted)}
+.add{margin-top:auto;width:100%;padding:12px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer;font-weight:600;transition:all .3s}
+.add:hover:not(:disabled){background:var(--gold);color:var(--bg)}
+.add:disabled{border-color:var(--line);color:var(--muted);cursor:not-allowed}
+.add.ok{background:var(--green);border-color:var(--green);color:var(--bg)}
+.empty{text-align:center;color:var(--muted);padding:40px 0;grid-column:1/-1}
+
+/* perks */
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 0 90px}
+.perk{border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+.perk b{display:block;color:var(--gold);font-size:1.5rem;margin-bottom:6px}
+.perk h4{font-size:1.15rem;color:var(--cream)}
+.perk p{margin:4px 0 0;color:var(--muted);font-size:.84rem}
+footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--muted);font-size:.84rem}
+footer a{color:var(--gold2)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.scrim.on{opacity:1;visibility:visible}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg2);z-index:210;transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+#drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:1.6rem;color:var(--cream)}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--gold2);font-size:1.4rem;cursor:pointer;line-height:1}
+.x:hover{border-color:var(--gold)}
+.items{flex:1;overflow:auto;padding:10px 22px}
+.it{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.it img{width:76px;height:94px;object-fit:cover;border-radius:8px}
+.it h4{font-size:1.08rem;line-height:1.25;color:var(--cream)}
+.it .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;font-size:.76rem;color:var(--muted)}
+.it select{background:var(--bg3);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-size:.76rem}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px var(--line);vertical-align:middle;margin-right:4px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{width:30px;height:30px;border:0;background:transparent;color:var(--gold2);cursor:pointer;font-size:1rem}
+.qty span{min-width:24px;text-align:center;font-size:.86rem}
+.it .r{text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.it .r b{color:var(--gold2);font-size:.92rem;white-space:nowrap}
+.rm{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.74rem;text-decoration:underline;padding:0}
+.rm:hover{color:var(--red)}
+.df{padding:18px 22px 22px;border-top:1px solid var(--line);background:var(--bg)}
+.row{display:flex;justify-content:space-between;margin-bottom:6px;color:var(--muted);font-size:.9rem}
+.row.tot{color:var(--cream);font-size:1.1rem;font-weight:600;margin:10px 0 16px}
+.row.tot b{color:var(--gold2)}
+.df .btn{width:100%}
+.cempty{text-align:center;color:var(--muted);padding:60px 10px}
+.cempty b{display:block;font-size:2.4rem;color:var(--gold);margin-bottom:8px}
+
+/* checkout modal */
+#co{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#co.on{opacity:1;visibility:visible}
+#co .bx{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:18px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:28px;transform:translateY(30px) scale(.97);transition:transform .5s var(--ease)}
+#co.on .bx{transform:none}
+#co .x{position:absolute;top:16px;right:16px}
+#co h3{font-size:1.9rem;color:var(--cream);margin-bottom:4px}
+.sum{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:16px 0;font-size:.86rem;color:var(--muted)}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum .t{color:var(--cream);font-weight:600;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.sum .t b{color:var(--gold2)}
+.f{display:grid;gap:14px}
+.f label{display:grid;gap:6px;font-size:.78rem;color:var(--muted)}
+.f input,.f textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem;outline:none;transition:border-color .2s}
+.f input:focus,.f textarea:focus{border-color:var(--gold)}
+.f textarea{min-height:76px;resize:vertical}
+.pay{border:1px dashed var(--gold);border-radius:12px;padding:14px 16px;font-size:.86rem;color:var(--muted)}
+.pay b{color:var(--gold2)}
+.f .up{display:flex;grid-template-columns:none;align-items:center;gap:14px;border:1px dashed var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:border-color .2s}
+.up:hover{border-color:var(--gold)}
+.up input{display:none}
+.up .ph{width:64px;height:64px;border-radius:8px;background:var(--bg3);display:grid;place-items:center;color:var(--gold);font-size:1.6rem;flex:none;overflow:hidden}
+.up .ph img{width:100%;height:100%;object-fit:cover}
+.up span{font-size:.84rem;color:var(--cream)}
+.up small{display:block;color:var(--muted)}
+.err{color:var(--red);font-size:.84rem;min-height:1.2em}
+.done{text-align:center;padding:20px 0}
+.done b{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 14px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);font-size:2rem;animation:pop .6s var(--ease)}
+.done h3{margin-bottom:8px}
+.done p{color:var(--muted);margin:0 0 20px}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}100%{transform:none;opacity:1}}
+.spin{width:16px;height:16px;border:2px solid rgba(26,18,14,.3);border-top-color:var(--bg);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:24px;z-index:350;transform:translate(-50%,120px);background:var(--cream);color:var(--bg);padding:12px 22px;border-radius:999px;font-size:.88rem;font-weight:500;transition:transform .45s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,.4);white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+#toast.on{transform:translate(-50%,0)}
+
+@media(max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}.perks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:780px){
+ .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .cols{grid-template-columns:1fr 1fr;margin-top:-50px;gap:10px}.cols .col:last-child{display:none}
+ .col span{font-size:1.15rem;left:14px;bottom:10px}
+ .brand small{display:none}.brand b{font-size:1.2rem}
+ .tabs{top:64px;gap:6px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs button{flex:none;padding:8px 15px;font-size:.8rem}
+ .nav{height:64px}
+ section{padding:64px 0}
+}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 24px)}
+ .back .t{display:none}.back .m{display:inline}.back{padding:8px 12px}
+ .lang{padding:6px 6px;font-size:.72rem}
+ .hero{height:78vh;min-height:500px}
+ .heroTx p{font-size:.92rem}
+ .info{padding:12px 11px 14px;gap:8px}
+ .info h3{font-size:1.06rem}
+ .price{font-size:.92rem}
+ .opt label{display:none}
+ .sz{min-width:30px;height:28px;padding:0 5px;font-size:.72rem;border-radius:6px}
+ .cl{width:20px;height:20px}
+ .clName{display:none}
+ .add{padding:10px;font-size:.82rem}
+ .bdg{font-size:.6rem;padding:3px 8px}
+ .perks{grid-template-columns:1fr 1fr;gap:10px}.perk{padding:16px 12px}
+ #co .bx{padding:22px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="pgx"><div class="pgxIn"><b>✦</b><span data-i="brandShop"></span></div></div>
+
+<header id="hdr">
+ <div class="wrap nav">
+  <a class="back" href="index.html" onclick="return goFood(event)">← <span class="t" data-i="backFood"></span><span class="m" aria-hidden="true">🍜</span></a>
+  <a class="brand" href="#top"><b>ရွှေမြန်မာ</b><small>SHWE FASHION</small></a>
+  <div class="right">
+   <select class="lang" id="lang" aria-label="Language"><option value="my">မြန်မာ</option><option value="en">English</option><option value="ko">한국어</option></select>
+   <button class="cartBtn" id="cartBtn" aria-label="Cart" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="n" id="cartN">0</span></button>
+  </div>
+ </div>
+</header>
+
+<div class="hero" id="top">
+ <div class="slide on"><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1800&q=75" alt=""></div>
+ <div class="slide"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=75" alt=""></div>
+ <div class="slide"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=75" alt=""></div>
+ <div class="heroIn"><div class="wrap"><div class="heroTx">
+  <span class="eyebrow caps" data-i="heroEyebrow"></span>
+  <h1 data-i="heroTitle"></h1>
+  <p data-i="heroDesc"></p>
+  <div class="acts"><a class="btn" href="#shop" onclick="setCat('new')" data-i="shopNew"></a><a class="btn ghost" href="#shop" onclick="setCat('all')" data-i="shopAll"></a></div>
+ </div></div></div>
+ <div class="dots" id="dots"></div>
+</div>
+
+<div class="wrap cols">
+ <a class="col" href="#shop" onclick="setCat('men')"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=70" alt=""><span><small data-i="colSmall"></small><em data-i="catMen" style="font-style:normal"></em></span></a>
+ <a class="col" href="#shop" onclick="setCat('women')"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=70" alt=""><span><small data-i="colSmall"></small><em data-i="catWomen" style="font-style:normal"></em></span></a>
+ <a class="col" href="#shop" onclick="setCat('new')"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=70" alt=""><span><small data-i="colSmall"></small><em data-i="catNew" style="font-style:normal"></em></span></a>
+</div>
+
+<section id="shop">
+ <div class="wrap">
+  <div class="head"><span class="eyebrow caps" data-i="shopEyebrow"></span><h2 data-i="shopTitle"></h2><div class="orn"><i>◆</i></div><p data-i="shopDesc"></p></div>
+  <div class="tabs" id="tabs">
+   <button data-c="all" class="on" data-i="catAll"></button>
+   <button data-c="men" data-i="catMen"></button>
+   <button data-c="women" data-i="catWomen"></button>
+   <button data-c="new" data-i="catNew"></button>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<div class="wrap perks">
+ <div class="perk"><b>✦</b><h4 data-i="p1t"></h4><p data-i="p1d"></p></div>
+ <div class="perk"><b>⟲</b><h4 data-i="p2t"></h4><p data-i="p2d"></p></div>
+ <div class="perk"><b>◈</b><h4 data-i="p3t"></h4><p data-i="p3d"></p></div>
+ <div class="perk"><b>☏</b><h4 data-i="p4t"></h4><p data-i="p4d"></p></div>
+</div>
+
+<footer><div class="wrap">© <span id="yr"></span> SHWE MYANMAR · <a href="index.html" onclick="return goFood(event)" data-i="backFood"></a></div></footer>
+
+<!-- cart drawer -->
+<div class="scrim" id="scrim" onclick="closeAll()"></div>
+<aside id="drawer" aria-label="Cart">
+ <div class="dh"><h3 data-i="cartTitle"></h3><button class="x" onclick="closeCart()" aria-label="Close">×</button></div>
+ <div class="items" id="items"></div>
+ <div class="df" id="df">
+  <div class="row"><span data-i="subtotal"></span><span id="sub"></span></div>
+  <div class="row"><span data-i="delivery"></span><span id="del"></span></div>
+  <div class="row tot"><span data-i="total"></span><b id="tot"></b></div>
+  <button class="btn" id="toCo" onclick="openCo()" data-i="checkout"></button>
+ </div>
+</aside>
+
+<!-- checkout -->
+<div id="co" onclick="if(event.target===this)closeCo()">
+ <div class="bx">
+  <button class="x" onclick="closeCo()" aria-label="Close">×</button>
+  <div id="coForm">
+   <h3 data-i="coTitle"></h3>
+   <div class="sum" id="coSum"></div>
+   <form class="f" id="orderForm" onsubmit="submitOrder(event)" novalidate>
+    <label><span data-i="fName"></span><input name="name" autocomplete="name" required></label>
+    <label><span data-i="fPhone"></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    <label><span data-i="fAddr"></span><textarea name="address" autocomplete="street-address" required></textarea></label>
+    <label><span data-i="fNote"></span><input name="note"></label>
+    <div class="pay"><span data-i="payInfo"></span><br><b id="payAcc"></b></div>
+    <label class="up" for="slip"><div class="ph" id="slipPh">⇪</div><div><span data-i="fSlip"></span><small data-i="fSlipHint"></small></div><input type="file" id="slip" accept="image/*"></label>
+    <div class="err" id="coErr"></div>
+    <button class="btn" type="submit" id="coBtn"><span data-i="placeOrder"></span></button>
+   </form>
+  </div>
+  <div class="done" id="coDone" hidden><b>✓</b><h3 data-i="doneTitle"></h3><p id="doneTx"></p><button class="btn" onclick="closeCo()" data-i="keepShopping"></button></div>
+ </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ===== Settings =====
+   Google Sheet ချိတ်ချင်ရင် Apps Script Web App URL ကို ဒီမှာထည့်ပါ။
+   ဗလာထားရင် order တွေကို browser ထဲမှာပဲ သိမ်းပြီး demo အဖြစ် အလုပ်လုပ်ပါတယ်။
+   POST body (text/plain JSON): {action:"fashionOrder", orderId, name, phone, address, note, items:[{id,name,size,color,qty,price}], subtotal, delivery, total, slip:"data:image/jpeg;base64,..."} */
+const FASHION_API_URL = "";
+const CURRENCY = "₩";
+const DELIVERY_FEE = 3000;          // ပို့ခ
+const FREE_DELIVERY_FROM = 100000;  // ဒီပမာဏကျော်ရင် ပို့ခ အခမဲ့
+const PAY_ACCOUNT = "KakaoBank 0000-00-000000 (Shwe Myanmar)";
+
+const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&h=875&q=72`;
+const C={black:["#1d1d1d",{my:"အနက်",en:"Black",ko:"블랙"}],white:["#f3f1ec",{my:"အဖြူ",en:"White",ko:"화이트"}],navy:["#1f2c4a",{my:"နေဗီ",en:"Navy",ko:"네이비"}],blue:["#5d7fa8",{my:"အပြာ",en:"Blue",ko:"블루"}],red:["#b3262e",{my:"အနီ",en:"Red",ko:"레드"}],pink:["#e5b5ad",{my:"ပန်းရောင်",en:"Blush",ko:"핑크"}],cream:["#e9dcc4",{my:"နို့နှစ်ရောင်",en:"Cream",ko:"크림"}],rust:["#b0603f",{my:"အုတ်ရောင်",en:"Rust",ko:"러스트"}],grey:["#8a8a8a",{my:"မီးခိုး",en:"Grey",ko:"그레이"}],green:["#4c5a3e",{my:"စိမ်းရင့်",en:"Olive",ko:"올리브"}],brown:["#6b4a33",{my:"အညို",en:"Brown",ko:"브라운"}]};
+
+/* Products — stock: size => quantity (0 = ကုန်) */
+const PRODUCTS=[
+ {id:"f1",cat:"men",isNew:true,price:189000,img:U("1507679799987-c73779587ccf"),colors:["navy","black"],stock:{S:2,M:4,L:3,XL:1},name:{my:"ကလာစစ် နေဗီ ဝတ်စုံ",en:"Classic Navy Suit",ko:"클래식 네이비 수트"}},
+ {id:"f2",cat:"women",isNew:true,price:79000,was:95000,img:U("1595777457583-95e059d581b8"),colors:["red","pink"],stock:{S:3,M:5,L:2,XL:0},name:{my:"ရှည်လျားသော အနီရောင် ဂါဝန်",en:"Scarlet Maxi Dress",ko:"스칼렛 맥시 드레스"}},
+ {id:"f3",cat:"men",price:25000,img:U("1521572163474-6864f9cf17ab"),colors:["white","black","grey"],stock:{S:10,M:12,L:8,XL:6},name:{my:"ဝါဂွမ်း တီရှပ်",en:"Essential Cotton Tee",ko:"에센셜 코튼 티"}},
+ {id:"f4",cat:"women",price:68000,img:U("1572804013309-59a88b7e92f1"),colors:["red"],stock:{S:0,M:0,L:0,XL:0},name:{my:"ပန်းပွင့်ကွက် ဂါဝန်",en:"Floral Wrap Dress",ko:"플로럴 랩 드레스"}},
+ {id:"f5",cat:"men",isNew:true,price:159000,img:U("1551028719-00167b16eac5"),colors:["black","brown"],stock:{S:1,M:2,L:2,XL:1},name:{my:"သားရေ ဂျာကင်",en:"Leather Biker Jacket",ko:"레더 바이커 재킷"}},
+ {id:"f6",cat:"women",isNew:true,price:89000,img:U("1591047139829-d91aecb6caea"),colors:["rust","green"],stock:{S:4,M:3,L:2,XL:1},name:{my:"Bomber ဂျာကင်",en:"Satin Bomber Jacket",ko:"새틴 봄버 재킷"}},
+ {id:"f7",cat:"men",price:49000,img:U("1596755094514-f87e34085b2c"),colors:["blue"],stock:{S:3,M:5,L:5,XL:2},name:{my:"ဒင်နင် ရှပ်အင်္ကျီ",en:"Chambray Denim Shirt",ko:"샴브레이 데님 셔츠"}},
+ {id:"f8",cat:"women",price:45000,img:U("1434389677669-e08b4cac3105"),colors:["cream","white"],stock:{S:2,M:4,L:1,XL:0},name:{my:"ချည်ထိုး အပေါ်ထပ်",en:"Crochet Knit Top",ko:"크로셰 니트 탑"}},
+ {id:"f9",cat:"men",price:65000,img:U("1542272604-787c3835535d"),colors:["navy","black"],stock:{S:4,M:6,L:6,XL:3},name:{my:"ဂျင်း ဘောင်းဘီ",en:"Slim Selvedge Jeans",ko:"슬림 셀비지 진"}},
+ {id:"f10",cat:"women",price:42000,img:U("1620799140408-edc6dcb6d633"),colors:["white","cream"],stock:{S:5,M:6,L:4,XL:2},name:{my:"အပျော့စား Sweatshirt",en:"Cloud Sweatshirt",ko:"클라우드 스웻셔츠"}},
+ {id:"f11",cat:"women",price:39000,img:U("1594633312681-425c7b97ccd1"),colors:["pink","grey"],stock:{S:3,M:3,L:2,XL:1},name:{my:"Jogger ဘောင်းဘီ",en:"Soft Jogger Pants",ko:"소프트 조거 팬츠"}},
+ {id:"f12",cat:"men",isNew:true,price:29000,img:U("1583743814966-8936f5b7be1a"),colors:["black"],stock:{S:0,M:3,L:4,XL:2},name:{my:"Graphic တီရှပ် အနက်",en:"Graphic Black Tee",ko:"그래픽 블랙 티"}}
+];
+
+const T={
+my:{brandShop:"ရွှေမြန်မာ ဖက်ရှင်",backFood:"ရွှေမြန်မာ (အစားအသောက်)",heroEyebrow:"ဆောင်းရာသီ စုစည်းမှု ၂၀၂၆",heroTitle:"ကိုယ့်ပုံစံ <em>ကိုယ်ရွေး</em>၊<br>ယုံကြည်မှုနဲ့ ဝတ်ဆင်",heroDesc:"အမျိုးသား၊ အမျိုးသမီး ဖက်ရှင်အသစ်တွေကို ဈေးနှုန်းသင့်တင့်စွာနဲ့ အိမ်အရောက် ပို့ပေးပါတယ်။",shopNew:"ဖက်ရှင်အသစ်များ",shopAll:"အားလုံးကြည့်ရန်",colSmall:"စုစည်းမှု",catAll:"အားလုံး",catMen:"အမျိုးသားဝတ်",catWomen:"အမျိုးသမီးဝတ်",catNew:"ဖက်ရှင်အသစ်",shopEyebrow:"Shop",shopTitle:"ဆိုင်ထဲက ပစ္စည်းများ",shopDesc:"Size နဲ့ အရောင် ရွေးပြီး ခြင်းထဲ ထည့်ပါ။",new:"အသစ်",inStock:"ရှိသည်",low:"{n} ခုသာ ကျန်",soldOut:"ကုန်ပါပြီ",size:"Size",color:"အရောင်",addCart:"ခြင်းထဲထည့်မည်",added:"✓ ထည့်ပြီးပါပြီ",pickSize:"Size အရင်ရွေးပါ",noItems:"ဒီအမျိုးအစားမှာ ပစ္စည်း မရှိသေးပါ",toastAdd:"{x} ကို ခြင်းထဲ ထည့်ပြီးပါပြီ",cartTitle:"ဈေးခြင်း",cartEmpty:"ခြင်းထဲမှာ ဘာမှ မရှိသေးပါ",subtotal:"စုစုပေါင်း",delivery:"ပို့ခ",free:"အခမဲ့",total:"ပေးရမည့်ငွေ",checkout:"ဆက်လက်မှာယူမည်",remove:"ဖယ်ရှားမည်",coTitle:"မှာယူမှု အတည်ပြုရန်",fName:"အမည်",fPhone:"ဖုန်းနံပါတ်",fAddr:"ပို့ရမည့် လိပ်စာ",fNote:"မှတ်ချက် (မဖြစ်မနေမဟုတ်)",payInfo:"အောက်ပါ အကောင့်သို့ ငွေလွှဲပြီး ပြေစာ screenshot တင်ပေးပါ:",fSlip:"ငွေလွှဲပြေစာ ပုံတင်ရန်",fSlipHint:"နှိပ်ပြီး ဓာတ်ပုံ ရွေးပါ",placeOrder:"အော်ဒါ တင်မည်",errReq:"အမည်၊ ဖုန်း၊ လိပ်စာ ဖြည့်ပေးပါ",errSlip:"ငွေလွှဲပြေစာ ပုံ တင်ပေးပါ",errSend:"ပို့မရပါ။ ခဏနေ ထပ်ကြိုးစားပါ",doneTitle:"အော်ဒါ လက်ခံရရှိပါပြီ",doneTx:"ကျေးဇူးတင်ပါတယ် {name}။ အော်ဒါနံပါတ် {id}။ ပြေစာ စစ်ပြီးတာနဲ့ {phone} ကို ဆက်သွယ်ပါမယ်။",keepShopping:"ဆက်ကြည့်မည်",p1t:"အရည်အသွေး စစ်ဆေးပြီး",p1d:"ပစ္စည်းတိုင်း ကိုယ်တိုင် စစ်ပြီးမှ ပို့ပါတယ်",p2t:"၇ ရက် လဲလှယ်နိုင်",p2d:"Size မတော်ရင် လဲပေးပါတယ်",p3t:"အိမ်အရောက် ပို့ဆောင်",p3d:"₩100,000 ကျော်ရင် ပို့ခ အခမဲ့",p4t:"အကူအညီ",p4d:"မေးချင်တာရှိရင် ဆက်သွယ်ပါ"},
+en:{brandShop:"Shwe Myanmar Fashion",backFood:"Shwe Myanmar (Food)",heroEyebrow:"Winter Collection 2026",heroTitle:"Choose <em>your style</em>,<br>wear it with confidence",heroDesc:"New men's and women's fashion at fair prices, delivered to your door.",shopNew:"New Arrivals",shopAll:"Shop All",colSmall:"Collection",catAll:"All",catMen:"Men",catWomen:"Women",catNew:"New Arrivals",shopEyebrow:"Shop",shopTitle:"The Collection",shopDesc:"Pick a size and colour, then add it to your bag.",new:"New",inStock:"In stock",low:"Only {n} left",soldOut:"Sold out",size:"Size",color:"Colour",addCart:"Add to bag",added:"✓ Added",pickSize:"Choose a size first",noItems:"Nothing in this category yet",toastAdd:"{x} added to your bag",cartTitle:"Your Bag",cartEmpty:"Your bag is empty",subtotal:"Subtotal",delivery:"Delivery",free:"Free",total:"Total",checkout:"Checkout",remove:"Remove",coTitle:"Confirm your order",fName:"Full name",fPhone:"Phone number",fAddr:"Delivery address",fNote:"Note (optional)",payInfo:"Please transfer to the account below and upload the payment screenshot:",fSlip:"Upload payment slip",fSlipHint:"Tap to choose a photo",placeOrder:"Place order",errReq:"Please fill in name, phone and address",errSlip:"Please upload the payment slip",errSend:"Could not send. Please try again shortly",doneTitle:"Order received",doneTx:"Thank you, {name}. Your order number is {id}. We will call {phone} once the payment is checked.",keepShopping:"Keep shopping",p1t:"Quality checked",p1d:"Every piece is inspected before it ships",p2t:"7-day exchange",p2d:"Wrong size? We'll swap it",p3t:"Home delivery",p3d:"Free delivery over ₩100,000",p4t:"Need help?",p4d:"Message us any time"},
+ko:{brandShop:"쉐 미얀마 패션",backFood:"쉐 미얀마 (레스토랑)",heroEyebrow:"2026 윈터 컬렉션",heroTitle:"<em>나만의 스타일</em>을<br>자신 있게",heroDesc:"남성·여성 신상 패션을 합리적인 가격으로 집까지 배송해 드립니다.",shopNew:"신상품",shopAll:"전체 보기",colSmall:"컬렉션",catAll:"전체",catMen:"남성",catWomen:"여성",catNew:"신상품",shopEyebrow:"Shop",shopTitle:"컬렉션",shopDesc:"사이즈와 색상을 고른 뒤 장바구니에 담으세요.",new:"NEW",inStock:"재고 있음",low:"{n}개 남음",soldOut:"품절",size:"사이즈",color:"색상",addCart:"장바구니 담기",added:"✓ 담았습니다",pickSize:"사이즈를 먼저 선택하세요",noItems:"이 카테고리에 상품이 없습니다",toastAdd:"{x} 장바구니에 담았습니다",cartTitle:"장바구니",cartEmpty:"장바구니가 비어 있습니다",subtotal:"상품 금액",delivery:"배송비",free:"무료",total:"결제 금액",checkout:"주문하기",remove:"삭제",coTitle:"주문 확인",fName:"이름",fPhone:"전화번호",fAddr:"배송 주소",fNote:"요청사항 (선택)",payInfo:"아래 계좌로 입금 후 입금 화면을 올려 주세요:",fSlip:"입금 확인 사진 올리기",fSlipHint:"눌러서 사진 선택",placeOrder:"주문 완료하기",errReq:"이름, 전화번호, 주소를 입력해 주세요",errSlip:"입금 확인 사진을 올려 주세요",errSend:"전송하지 못했습니다. 잠시 후 다시 시도해 주세요",doneTitle:"주문이 접수되었습니다",doneTx:"{name}님 감사합니다. 주문번호 {id}. 입금 확인 후 {phone}로 연락드리겠습니다.",keepShopping:"계속 쇼핑하기",p1t:"품질 검수",p1d:"모든 상품을 직접 확인 후 발송",p2t:"7일 교환",p2d:"사이즈가 맞지 않으면 교환해 드려요",p3t:"집까지 배송",p3d:"₩100,000 이상 무료 배송",p4t:"문의",p4d:"궁금한 점은 언제든 연락 주세요"}
+};
+
+const $=s=>document.querySelector(s);
+let lang=localStorage.getItem("sm_lang")||"my"; if(!T[lang])lang="my";
+let cat="all";
+let cart=JSON.parse(localStorage.getItem("sf_cart")||"[]");
+const pick={}; // id => {size,color}
+let slipData="";
+const t=(k,v={})=>(T[lang][k]??T.en[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const money=n=>CURRENCY+Math.round(n).toLocaleString("en-US");
+const P=id=>PRODUCTS.find(p=>p.id===id);
+const total=p=>Object.values(p.stock).reduce((a,b)=>a+b,0);
+const nm=p=>p.name[lang]||p.name.en;
+
+function setLang(l){lang=l;document.documentElement.lang=l;$("#lang").value=l;localStorage.setItem("sm_lang",l);
+ document.querySelectorAll("[data-i]").forEach(e=>{const v=t(e.dataset.i);if(/<|&/.test(v))e.innerHTML=v;else e.textContent=v;});
+ $("#payAcc").textContent=PAY_ACCOUNT;renderGrid(false);renderCart();}
+$("#lang").onchange=e=>setLang(e.target.value);
+
+/* hero slideshow */
+const slides=[...document.querySelectorAll(".slide")];let si=0;
+$("#dots").innerHTML=slides.map((_,i)=>`<button aria-label="${i+1}" ${i?'':'class="on"'}></button>`).join("");
+const dotEls=[...$("#dots").children];
+function show(i){slides[si].classList.remove("on");dotEls[si].classList.remove("on");si=(i+slides.length)%slides.length;slides[si].classList.add("on");dotEls[si].classList.add("on");}
+dotEls.forEach((d,i)=>d.onclick=()=>{show(i);clearInterval(st);st=setInterval(()=>show(si+1),5500)});
+let st=setInterval(()=>show(si+1),5500);
+
+/* category */
+function setCat(c){cat=c;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));renderGrid(true);}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>setCat(b.dataset.c));
+
+function badge(p){const n=total(p);
+ if(!n)return `<span class="bdg out">${t("soldOut")}</span>`;
+ if(n<=3)return `<span class="bdg low">${t("low",{n})}</span>`;
+ return `<span class="bdg in">● ${t("inStock")}</span>`;}
+
+function renderGrid(anim){
+ const list=PRODUCTS.filter(p=>cat==="all"||(cat==="new"?p.isNew:p.cat===cat));
+ $("#grid").innerHTML=list.length?list.map((p,i)=>{
+  const sel=pick[p.id]||(pick[p.id]={size:"",color:p.colors[0]});
+  const sold=!total(p);
+  return `<article class="card${sold?" sold":""}" style="animation-delay:${anim?i*60:0}ms${anim?"":";animation-duration:0s"}">
+   <div class="pic"><img src="${p.img}" alt="${nm(p)}" loading="lazy"><div class="badges">${p.isNew?`<span class="bdg new">${t("new")}</span>`:"<span></span>"}${badge(p)}</div></div>
+   <div class="info">
+    <h3>${nm(p)}</h3>
+    <div class="price">${money(p.price)}${p.was?`<s>${money(p.was)}</s>`:""}</div>
+    <div class="opt"><label>${t("size")}</label>${Object.keys(p.stock).map(s=>`<button class="sz${sel.size===s?" on":""}" ${p.stock[s]?"":"disabled"} onclick="pickSize('${p.id}','${s}')">${s}</button>`).join("")}</div>
+    <div class="opt"><label>${t("color")}</label>${p.colors.map(c=>`<button class="cl${sel.color===c?" on":""}" style="background:${C[c][0]}" title="${C[c][1][lang]}" aria-label="${C[c][1][lang]}" onclick="pickColor('${p.id}','${c}')"></button>`).join("")}<span class="clName">${C[sel.color][1][lang]}</span></div>
+    <button class="add" id="add-${p.id}" ${sold?"disabled":""} onclick="addToCart('${p.id}')">${sold?t("soldOut"):t("addCart")}</button>
+   </div></article>`}).join(""):`<div class="empty">${t("noItems")}</div>`;
+}
+function pickSize(id,s){pick[id].size=s;renderGrid(false);}
+function pickColor(id,c){pick[id].color=c;renderGrid(false);}
+
+/* cart */
+function save(){localStorage.setItem("sf_cart",JSON.stringify(cart));}
+function inCart(id,size){return cart.filter(x=>x.id===id&&x.size===size).reduce((a,x)=>a+x.qty,0);}
+function addToCart(id){const p=P(id),s=pick[id];
+ if(!s.size){toast(t("pickSize"));const b=$("#add-"+id);b.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:300});return;}
+ if(inCart(id,s.size)>=p.stock[s.size]){toast(t("low",{n:p.stock[s.size]}));return;}
+ const ex=cart.find(x=>x.id===id&&x.size===s.size&&x.color===s.color);
+ if(ex)ex.qty++;else cart.push({id,size:s.size,color:s.color,qty:1});
+ save();renderCart();toast(t("toastAdd",{x:nm(p)}));
+ const b=$("#add-"+id);b.classList.add("ok");b.textContent=t("added");setTimeout(()=>{b.classList.remove("ok");b.textContent=t("addCart")},1300);
+ const cb=$("#cartBtn");cb.classList.remove("bump");void cb.offsetWidth;cb.classList.add("bump");}
+function sums(){const sub=cart.reduce((a,x)=>a+P(x.id).price*x.qty,0);const del=!sub||sub>=FREE_DELIVERY_FROM?0:DELIVERY_FEE;return{sub,del,tot:sub+del};}
+function renderCart(){
+ const n=cart.reduce((a,x)=>a+x.qty,0);$("#cartN").textContent=n;$("#cartN").classList.toggle("on",n>0);
+ if(!cart.length){$("#items").innerHTML=`<div class="cempty"><b>◇</b>${t("cartEmpty")}</div>`;$("#df").hidden=true;return;}
+ $("#df").hidden=false;
+ $("#items").innerHTML=cart.map((x,i)=>{const p=P(x.id);return `<div class="it">
+  <img src="${p.img}" alt="">
+  <div><h4>${nm(p)}</h4>
+   <div class="meta"><select aria-label="${t("size")}" onchange="chSize(${i},this.value)">${Object.keys(p.stock).map(s=>`<option ${s===x.size?"selected":""} ${p.stock[s]?"":"disabled"}>${s}</option>`).join("")}</select><span><i class="dot" style="background:${C[x.color][0]}"></i>${C[x.color][1][lang]}</span></div>
+   <div class="qty"><button onclick="chQty(${i},-1)" aria-label="-">−</button><span>${x.qty}</span><button onclick="chQty(${i},1)" aria-label="+">+</button></div>
+  </div>
+  <div class="r"><b>${money(p.price*x.qty)}</b><button class="rm" onclick="rmItem(${i})">${t("remove")}</button></div></div>`}).join("");
+ const s=sums();$("#sub").textContent=money(s.sub);$("#del").textContent=s.del?money(s.del):t("free");$("#tot").textContent=money(s.tot);}
+function chQty(i,d){const x=cart[i],p=P(x.id);const q=x.qty+d;if(q<1)return rmItem(i);
+ if(d>0&&inCart(x.id,x.size)>=p.stock[x.size]){toast(t("low",{n:p.stock[x.size]}));return;}x.qty=q;save();renderCart();}
+function chSize(i,s){const x=cart[i],p=P(x.id);x.size=s;x.qty=Math.min(x.qty,p.stock[s]||1);
+ const dup=cart.findIndex((y,j)=>j!==i&&y.id===x.id&&y.size===s&&y.color===x.color);if(dup>-1){cart[dup].qty=Math.min(cart[dup].qty+x.qty,p.stock[s]);cart.splice(i,1);}save();renderCart();}
+function rmItem(i){cart.splice(i,1);save();renderCart();}
+function openCart(){$("#drawer").classList.add("on");$("#scrim").classList.add("on");document.body.classList.add("lock");}
+function closeCart(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");document.body.classList.remove("lock");}
+function closeAll(){closeCart();closeCo();}
+
+/* checkout */
+function openCo(){if(!cart.length)return;const s=sums();
+ $("#coSum").innerHTML=cart.map(x=>{const p=P(x.id);return `<div><span>${nm(p)} · ${x.size} · ${C[x.color][1][lang]} × ${x.qty}</span><span>${money(p.price*x.qty)}</span></div>`}).join("")+`<div><span>${t("delivery")}</span><span>${s.del?money(s.del):t("free")}</span></div><div class="t"><span>${t("total")}</span><b>${money(s.tot)}</b></div>`;
+ $("#coForm").hidden=false;$("#coDone").hidden=true;$("#coErr").textContent="";
+ closeCart();$("#co").classList.add("on");document.body.classList.add("lock");}
+function closeCo(){$("#co").classList.remove("on");document.body.classList.remove("lock");}
+$("#slip").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");const sc=Math.min(1,1200/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);slipData=c.toDataURL("image/jpeg",.8);$("#slipPh").innerHTML=`<img src="${slipData}" alt="">`;$("#coErr").textContent="";};img.src=rd.result;};rd.readAsDataURL(f);};
+async function submitOrder(e){e.preventDefault();const f=e.target,v=k=>f[k].value.trim();
+ if(!v("name")||!v("phone")||!v("address")){$("#coErr").textContent=t("errReq");return;}
+ if(!slipData){$("#coErr").textContent=t("errSlip");return;}
+ const s=sums(),id="SF"+Date.now().toString().slice(-9);
+ const order={action:"fashionOrder",orderId:id,name:v("name"),phone:v("phone"),address:v("address"),note:v("note"),
+  items:cart.map(x=>({id:x.id,name:P(x.id).name.en,size:x.size,color:C[x.color][1].en,qty:x.qty,price:P(x.id).price})),
+  subtotal:s.sub,delivery:s.del,total:s.tot,slip:slipData,lang};
+ const b=$("#coBtn");b.disabled=true;b.innerHTML='<span class="spin"></span>';$("#coErr").textContent="";
+ try{
+  if(FASHION_API_URL){const r=await fetch(FASHION_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(order)}).then(r=>r.json());if(!r.ok)throw new Error(r.error||"fail");}
+  else{const all=JSON.parse(localStorage.getItem("sf_orders")||"[]");all.push({...order,slip:"(image)",time:new Date().toISOString()});localStorage.setItem("sf_orders",JSON.stringify(all));await new Promise(r=>setTimeout(r,700));}
+  $("#doneTx").textContent=t("doneTx",{name:order.name,id,phone:order.phone});
+  $("#coForm").hidden=true;$("#coDone").hidden=false;
+  cart=[];save();renderCart();f.reset();slipData="";$("#slipPh").textContent="⇪";
+ }catch(err){$("#coErr").textContent=t("errSend");}
+ b.disabled=false;b.innerHTML=`<span>${t("placeOrder")}</span>`;}
+
+/* toast */
+let tt;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2200);}
+
+/* header + page transition */
+addEventListener("scroll",()=>$("#hdr").classList.toggle("solid",scrollY>30),{passive:true});
+function goFood(e){e.preventDefault();const x=$("#pgx");x.classList.remove("off");x.classList.add("back");void x.offsetWidth;x.classList.add("go");setTimeout(()=>location.href="index.html",650);return false;}
+addEventListener("pageshow",()=>{const x=$("#pgx");x.className="";requestAnimationFrame(()=>requestAnimationFrame(()=>x.classList.add("off")));});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();});
+$("#yr").textContent=new Date().getFullYear();
+setLang(lang);
+</script>
+</body>
+</html>

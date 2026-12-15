@@ -404,11 +404,25 @@ html[lang=my] #lb figcaption p{font-style:normal;font-size:clamp(1rem,2.1vw,1.3r
 #lb img.in{animation:fade .5s ease}
 #lb figure{touch-action:pan-y}
 @media(max-width:600px){#lb .lbn{top:auto;bottom:22px;transform:none;width:48px;height:48px}#lb .prev{left:calc(50% - 60px)}#lb .next{right:calc(50% - 60px)}#lb{padding:70px 4% 90px}}
+
+/* fashion tab + page transition */
+.fashTab{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);font-size:.72rem;background:linear-gradient(120deg,transparent 30%,rgba(232,207,152,.22) 50%,transparent 70%) -200% 0/250% 100% no-repeat;animation:fshine 4s ease-in-out infinite;transition:background-color .3s,color .3s;white-space:nowrap}
+.fashTab i{font-style:normal;color:var(--gold)}
+.fashTab:hover{background-color:var(--gold);color:var(--bg)}.fashTab:hover i{color:var(--bg)}
+@keyframes fshine{0%,60%{background-position:-200% 0}100%{background-position:200% 0}}
+#mnav a.mfash{color:var(--gold2);font-size:1.9rem}
+#pgx{position:fixed;inset:0;z-index:400;background:linear-gradient(135deg,#120c09,#2b1d16);transform:translateX(100%);transition:transform .65s cubic-bezier(.77,0,.18,1);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#pgx.go{transform:none}
+.pgxIn{text-align:center;color:var(--gold2);font:500 2rem "Cormorant Garamond","Noto Sans Myanmar",serif;opacity:0;transition:opacity .4s .3s}
+.pgxIn b{display:block;color:var(--gold);font-size:1.4rem;margin-bottom:8px}
+#pgx.go .pgxIn{opacity:1}
+@media(max-width:600px){.fashTab{padding:7px 11px;font-size:.62rem;letter-spacing:.08em}.fashTab i{display:none}}
 </style>
 </head>
 <body>
 <div id="pre"><div class="em"><svg viewBox="0 0 100 100"><path d="M50 6 L58 30 L50 26 L42 30 Z M50 26 V44 M30 56 Q50 30 70 56 M22 70 Q50 40 78 70 M14 84 H86 M20 84 V70 M80 84 V70 M50 44 L64 56 L50 66 L36 56 Z"/></svg><b data-s="brand">ရွှေမြန်မာ</b><small data-s="brandEn">SHWE MYANMAR</small></div></div>
-<div id="mnav"><button class="x" onclick="mnav.classList.remove('open')">×</button><a href="#journey" data-i="navAbout"></a><a href="#menu" data-i="navMenu"></a><a href="#gallery" data-i="navGallery"></a><a href="#reserve" data-i="navReserve"></a><a href="#visit" data-i="navVisit"></a><div class="orn"><i>◆</i></div><a class="oct solid caps" href="#reserve" style="font-size:.8rem"><span></span><em data-i="reserve"></em></a></div>
+<div id="pgx"><div class="pgxIn"><b>✦</b><span data-i="navFashion"></span></div></div>
+<div id="mnav"><button class="x" onclick="mnav.classList.remove('open')">×</button><a href="#journey" data-i="navAbout"></a><a href="#menu" data-i="navMenu"></a><a href="#gallery" data-i="navGallery"></a><a href="#reserve" data-i="navReserve"></a><a href="#visit" data-i="navVisit"></a><a class="mfash" href="fashion.html" onclick="return goFashion(event)">✦ <span data-i="navFashion"></span></a><div class="orn"><i>◆</i></div><a class="oct solid caps" href="#reserve" style="font-size:.8rem"><span></span><em data-i="reserve"></em></a></div>
 <div id="lb"><button class="lbx" aria-label="Close" onclick="lbClose()">×</button><button class="lbn prev" aria-label="Previous" onclick="lbGo(-1)">‹</button><button class="lbn next" aria-label="Next" onclick="lbGo(1)">›</button><figure><img alt=""><figcaption><div class="lbc" id="lbcnt"></div><div class="orn"><i>◆</i></div><p id="lbcap"></p></figcaption></figure></div>
 <button id="totop" aria-label="Top" onclick="scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg>↑</button>
 <div id="notice"><span id="noticeTx"></span><button onclick="notice.remove()">×</button></div>
@@ -420,6 +434,7 @@ html[lang=my] #lb figcaption p{font-style:normal;font-size:clamp(1rem,2.1vw,1.3r
   </nav>
   <div class="right">
    <select class="lang" id="lang" aria-label="Language"><option value="my">မြန်မာ</option><option value="en">English</option><option value="ko">한국어</option></select>
+   <a class="fashTab caps" href="fashion.html" onclick="return goFashion(event)"><i>✦</i><em data-i="navFashion"></em></a>
    <a class="oct caps" href="#reserve"><span></span><em data-i="reserve"></em></a>
    <button class="burger" aria-label="Menu" onclick="mnav.classList.add('open')">☰</button>
   </div>
@@ -586,7 +601,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxOkHryskwWoRPBCYCPQnJd
 const CURRENCY = "₩";
 
 const T={
-my:{navAbout:"ဆိုင်အကြောင်း",navMenu:"မီနူး",navGallery:"ဓာတ်ပုံများ",navReserve:"ကြိုတင်မှာရန်",navVisit:"ဆက်သွယ်ရန်",reserve:"စားပွဲကြိုတင်မှာရန်",
+my:{navFashion:"အဝတ်အစားဆိုင်",navAbout:"ဆိုင်အကြောင်း",navMenu:"မီနူး",navGallery:"ဓာတ်ပုံများ",navReserve:"ကြိုတင်မှာရန်",navVisit:"ဆက်သွယ်ရန်",reserve:"စားပွဲကြိုတင်မှာရန်",
 heroEyebrow:"Authentic Myanmar Kitchen",heroTitle:"မြန်မာ့အရသာ<br>ရွှေရောင်ပွဲတော်",heroSub:"ရန်ကုန် <i>|</i> မန္တလေး <i>|</i> ရှမ်း <i>|</i> ရခိုင် <i>|</i> မွန် <i>|</i> ကချင်",viewMenu:"မီနူးကြည့်ရန်",
 journeyEyebrow:"ကျွန်ုပ်တို့၏ ခရီး",journeyTitle:"ပြည်နယ်တိုင်းရဲ့ အရသာ စားပွဲတစ်ခုတည်းမှာ",journeyDesc:"ပင်လယ်တွေ ခြားပြီး ဝေးနေရပေမယ့် အမေ့မီးဖိုချောင်က ရနံ့၊ လက်ဖက်ရည်ဆိုင်က ရယ်သံ၊ မိုးရွာတဲ့ ညနေခင်းမှာ ပူပူနွေးနွေး မုန့်ဟင်းခါး တစ်ပွဲ — ဒါတွေကို ဘယ်တော့မှ မမေ့နိုင်ကြပါဘူး။ ရွှေမြန်မာမှာ ရန်ကုန်လမ်းဘေးက အရသာကနေ ရှမ်းတောင်တန်းက ရိုးရာဟင်းလျာအထိ အမေ့လက်ရာအတိုင်း နေ့စဉ် ချက်ပြုတ်ပေးနေပါတယ်။ တစ်ခါ လာစားဖူးရင် အိမ်ပြန်ရောက်သလို ခံစားရပြီး နောက်တစ်ခေါက် ပြန်လာချင်စိတ် ဖြစ်စေမယ့် နေရာလေးပါ။ လာခဲ့ပါ — သင့်အတွက် ထိုင်ခုံတစ်ခုံ အမြဲ ချန်ထားပါတယ်။",
 stat1:"ရိုးရာဟင်းလျာ",stat2:"ဒေသအရသာ",stat3:"နေ့စဉ် လတ်ဆတ်",
@@ -616,7 +631,7 @@ pb1E:"Our Food",pb1T:"အရသာ <em>ခရီးစဉ်</em>",pb1D:"မု�
 pb2E:"Tea & Evenings",pb2T:"လက်ဖက်ရည် <em>တစ်ခွက်</em>",pb2D:"ညနေခင်း စကားဝိုင်းအတွက် ချိုဆိမ့်တဲ့ လက်ဖက်ရည်နဲ့ အဆာပြေ။ ခုံကနေ တိုက်ရိုက် မှာလိုက်ပါ။",
 freeTables:"(ခုံလွတ် {n} / {t})",freeToday:"ယခု ခုံလွတ် {n} / {t}",noTable:"ယခု ခုံလွတ် မရှိပါ",notice:"",gc1:"ကျောင်းဆင်းချိန် သူငယ်ချင်းတွေနဲ့ ဝိုင်းစားခဲ့တဲ့ ခေါက်ဆွဲသုပ် တစ်ပွဲ — ကြက်သွန်ဖြူကြော် ရနံ့လေးက အဲဒီနေ့တွေကို ပြန်ခေါ်လာပေးတယ်။",gc2:"သင်္ကြန် ရေကစားပြီး ပြန်လာတော့ အမေ ပြင်ထားပေးတဲ့ ကျောက်ကျော အေးအေးလေး — ငှက်ပျောရွက်ပေါ်က အချိုလေးတွေထဲမှာ နွေရာသီ တစ်ခုလုံး ရှိနေတယ်။",gc3:"နေပူပူ နေ့လယ်ခင်း လမ်းထိပ်က မုန့်လက်ဆောင်းသည်ရဲ့ ခေါ်သံ — အုန်းနို့နဲ့ ထန်းလျက်ရည် အေးအေးလေးက ငယ်ဘဝကို ပြန်ပေးတယ်။",gc4:"မိုးရွာတဲ့ ညနေ ဗန်းထဲက ပူပူနွေးနွေး အကြော်စုံနဲ့ ရေနွေးကြမ်း တစ်ခွက် — အဲဒီ စကားဝိုင်းတွေ ဘယ်တော့မှ မပြီးချင်ခဲ့ဘူး။",gc5:"ကောက်ညှင်း၊ သာကူ၊ ပေါင်မုန့်တစ်ချပ်နဲ့ အုန်းနို့ အေးအေး — အဖွား ဈေးကအပြန် ဝယ်လာပေးတတ်တဲ့ အရသာလေးပါ။",gc6:"ထမင်းပူပူနဲ့ ဝက်သားနီ တစ်ပွဲ၊ သခွားသီးချပ်လေးနဲ့ — မိသားစု ညစာဝိုင်းမှာ လက်ဆုံစားခဲ့တဲ့ အရသာကို ဒီမှာ ပြန်တွေ့နိုင်ပါတယ်။",okTitle:"လက်ခံရရှိပါပြီ",okText:"Order {id} အတွက် ငွေလွှဲမှုကို ဆိုင်က အတည်ပြုပြီးပါပြီ။ ကျေးဇူးတင်ပါတယ်! 🙏"},
 
-en:{navAbout:"About",navMenu:"Menu",navGallery:"Gallery",navReserve:"Reservations",navVisit:"Contact",reserve:"Reservations",
+en:{navFashion:"Fashion",navAbout:"About",navMenu:"Menu",navGallery:"Gallery",navReserve:"Reservations",navVisit:"Contact",reserve:"Reservations",
 heroEyebrow:"Authentic Myanmar Kitchen",heroTitle:"The Golden Feast<br>of Myanmar",heroSub:"Yangon <i>|</i> Mandalay <i>|</i> Shan <i>|</i> Rakhine <i>|</i> Mon <i>|</i> Kachin",viewMenu:"View Menu",
 journeyEyebrow:"Our Journey",journeyTitle:"Every region of Myanmar, at one table",journeyDesc:"Oceans away, some things are never forgotten: the smell of Mother's kitchen, laughter spilling out of a tea shop, a steaming bowl of mohinga on a rainy evening. At Shwe Myanmar we cook every day the way Mother did — from the street flavours of Yangon to the hill-country dishes of Shan State. Come once and it feels like coming home; leave, and you will already be planning your way back. Come in — there is always a seat saved for you.",
 stat1:"Traditional dishes",stat2:"Regional cuisines",stat3:"Fresh every day",
@@ -646,7 +661,7 @@ pb1E:"Our Food",pb1T:"A Journey of <em>Flavour</em>",pb1D:"From a bowl of mohing
 pb2E:"Tea & Evenings",pb2T:"One More <em>Cup</em>",pb2D:"Sweet, creamy Burmese milk tea and snacks for long evening conversations. Order straight from your table.",
 freeTables:"({n} of {t} free)",freeToday:"Tables free now: {n} / {t}",noTable:"No tables free right now",notice:"",gc1:"A plate of curry noodles shared with friends after school — the smell of fried garlic brings those days right back.",gc2:"Cool layered jelly Mother had waiting after a Thingyan water fight — a whole summer in sweet squares on a banana leaf.",gc3:"The street vendor's call on a scorching afternoon — cold coconut milk and palm sugar that give you back your childhood.",gc4:"Hot fritters in a bamboo tray and a cup of green tea on a rainy evening — conversations we never wanted to end.",gc5:"Sticky rice, sago, a slice of bread and cold coconut milk — the treat Grandma always brought home from the market.",gc6:"Pork curry with steaming rice and cucumber slices — the taste of family dinners, waiting for you here again.",okTitle:"Payment Received",okText:"The restaurant has confirmed your payment for order {id}. Thank you! 🙏"},
 
-ko:{navAbout:"소개",navMenu:"메뉴",navGallery:"갤러리",navReserve:"예약",navVisit:"문의",reserve:"예약하기",
+ko:{navFashion:"패션",navAbout:"소개",navMenu:"메뉴",navGallery:"갤러리",navReserve:"예약",navVisit:"문의",reserve:"예약하기",
 heroEyebrow:"Authentic Myanmar Kitchen",heroTitle:"미얀마의<br>황금빛 만찬",heroSub:"양곤 <i>|</i> 만달레이 <i>|</i> 샨 <i>|</i> 라카인 <i>|</i> 몬 <i>|</i> 카친",viewMenu:"메뉴 보기",
 journeyEyebrow:"우리의 여정",journeyTitle:"미얀마 모든 지역의 맛을 한 테이블에",journeyDesc:"바다 건너 멀리 있어도 잊히지 않는 것들이 있습니다. 어머니 부엌의 냄새, 찻집에서 흘러나오던 웃음소리, 비 내리는 저녁의 따끈한 모힝가 한 그릇. 쉐 미얀마는 양곤 골목의 맛부터 샨 고원의 전통 요리까지, 어머니의 손맛 그대로 매일 정성껏 요리합니다. 한 번 오시면 집에 온 듯하고, 돌아가는 길엔 벌써 다시 올 날을 떠올리게 될 거예요. 어서 오세요 — 당신을 위한 자리는 언제나 비워 두었습니다.",
 stat1:"전통 요리",stat2:"지역 요리",stat3:"매일 신선하게",
@@ -701,6 +716,8 @@ const t=(k,v={})=>(T[lang][k]||T.en[k]||"").replace(/\{(\w+)\}/g,(_,x)=>v[x]??""
 const money=n=>CURRENCY+Number(n).toLocaleString("en-US");
 const isOut=m=>!m.available||(m.stock!==""&&m.stock!=null&&Number(m.stock)<=0);
 
+function goFashion(e){e.preventDefault();const h="fashion.html";mnav.classList.remove("open");$("#pgx").classList.add("go");setTimeout(()=>location.href=h,650);return false}
+addEventListener("pageshow",()=>{const x=document.getElementById("pgx");if(x)x.classList.remove("go")});
 function setLang(l){lang=l;document.documentElement.lang=l;$("#lang").value=l;localStorage.setItem("sm_lang",l);
  document.querySelectorAll("[data-i]").forEach(e=>{const v=T[l][e.dataset.i];if(v!=null)e.innerHTML=v});renderAll();}
 $("#lang").addEventListener("change",e=>setLang(e.target.value));
