@@ -104,8 +104,15 @@ function doPost(e) {
     if (d.action === "slip") return json(saveSlip(d));
     if (d.action === "reserve") {
       const rs = sheet("Reservations");
-      rs.getRange(firstEmptyRow(rs, 1), 1, 1, 7).setValues([[new Date(), d.name, "'" + d.phone, d.date, d.time, d.guests, d.note || ""]]);
-      MailApp.sendEmail(ownerMail(), "📅 ကြိုတင်မှာယူမှုအသစ် - " + d.name, `${d.name} (${d.phone})\n${d.date} ${d.time} · ${d.guests} ယောက်\n${d.note || ""}`);
+      if (rs.getRange(1, 8).getValue() !== "table") rs.getRange(1, 8).setValue("table").setFontWeight("bold").setBackground("#c8a165");
+      rs.getRange(firstEmptyRow(rs, 1), 1, 1, 8).setValues([[new Date(), d.name, "'" + d.phone, d.date, d.time, d.guests, d.note || "", d.table || ""]]);
+      // ခုံရွေးပြီး ကြိုယူရင် အဲဒီခုံကို Tables မှာ အလိုလိုပိတ် (website ခုံလွတ် လျော့) — ပြန်လွတ်ရင် open ✓ ပြန်ခြစ်ပါ
+      if (d.table) {
+        const ts = sheet("Tables"), tv = ts.getRange(2, 1, Math.max(ts.getLastRow() - 1, 1), 1).getValues();
+        const ti = tv.findIndex(x => Number(x[0]) === Number(d.table));
+        if (ti >= 0) ts.getRange(ti + 2, 2).setValue(false);
+      }
+      MailApp.sendEmail(ownerMail(), "📅 ကြိုတင်မှာယူမှုအသစ် - " + d.name, `${d.name} (${d.phone})\n${d.date} ${d.time} · ${d.guests} ယောက်${d.table ? " · ခုံ " + d.table : ""}\n${d.note || ""}`);
       return json({ ok: true });
     }
     return json({ ok: false, error: "unknown action" });
