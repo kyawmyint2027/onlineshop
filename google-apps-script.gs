@@ -102,19 +102,8 @@ function doPost(e) {
   try {
     if (d.action === "order") return json(placeOrder(d));
     if (d.action === "slip") return json(saveSlip(d));
-    if (d.action === "reserve") {
-      const rs = sheet("Reservations");
-      if (rs.getRange(1, 8).getValue() !== "table") rs.getRange(1, 8).setValue("table").setFontWeight("bold").setBackground("#c8a165");
-      rs.getRange(firstEmptyRow(rs, 1), 1, 1, 8).setValues([[new Date(), d.name, "'" + d.phone, d.date, d.time, d.guests, d.note || "", d.table || ""]]);
-      // ခုံရွေးပြီး ကြိုယူရင် အဲဒီခုံကို Tables မှာ အလိုလိုပိတ် (website ခုံလွတ် လျော့) — ပြန်လွတ်ရင် open ✓ ပြန်ခြစ်ပါ
-      if (d.table) {
-        const ts = sheet("Tables"), tv = ts.getRange(2, 1, Math.max(ts.getLastRow() - 1, 1), 1).getValues();
-        const ti = tv.findIndex(x => Number(x[0]) === Number(d.table));
-        if (ti >= 0) ts.getRange(ti + 2, 2).setValue(false);
-      }
-      MailApp.sendEmail(ownerMail(), "📅 ကြိုတင်မှာယူမှုအသစ် - " + d.name, `${d.name} (${d.phone})\n${d.date} ${d.time} · ${d.guests} ယောက်${d.table ? " · ခုံ " + d.table : ""}\n${d.note || ""}`);
-      return json({ ok: true });
-    }
+    if (d.action === "reserve") return json(reserve(d));
+    if (d.action === "reserveAdd") return json(reserveAdd(d));
     return json({ ok: false, error: "unknown action" });
   } finally { lock.releaseLock(); }
 }
@@ -302,4 +291,48 @@ function readGallery() {
   const sh = SpreadsheetApp.getActive().getSheetByName("Gallery") || setupGallery();
   const v = sh.getDataRange().getValues(); v.shift();
   return v.map(r => ({ img: imgOf(r[0]), cap: String(r[1] || "") })).filter(x => x.img).slice(0, 6);
+}
+
+
+/* ================= ခုံ Booking =================
+ * ခုံ ၁ ခုံ သို့မဟုတ် အများ (ဥပမာ "7,8") ရွေးလို့ရ။ ယူလိုက်တဲ့ခုံကို Tables မှာ အလိုလိုပိတ်ပါတယ်
+ * (website မှာ ထပ်နှိပ်လို့မရ)။ ဧည့်သည် ပြန်သွားပြီး ခုံလွတ်ရင် Tables ရဲ့ open ✓ ကို ပြန်ခြစ်ပါ။
+ */
+function parseTables(x) { return String(x || "").split(",").map(Number).filter(n => n > 0); }
+function closeTables(list) {
+  const ts = sheet("Tables"), tv = ts.getRange(2, 1, Math.max(ts.getLastRow() - 1, 1), 2).getValues();
+  for (const n of list) { const i = tv.findIndex(x => Number(x[0]) === n); if (i >= 0) ts.getRange(i + 2, 2).setValue(false); }
+}
+function allOpen(list) { const t = readTables(); return list.every(n => { const r = t.find(x => x.no === n); return r && r.open; }); }
+function resSheet() {
+  const rs = sheet("Reservations");
+  if (rs.getRange(1, 8).getValue() !== "table" || rs.getRange(1, 9).getValue() !== "res_id")
+    rs.getRange(1, 8, 1, 2).setValues([["table", "res_id"]]).setFontWeight("bold").setBackground("#c8a165");
+  return rs;
+}
+function reserve(d) {
+  const list = parseTables(d.table);
+  if (list.length && !allOpen(list)) return { ok: false, error: "table closed" };
+  const id = "R" + Utilities.formatDate(new Date(), "Asia/Seoul", "MMddHHmmss");
+  const rs = resSheet();
+  rs.getRange(firstEmptyRow(rs, 1), 1, 1, 9).setValues([[new Date(), d.name, "'" + d.phone, d.date, d.time, d.guests, d.note || "", list.join(", "), id]]);
+  if (list.length) closeTables(list);
+  MailApp.sendEmail(ownerMail(), "📅 ကြိုတင်မှာယူမှုအသစ် - " + d.name,
+    `${d.name} (${d.phone})\n${d.date} ${d.time} · ${d.guests} ယောက် · ခုံ ${list.join(", ") || "ဆိုင်က ရွေးပေး"}\n${d.note || ""}\nBooking: ${id}`);
+  return { ok: true, id };
+}
+function reserveAdd(d) {
+  const list = parseTables(d.tables);
+  if (!list.length) return { ok: false, error: "empty" };
+  if (!allOpen(list)) return { ok: false, error: "table closed" };
+  const rs = resSheet(), v = rs.getDataRange().getValues();
+  const i = v.findIndex((r, k) => k > 0 && String(r[8]) === String(d.id));
+  if (i < 0) return { ok: false, error: "booking not found" };
+  const now = parseTables(String(v[i][7]).replace(/\s/g, ""));
+  const all = [...new Set(now.concat(list))].sort((a, b) => a - b);
+  rs.getRange(i + 1, 8).setValue(all.join(", "));
+  rs.getRange(i + 1, 1, 1, 9).setBackground("#fff4d6");
+  closeTables(list);
+  MailApp.sendEmail(ownerMail(), `📅 ခုံထပ်ယူ - ${v[i][1]} (${d.id})`, `${v[i][1]} က ခုံ ${list.join(", ")} ကို ထပ်ယူပါတယ်။\nစုစုပေါင်း ခုံ: ${all.join(", ")}\n${v[i][3]} ${v[i][4]}`);
+  return { ok: true, tables: all };
 }

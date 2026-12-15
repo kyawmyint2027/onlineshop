@@ -381,6 +381,12 @@ body.has-notice header{top:var(--nh,0px)}
 .free{color:var(--gold);font-weight:600;font-size:.85em}
 .mi .left.low,.card .left.low{color:#ff8a65}
 .tables button.any{width:auto;padding:0 14px;font-size:.8rem}
+.rsel{display:block;margin-top:8px;color:var(--gold2);font-size:.85rem;min-height:1em}
+.tables button.mine:disabled{opacity:1;text-decoration:none;border-color:var(--gold);color:var(--gold2);background:#c9a86a22}
+.rebox{border:1px dashed var(--gold);padding:18px 20px;margin-top:6px}.rebox p{margin:0 0 12px;color:var(--cream)}
+.redit{display:none;margin-top:16px}.redit.open{display:block;animation:fade .4s}.redit .lead{font-size:.88rem;margin:0 0 10px}
+.eacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#rf.editing>label,#rf.editing>button[type=submit]{opacity:.35;pointer-events:none}
 </style>
 </head>
 <body>
@@ -488,11 +494,16 @@ body.has-notice header{top:var(--nh,0px)}
    <label><span data-i="fPhone"></span><input required name="phone" type="tel"></label>
    <label><span data-i="fDate"></span><input required name="date" type="date"></label>
    <label><span data-i="fTime"></span><select name="time"><option>11:30</option><option>12:30</option><option>13:30</option><option>17:30</option><option selected>18:30</option><option>19:30</option><option>20:30</option></select></label>
-   <label class="full"><span><span data-i="rTable"></span> <span class="free" id="rfree"></span></span><div class="tables" id="rtables"></div><input type="hidden" name="table" id="rtable"></label>
+   <label class="full"><span><span data-i="rTable"></span> <span class="free" id="rfree"></span></span><div class="tables" id="rtables"></div><small class="rsel" id="rsel"></small><input type="hidden" name="table" id="rtable"></label>
    <label class="full"><span data-i="fGuests"></span><select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10+</option></select></label>
    <label class="full"><span data-i="fNote"></span><textarea name="note" rows="2"></textarea></label>
    <button class="oct solid caps full" type="submit"><span></span><em data-i="fSubmit"></em></button>
    <div class="ok" id="rok"></div>
+   <div class="rebox full" id="rebox" style="display:none"><p id="reinfo"></p>
+    <button type="button" class="oct caps" onclick="openEdit()"><span></span><em data-i="rEdit"></em></button>
+    <div class="redit" id="redit"><p class="lead" data-i="rEditTip"></p><div class="tables" id="etables"></div>
+     <div class="eacts"><button type="button" class="oct solid caps" id="esave" onclick="saveEdit()"><span></span><em data-i="rSave"></em></button><button type="button" class="oct caps" onclick="closeEdit()"><span></span><em data-i="rCancel"></em></button></div></div>
+    <div class="status" id="estat"></div></div>
   </form>
  </div>
 </section>
@@ -580,7 +591,7 @@ faqTitle:"မေးလေ့ရှိသော မေးခွန်းမျာ
 locTitle:"တည်နေရာ",address:"ရွှေမြန်မာ, [ဆိုင်လိပ်စာ ထည့်ရန်]",directions:"လမ်းညွှန်",followTitle:"Follow Us",hoursTitle:"ဖွင့်ချိန်",lunch:"နေ့လယ်စာ · နေ့စဉ်",dinner1:"ညစာ · တနင်္ဂနွေ–ကြာသပတေး",dinner2:"ညစာ · သောကြာ–စနေ",footerText:"မြန်မာ့ရိုးရာအရသာကို မျှဝေခြင်း",callUs:"ဖုန်းဆက်ရန်",
 myOrder:"ကျွန်ုပ်၏ Order",orderEyebrow:"Table Order",total:"စုစုပေါင်း",tableNo:"ခုံနံပါတ် (ဆိုင်ထဲမှာ ရှိရင် ရွေးပါ၊ မရွေးလည်း ရပါတယ်)",sendOrder:"Order တင်မည်",empty:"Order ထဲမှာ ဘာမှမရှိသေးပါ။",
 errTable:"ခုံနံပါတ် ရွေးပေးပါ။",errEmpty:"ဟင်းပွဲ အရင်ရွေးပေးပါ။",errSold:"\"{name}\" ကုန်သွားပါပြီ။ ဖယ်ပြီး ပြန်မှာပေးပါ။",errNet:"ပို့လို့မရပါ။ ထပ်ကြိုးစားပါ။",sending:"ပို့နေသည်...",
-orderOk:"✓ Order {id} ({t}) မီးဖိုချောင်ကို ရောက်ပါပြီ။",rTable:"ကြိုတင်ယူမည့် ခုံနံပါတ်",rTableAny:"ဆိုင်က ရွေးပေးပါ",noTableName:"ခုံမရွေး",
+orderOk:"✓ Order {id} ({t}) မီးဖိုချောင်ကို ရောက်ပါပြီ။",rTable:"ကြိုတင်ယူမည့် ခုံနံပါတ် (ခုံ ၂-၃ ခုံ ရွေးလို့ရ)",rPicked:"ရွေးထားသောခုံ: {l}",rMine:"သင်ယူထားသောခုံ",rMyBooking:"သင့် Booking {id} · {d} · ခုံ: {l}",rEdit:"✎ ပြင်ဆင်မည် / ခုံထပ်ယူမည်",rEditTip:"လူများလို့ ခုံထပ်လိုရင် လွတ်နေတဲ့ ခုံကို ရွေးပြီး သိမ်းပါ။",rSave:"ခုံထပ်ယူမည်",rCancel:"မလုပ်တော့ပါ",rPickOne:"ခုံ အနည်းဆုံး တစ်ခုံ ရွေးပါ။",rTaken:"ရွေးထားသောခုံကို တခြားသူ ယူသွားပါပြီ။ တခြားခုံ ရွေးပါ။",rAdded:"✓ ခုံ {l} ကို ထပ်ယူပြီးပါပြီ။",rTableAny:"ဆိုင်က ရွေးပေးပါ",noTableName:"ခုံမရွေး",
 payEyebrow:"ငွေပေးချေရန်",payDesc:"အောက်ပါအကောင့်သို့ ငွေလွှဲပြီး ပြေစာ (screenshot) ကို ပို့ပေးပါ။",bank:"KBZ Bank",accName:"အကောင့်အမည်",chooseSlip:"📎 ငွေလွှဲပြေစာပုံ ရွေးရန်",sendSlip:"ပြေစာ ပို့မည်",
 slipNeed:"ပြေစာပုံ အရင်ရွေးပါ။",slipSent:"ပြေစာ ပို့ပြီးပါပြီ။ ဆိုင်က စစ်ဆေးနေပါသည်...",
 ex1T:"မူရင်းအရသာ",ex1D:"ဒေသအသီးသီးက မိသားစုချက်နည်းတွေကို နေ့စဉ် လတ်လတ်ဆတ်ဆတ် ချက်ပြုတ်ပါတယ်။",ex2T:"ဖုန်းနဲ့ မှာယူ",ex2D:"ခုံနံပါတ်ရွေးပြီး ဖုန်းကနေ တိုက်ရိုက်မှာ၊ ငွေလွှဲပြေစာပို့ရုံပါပဲ။",ex3T:"ပွဲတော်နှင့် အစည်းအဝေး",ex3D:"မွေးနေ့၊ မိသားစုစားပွဲ၊ ကုမ္ပဏီပွဲတွေအတွက် နေရာ သီးသန့် စီစဉ်ပေးပါတယ်။",
@@ -610,7 +621,7 @@ faqTitle:"Frequently Asked Questions",q1:"Where are you located?",a1:"[Add addre
 locTitle:"Location",address:"Shwe Myanmar, [Add address]",directions:"Get Directions",followTitle:"Follow Us",hoursTitle:"Opening Hours",lunch:"Lunch · Daily",dinner1:"Dinner · Sun–Thu",dinner2:"Dinner · Fri–Sat",footerText:"Sharing the flavours of Myanmar",callUs:"Call Us",
 myOrder:"My Order",orderEyebrow:"Table Order",total:"Total",tableNo:"Table number (optional — pick it if you are in the restaurant)",sendOrder:"Place Order",empty:"Your order is empty.",
 errTable:"Please choose a table number.",errEmpty:"Please add a dish first.",errSold:"\"{name}\" just sold out. Please remove it and try again.",errNet:"Could not send. Please try again.",sending:"Sending...",
-orderOk:"✓ Order {id} ({t}) has reached the kitchen.",rTable:"Table to book",rTableAny:"Any table",noTableName:"no table",
+orderOk:"✓ Order {id} ({t}) has reached the kitchen.",rTable:"Tables to book (you can pick 2–3)",rPicked:"Selected: {l}",rMine:"Your table",rMyBooking:"Your booking {id} · {d} · tables: {l}",rEdit:"✎ Edit / add tables",rEditTip:"Need more seats? Pick free tables and save.",rSave:"Add tables",rCancel:"Cancel",rPickOne:"Please pick at least one table.",rTaken:"That table was just taken. Please choose another.",rAdded:"✓ Table {l} added to your booking.",rTableAny:"Any table",noTableName:"no table",
 payEyebrow:"Payment",payDesc:"Transfer to the account below and send us the receipt screenshot.",bank:"KBZ Bank",accName:"Account name",chooseSlip:"📎 Choose receipt image",sendSlip:"Send Receipt",
 slipNeed:"Please choose a receipt image first.",slipSent:"Receipt sent. The restaurant is checking...",
 ex1T:"Authentic Flavour",ex1D:"Family recipes from every region, cooked fresh every single day.",ex2T:"Order by Phone",ex2D:"Pick your table, order from your phone and simply send the transfer receipt.",ex3T:"Events & Gatherings",ex3D:"Birthdays, family feasts and company dinners — we set the space for you.",
@@ -640,7 +651,7 @@ faqTitle:"자주 묻는 질문",q1:"위치가 어디인가요?",a1:"[주소 입�
 locTitle:"위치",address:"쉐 미얀마, [주소 입력]",directions:"길찾기",followTitle:"Follow Us",hoursTitle:"영업시간",lunch:"점심 · 매일",dinner1:"저녁 · 일–목",dinner2:"저녁 · 금–토",footerText:"미얀마 전통의 맛을 나눕니다",callUs:"전화 문의",
 myOrder:"내 주문",orderEyebrow:"Table Order",total:"합계",tableNo:"테이블 번호 (선택 사항 — 매장 안이라면 선택하세요)",sendOrder:"주문하기",empty:"주문 내역이 없습니다.",
 errTable:"테이블 번호를 선택해 주세요.",errEmpty:"먼저 요리를 담아 주세요.",errSold:"\"{name}\" 품절되었습니다. 빼고 다시 주문해 주세요.",errNet:"전송 실패. 다시 시도해 주세요.",sending:"전송 중...",
-orderOk:"✓ 주문 {id} ({t})이 주방에 전달되었습니다.",rTable:"예약할 테이블",rTableAny:"매장에서 지정",noTableName:"테이블 미지정",
+orderOk:"✓ 주문 {id} ({t})이 주방에 전달되었습니다.",rTable:"예약할 테이블 (2–3개 선택 가능)",rPicked:"선택: {l}",rMine:"내 테이블",rMyBooking:"내 예약 {id} · {d} · 테이블: {l}",rEdit:"✎ 수정 / 테이블 추가",rEditTip:"자리가 더 필요하면 빈 테이블을 골라 저장하세요.",rSave:"테이블 추가",rCancel:"취소",rPickOne:"테이블을 하나 이상 선택해 주세요.",rTaken:"방금 다른 손님이 예약했습니다. 다른 테이블을 골라 주세요.",rAdded:"✓ 테이블 {l} 추가 완료.",rTableAny:"매장에서 지정",noTableName:"테이블 미지정",
 payEyebrow:"결제",payDesc:"아래 계좌로 이체 후 영수증 캡처를 보내 주세요.",bank:"KBZ Bank",accName:"예금주",chooseSlip:"📎 영수증 이미지 선택",sendSlip:"영수증 보내기",
 slipNeed:"영수증 이미지를 먼저 선택해 주세요.",slipSent:"영수증 전송 완료. 매장에서 확인 중입니다...",
 ex1T:"정통의 맛",ex1D:"각 지역의 가정식 레시피를 매일 신선하게 조리합니다.",ex2T:"휴대폰 주문",ex2D:"테이블을 고르고 휴대폰으로 주문한 뒤 이체 영수증만 보내 주세요.",ex3T:"행사 · 모임",ex3D:"생일, 가족 모임, 회식을 위한 공간을 준비해 드립니다.",
@@ -730,13 +741,41 @@ async function loadMenu(){if(!API_URL){live=false;return}
  try{const r=await fetch(API_URL+"?action=menu").then(r=>r.json());if(r.menu&&r.menu.length){MENU=r.menu;live=true}if(r.tables&&r.tables.length)TABLES=r.tables;if(r.gallery&&r.gallery.length){const im=[...document.querySelectorAll(".gal img")];r.gallery.forEach((g,i)=>{if(im[i]&&im[i].dataset.src!==g.img){im[i].src=g.img;im[i].dataset.src=g.img;im[i].alt=g.cap||""}})}if(r.settings&&JSON.stringify(r.settings)!==JSON.stringify(SETTINGS)){SETTINGS=r.settings;applySettings();setLang(lang);}}catch(e){live=false}renderAll();}
 
 /* reservation form */
-let rtable=null;
-function renderRTables(){const el=$("#rtables");if(!el)return;const n=TABLES.filter(x=>x.open).length;$("#rfree").textContent=t("freeTables",{n,t:TABLES.length});
- if(rtable&&!(TABLES.find(x=>x.no===rtable)||{}).open)rtable=null;$("#rtable").value=rtable||"";
- el.innerHTML=`<button type="button" class="any ${rtable?"":"on"}" onclick="rtable=null;renderRTables()">${t("rTableAny")}</button>`+TABLES.map(x=>`<button type="button" class="${rtable===x.no?"on":""}" ${x.open?"":"disabled"} onclick="rtable=${x.no};renderRTables()">${x.no}</button>`).join("");}
-$("#rf").addEventListener("submit",async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(d.table)d.note=("[ခုံ "+d.table+"] "+(d.note||"")).trim();
- if(API_URL){try{await api({action:"reserve",...d})}catch(_){}}
- const ok=$("#rok");ok.textContent=t("resOk",{name:d.name,date:d.date,time:d.time,g:d.guests});ok.classList.add("show");e.target.reset();if(d.table){const tb=TABLES.find(x=>x.no===+d.table);if(tb&&!API_URL)tb.open=false;}rtable=null;renderRTables();setTimeout(loadMenu,2500);});
+let rsel=new Set(),myRes=JSON.parse(localStorage.getItem("sm_res")||"null");
+function tblBtns(sel,onclickFn,anyBtn){const taken=new Set(myRes&&myRes.tables||[]);
+ return (anyBtn?`<button type="button" class="any ${sel.size?"":"on"}" onclick="${onclickFn}(0)">${t("rTableAny")}</button>`:"")+
+ TABLES.map(x=>{const mine=taken.has(x.no)&&!x.open;return `<button type="button" class="${sel.has(x.no)?"on":""} ${mine?"mine":""}" ${x.open?"":"disabled"} title="${mine?t("rMine"):""}" onclick="${onclickFn}(${x.no})">${x.no}</button>`}).join("");}
+function pickR(n){if(!n)rsel.clear();else rsel.has(n)?rsel.delete(n):rsel.add(n);renderRTables();}
+function pickE(n){if(rsel.has(n))rsel.delete(n);else rsel.add(n);renderRTables();}
+function renderRTables(){const el=$("#rtables");if(!el)return;const n=TABLES.filter(x=>x.open).length;
+ $("#rfree").textContent=t("freeTables",{n,t:TABLES.length});
+ [...rsel].forEach(x=>{if(!(TABLES.find(y=>y.no===x)||{}).open)rsel.delete(x)});
+ $("#rtable").value=[...rsel].sort((a,b)=>a-b).join(",");
+ const editing=$("#redit")&&$("#redit").classList.contains("open");
+ el.innerHTML=editing?"":tblBtns(rsel,"pickR",true);
+ $("#rsel").textContent=rsel.size&&!editing?t("rPicked",{l:[...rsel].sort((a,b)=>a-b).join(", ")}):"";
+ const eb=$("#rebox");if(eb){eb.style.display=myRes?"":"none";if(myRes){$("#reinfo").textContent=t("rMyBooking",{id:myRes.id,d:myRes.date+" "+myRes.time,l:(myRes.tables||[]).join(", ")||t("rTableAny")});
+  $("#etables").innerHTML=editing?tblBtns(rsel,"pickE",false):"";}}}
+function openEdit(){rsel.clear();$("#redit").classList.add("open");$("#rf").classList.add("editing");renderRTables();$("#redit").scrollIntoView({block:"center",behavior:"smooth"});}
+function closeEdit(){rsel.clear();$("#redit").classList.remove("open");$("#rf").classList.remove("editing");renderRTables();}
+async function saveEdit(){if(!myRes)return;const add=[...rsel].sort((a,b)=>a-b);const st=$("#estat");if(!add.length){st.textContent=t("rPickOne");return}
+ const btn=$("#esave");btn.disabled=true;st.textContent=t("sending");
+ try{let r={ok:true};if(API_URL)r=await api({action:"reserveAdd",id:myRes.id,tables:add.join(","),name:myRes.name,phone:myRes.phone});
+  if(!r.ok){st.textContent=r.error==="table closed"?t("rTaken"):t("errNet");await loadMenu();return}
+  add.forEach(n=>{const tb=TABLES.find(x=>x.no===n);if(tb)tb.open=false});myRes.tables=[...new Set([...(myRes.tables||[]),...add])].sort((a,b)=>a-b);localStorage.setItem("sm_res",JSON.stringify(myRes));
+  st.textContent=t("rAdded",{l:add.join(", ")});closeEdit();renderAll();setTimeout(loadMenu,2500);}
+ catch(e){st.textContent=t("errNet")}finally{btn.disabled=false}}
+$("#rf").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button[type=submit]");if(btn.disabled)return;
+ const d=Object.fromEntries(new FormData(f));const tl=d.table?d.table.split(",").map(Number):[];
+ if(d.table)d.note=("[ခုံ "+d.table+"] "+(d.note||"")).trim();
+ btn.disabled=true;const ok=$("#rok");
+ try{let r={ok:true,id:"R"+String(Date.now()).slice(-6)};if(API_URL)r=await api({action:"reserve",...d});
+  if(r&&r.ok===false){ok.textContent=r.error==="table closed"?t("rTaken"):t("errNet");ok.classList.add("show");await loadMenu();return}
+  tl.forEach(n=>{const tb=TABLES.find(x=>x.no===n);if(tb)tb.open=false});
+  myRes={id:(r&&r.id)||"R"+String(Date.now()).slice(-6),name:d.name,phone:d.phone,date:d.date,time:d.time,tables:tl};localStorage.setItem("sm_res",JSON.stringify(myRes));
+  ok.textContent=t("resOk",{name:d.name,date:d.date,time:d.time,g:d.guests})+(tl.length?" ("+t("rPicked",{l:tl.join(", ")})+")":"");ok.classList.add("show");
+  f.reset();rsel.clear();renderAll();setTimeout(loadMenu,2500);}
+ catch(_){ok.textContent=t("errNet");ok.classList.add("show")}finally{btn.disabled=false}});
 
 /* hero slideshow */
 const slides=[...document.querySelectorAll(".slide")],dots=[...document.querySelectorAll("#dots b")];let si=0;
