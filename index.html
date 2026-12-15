@@ -715,7 +715,7 @@ $("#slip").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
 async function sendSlip(){const st=$("#pstat");if(!slipData){st.textContent=t("slipNeed");return}
  const b=$("#slipSend");b.disabled=true;
  try{if(API_URL){const r=await api({action:"slip",orderId,image:slipData});if(!r.ok)throw 0;}
-  st.innerHTML=`<span class="sp"></span>${t("slipSent")}`;startPoll();}catch(e){st.textContent=t("errNet");b.disabled=false}}
+  st.textContent="✓ "+t("slipSent");startPoll();}catch(e){st.textContent=t("errNet");b.disabled=false}}
 function startPoll(){clearInterval(poll);
  if(!API_URL){setTimeout(()=>confirmed(),6000);return}
  poll=setInterval(async()=>{try{const r=await fetch(API_URL+"?action=status&id="+encodeURIComponent(orderId)).then(r=>r.json());if(r.confirmed)confirmed();}catch(e){}},8000);}
