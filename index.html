@@ -417,6 +417,112 @@ html[lang=my] #lb figcaption p{font-style:normal;font-size:clamp(1rem,2.1vw,1.3r
 .pgxIn b{display:block;color:var(--gold);font-size:1.4rem;margin-bottom:8px}
 #pgx.go .pgxIn{opacity:1}
 @media(max-width:600px){.fashTab{padding:7px 11px;font-size:.62rem;letter-spacing:.08em}.fashTab i{display:none}}
+/* ===== 3D menu book ===== */
+.vtog{display:flex;justify-content:center;gap:0;margin:26px auto 0;width:max-content;border:1px solid var(--line);border-radius:999px;padding:4px}
+.vtog button{background:none;border:0;color:var(--muted);padding:8px 20px;border-radius:999px;cursor:pointer;font:500 .8rem Montserrat,"Noto Sans Myanmar","Noto Sans KR",sans-serif;transition:all .3s}
+.vtog button.on{background:var(--gold);color:var(--bg)}
+#menu.listMode #bookArea{display:none}
+#menu:not(.listMode) #tabs,#menu:not(.listMode) #mlist{display:none}
+.btabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:28px 0 26px}
+.btabs button{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 20px;cursor:pointer;font:500 .8rem Montserrat,"Noto Sans Myanmar","Noto Sans KR",sans-serif;transition:all .3s;border-radius:2px}
+.btabs button.on,.btabs button:hover{border-color:var(--gold);color:var(--bg);background:var(--gold)}
+.bookShell{position:relative;max-width:1120px;margin:0 auto;padding:16px;border-radius:16px;background:radial-gradient(120% 90% at 50% 0%,#4a2e1d,#2a180f 60%,#1c100a);box-shadow:0 50px 90px -30px rgba(0,0,0,.85),0 0 0 1px #6b4a2a,inset 0 0 0 1px rgba(232,207,152,.18),inset 0 2px 30px rgba(0,0,0,.5)}
+.bookShell:before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,168,106,.35);border-radius:11px;pointer-events:none}
+#book{position:relative;perspective:2600px;height:clamp(600px,60vw,740px)}
+.spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;border-radius:6px;overflow:hidden}
+.spread:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:70px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.45) 46%,rgba(0,0,0,.6) 50%,rgba(0,0,0,.45) 54%,transparent);pointer-events:none;z-index:3}
+.pg{position:relative;overflow:hidden;height:100%;background:#1f140e}
+.pg.info,.pf.info{background:radial-gradient(120% 80% at 70% 0%,#2e1f16,#1d130d 70%);}
+.pgPhoto{position:absolute;inset:0;background:#120b07}
+.pgPhoto img{width:100%;height:100%;object-fit:cover;filter:saturate(1.12) contrast(1.05) brightness(1.02)}
+.pgPhoto:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(18,10,6,.75) 100%),linear-gradient(200deg,rgba(255,190,110,.16),transparent 45%);pointer-events:none}
+.pgPhoto .cap{position:absolute;left:28px;bottom:24px;z-index:2;color:var(--gold2);font:italic 500 1.15rem "Cormorant Garamond","Noto Sans Myanmar",serif;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.pgPhoto .sold{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);border:2px solid #e07a63;color:#e07a63;padding:8px 26px;font:600 1.3rem Montserrat,"Noto Sans Myanmar",sans-serif;letter-spacing:.1em;background:rgba(18,10,6,.6)}
+.plate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;background:radial-gradient(circle at 50% 45%,#3a2618,#1a110b 70%)}
+.plate .ring{width:min(62%,300px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,168,106,.5);display:grid;place-items:center;box-shadow:inset 0 0 0 10px rgba(201,168,106,.06),0 0 60px rgba(201,168,106,.12)}
+.plate .ring span{font:500 clamp(1.6rem,3vw,2.4rem)/1.2 "Cormorant Garamond","Noto Sans Myanmar",serif;color:var(--gold2);padding:20px}
+.pgIn{position:absolute;inset:0;padding:38px 44px 50px;display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin}
+.pgIn .cat{color:var(--gold);font:500 .72rem Montserrat,"Noto Sans Myanmar",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+html:lang(my) .pgIn .cat{letter-spacing:0}
+.pgIn h3{font-size:clamp(2rem,3.3vw,2.9rem);line-height:1.15;color:var(--cream);margin:10px 0 6px}
+.pgIn .en{color:var(--muted);font:italic 1.05rem "Cormorant Garamond",serif}
+.btags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.btag{font:600 .68rem Montserrat,"Noto Sans Myanmar",sans-serif;padding:4px 11px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2)}
+.btag.best{background:var(--gold);color:var(--bg)}
+.btag.new{border-color:#8fbf8a;color:#a9d6a4}
+.btag.reg{border-color:var(--line);color:var(--muted)}
+.story{color:#dccfb9;margin:12px 0 8px;line-height:1.95;font-size:.96rem}
+.ingr{font-size:.84rem;color:var(--muted);border-left:2px solid var(--gold);padding-left:12px;margin:4px 0 18px}
+.ingr b{color:var(--gold2);font-weight:500;display:block;font-size:.72rem;letter-spacing:.1em}
+.buy{margin-top:auto;border-top:1px dashed var(--line);padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.buy .bp{font:500 2rem "Cormorant Garamond",serif;color:var(--gold2);line-height:1}
+.buy .bl{font-size:.8rem;color:#a9d6a4}
+.buy .bl.low{color:#f0b37a}.buy .bl.out{color:#e07a63}
+.buy>div:first-child{flex-basis:100%;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.bqty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;flex:none}
+.bqty button{width:38px;height:38px;border:0;background:none;color:var(--gold2);font-size:1.2rem;cursor:pointer}
+.bqty span{min-width:26px;text-align:center;font-weight:600}
+.badd{flex:1 1 200px;padding:14px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--bg);font:600 1rem Montserrat,"Noto Sans Myanmar","Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 10px 26px -10px rgba(201,168,106,.7);transition:transform .2s,filter .3s}
+.badd:hover{filter:brightness(1.08)}.badd:active{transform:scale(.97)}
+.badd.bOk{background:#8fbf8a}
+.badd:disabled{background:var(--line);color:var(--muted);box-shadow:none;cursor:not-allowed}
+.pno{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:var(--muted);font:italic .9rem "Cormorant Garamond",serif;pointer-events:none}
+/* cover + contents */
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;background:radial-gradient(90% 70% at 50% 40%,#5a3622,#2a170d 75%);}
+.cover:before{content:"";position:absolute;inset:22px;border:1px solid rgba(201,168,106,.55);outline:1px solid rgba(201,168,106,.25);outline-offset:6px}
+.cover .em{font-size:2rem;color:var(--gold)}
+.cover b{font:500 clamp(2.4rem,4.4vw,3.6rem)/1.1 "Cormorant Garamond","Noto Sans Myanmar",serif;color:var(--gold2);text-shadow:0 2px 0 rgba(0,0,0,.5);margin:14px 0 6px}
+.cover small{letter-spacing:.5em;color:var(--gold);font-size:.7rem}
+.cover .mn{margin-top:26px;font:italic 1.6rem "Cormorant Garamond",serif;color:var(--cream)}
+.cover .hint{position:absolute;bottom:40px;left:0;right:0;color:var(--muted);font-size:.8rem;animation:hintP 2.4s ease-in-out infinite}
+@keyframes hintP{50%{opacity:.4;transform:translateX(6px)}}
+.toc h3{font-size:2.2rem;margin:0 0 4px}
+.toc .g{color:var(--gold);font:500 .74rem Montserrat,"Noto Sans Myanmar",sans-serif;margin:16px 0 4px;letter-spacing:.14em}
+html:lang(my) .toc .g{letter-spacing:0}
+.toc a{display:flex;align-items:baseline;gap:8px;padding:4px 0;color:var(--cream);cursor:pointer;font-size:.95rem;transition:color .2s}
+.toc a:hover{color:var(--gold2)}
+.toc a i{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
+.toc a em{font-style:normal;color:var(--muted);font-size:.8rem}
+.toc a.out{opacity:.5}
+/* page turning leaf */
+.leaf{position:absolute;top:0;height:100%;width:50%;transform-style:preserve-3d;z-index:6;will-change:transform}
+.leaf.r{left:50%;transform-origin:left center}
+.leaf.l{left:0;transform-origin:right center}
+.leaf.full{left:0;width:100%;transform-origin:left center}
+.leaf.go{transition:transform .95s cubic-bezier(.645,.045,.355,1)}
+.leaf .pf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#1f140e}
+.leaf .pf.b{transform:rotateY(180deg)}
+.leaf .pf.blank{background:linear-gradient(90deg,#2a1b12,#1d130d)}
+.leaf .pf:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(0,0,0,.35));opacity:0;animation:shade .95s ease-in-out}
+.leaf.l .pf:after{background:linear-gradient(270deg,rgba(0,0,0,0),rgba(0,0,0,.35))}
+@keyframes shade{50%{opacity:1}}
+/* controls */
+.bnav{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:22px}
+.bnav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:1.4rem;cursor:pointer;transition:all .3s}
+.bnav button:hover:not(:disabled){background:var(--gold);color:var(--bg)}
+.bnav button:disabled{opacity:.3;cursor:default}
+.bnav span{min-width:150px;text-align:center;color:var(--muted);font:italic 1.05rem "Cormorant Garamond","Noto Sans Myanmar",serif}
+.bnav span b{color:var(--gold2);font-style:normal}
+.bside{position:absolute;top:50%;z-index:8;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,168,106,.6);background:rgba(26,18,14,.75);color:var(--gold2);font-size:1.3rem;cursor:pointer;backdrop-filter:blur(4px);transition:all .3s}
+.bside:hover:not(:disabled){background:var(--gold);color:var(--bg)}
+.bside:disabled{opacity:0;pointer-events:none}
+.bside.p{left:-23px}.bside.n{right:-23px}
+.cartbtn em{font-style:normal;opacity:.85;font-weight:600}
+/* single page (phone / small tablet) */
+#book.single{height:auto;min-height:200px}
+#book.single .spread{position:relative;grid-template-columns:1fr}
+#book.single .spread:after{display:none}
+.sp{position:relative;display:flex;flex-direction:column;min-height:100%}
+.sp .ph{position:relative;aspect-ratio:4/3.2;flex:none}
+.sp .pgIn{position:relative;inset:auto;padding:22px 20px 54px;overflow:visible;flex:1}
+.sp .pgIn h3{font-size:2rem;margin-top:6px}
+.sp .cover{position:relative;min-height:340px}
+.sp .toc{padding:24px 22px 56px}
+@media(max-width:899px){.bookShell{padding:8px;border-radius:12px}.bookShell:before{inset:4px}.bside{display:none}.btabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin:22px -6% 18px;padding:0 6%}.btabs button{flex:none}.btabs::-webkit-scrollbar{display:none}}
+@media(max-width:600px){.bnav{gap:12px;margin-top:16px;position:sticky;bottom:10px;z-index:30}.bnav button{width:46px;height:46px;background:rgba(26,18,14,.85)}.bnav span{min-width:110px;background:rgba(26,18,14,.85);padding:6px 12px;border-radius:999px}.buy .bp{font-size:1.7rem}.story{font-size:.93rem}}
+@media(prefers-reduced-motion:reduce){.leaf.go{transition-duration:.01s}}
+html{overflow-x:clip}
+@media(max-width:600px){.brand b{white-space:nowrap;font-size:1.15rem}.brand small{display:none}.nav .right{gap:8px}.lang{padding:6px 4px;font-size:.72rem}.fashTab{padding:6px 10px;font-size:.6rem;letter-spacing:0}body.hasCart .callcard{display:none}}
 </style>
 </head>
 <body>
@@ -486,6 +592,16 @@ html[lang=my] #lb figcaption p{font-style:normal;font-size:clamp(1rem,2.1vw,1.3r
  <div class="wrap">
   <div class="center rv"><span class="eyebrow caps" data-i="menuEyebrow"></span><h2 data-i="menuTitle"></h2><div class="orn"><i>◆</i></div><p class="lead" data-i="menuDesc"></p></div>
   <div class="center"><span class="live" id="live"><i></i><span></span></span></div>
+  <div class="vtog" id="vtog"><button data-v="book" data-i="viewBook"></button><button data-v="list" data-i="viewList"></button></div>
+  <div id="bookArea">
+   <div class="btabs" id="btabs"></div>
+   <div class="bookShell">
+    <button class="bside p" id="bprev2" aria-label="Previous page" onclick="flipTo(bp-1)">‹</button>
+    <div id="book" aria-live="polite"></div>
+    <button class="bside n" id="bnext2" aria-label="Next page" onclick="flipTo(bp+1)">›</button>
+   </div>
+   <div class="bnav"><button id="bprev" aria-label="Previous page" onclick="flipTo(bp-1)">←</button><span id="bpn"></span><button id="bnext" aria-label="Next page" onclick="flipTo(bp+1)">→</button></div>
+  </div>
   <div class="tabs" id="tabs"></div>
   <div class="mlist" id="mlist"></div>
   <div class="note" data-i="demoNote"></div>
@@ -564,7 +680,7 @@ html[lang=my] #lb figcaption p{font-style:normal;font-size:clamp(1rem,2.1vw,1.3r
  </div>
 </footer>
 
-<button class="cartbtn" id="cartbtn" onclick="openCart()">🧾 <span data-i="myOrder"></span> <b id="ccount">0</b></button>
+<button class="cartbtn" id="cartbtn" onclick="openCart()">🧾 <span data-i="myOrder"></span> <b id="ccount">0</b><em id="cbtot"></em></button>
 <a class="callcard" id="callcard" href="tel:+820000000000"><div class="ic">☎</div><div><small data-s="brandEn">SHWE MYANMAR</small><b data-i="callUs"></b><em data-s="phone">+82 00-0000-0000</em></div></a>
 
 <div class="drawer" id="drawer"><div class="shade" onclick="closeCart()"></div>
@@ -722,7 +838,89 @@ function setLang(l){lang=l;document.documentElement.lang=l;$("#lang").value=l;lo
  document.querySelectorAll("[data-i]").forEach(e=>{const v=T[l][e.dataset.i];if(v!=null)e.innerHTML=v});renderAll();}
 $("#lang").addEventListener("change",e=>setLang(e.target.value));
 
-function renderAll(){renderSig();renderTabs();renderMenu();renderCart();
+/* ===== 3D menu book ===== */
+const STORY={
+"mohinga":{my:"မနက်စောစော မီးဖိုပေါ်က အိုးကြီးထဲမှာ ငါးနဲ့ ငှက်ပျောအူ၊ စပါးလင်၊ ချင်းတို့ကို နာရီပေါင်းများစွာ တည်ထားလို့ မွှေးကြိုင်တဲ့ ဟင်းရည်ပါ။ ပူပူနွေးနွေး ဟင်းရည်ကို မုန့်ဖတ်ပေါ် လောင်းချပြီး ပဲကြော်ကြွပ်ကြွပ်၊ ဘဲဥပြုတ်၊ နံနံပင်နဲ့ သံပုရာ ညှစ်လိုက်ရင် မြန်မာ့မနက်ခင်းရဲ့ အရသာ အပြည့်ပါပဲ။",en:"Our fish broth simmers for hours with banana stem, lemongrass and ginger until the whole kitchen smells like a Yangon morning. Ladled hot over silky rice noodles and finished with crisp fritters, boiled egg, coriander and a squeeze of lime.",ko:"생선, 바나나 줄기, 레몬그라스, 생강을 몇 시간 동안 끓여 낸 깊은 국물. 부드러운 쌀국수 위에 뜨겁게 붓고 바삭한 튀김, 삶은 달걀, 고수와 라임을 곁들입니다."},
+"tea leaf salad":{my:"ရှမ်းတောင်တန်းက လက်ဖက်နုနုကို နှပ်ထားလို့ ခါးသက်သက် ချဉ်စိမ့်စိမ့် အရသာ ထွက်ပါတယ်။ ပဲကြော်၊ နှမ်း၊ မြေပဲ၊ ကြက်သွန်ဖြူကြော် ကြွပ်ကြွပ်၊ ခရမ်းချဉ်သီးနဲ့ ငရုတ်သီးစိမ်းကို ဆီမွှေးမွှေးနဲ့ နယ်လိုက်တော့ တစ်ဇွန်းစားတိုင်း ကြွပ်ရွ မွှေးကြိုင်ပါတယ်။",en:"Young Shan tea leaves, fermented until gently bitter and tangy, tossed with crunchy beans, sesame, peanuts, fried garlic, tomato and green chilli. Every spoonful is crisp, nutty and wonderfully addictive.",ko:"샨 고원의 어린 찻잎을 발효해 쌉싸름하고 상큼한 맛. 바삭한 콩, 참깨, 땅콩, 마늘 튀김, 토마토, 풋고추와 버무려 한 숟갈마다 고소하고 바삭합니다."},
+"chicken curry":{my:"ကြက်သွန်နီ၊ ကြက်သွန်ဖြူ၊ ချင်းကို ဆီထဲမှာ ဖြည်းဖြည်း ဆီပြန်အောင် ချက်ထားလို့ ဟင်းနှစ်က ပျစ်ပျစ်၊ အရောင်က ရွှေဝါရောင်ပါ။ ကြက်သားက နူးနူးညံ့ညံ့ ဖြစ်ပြီး ထမင်းပူပူနဲ့ နယ်စားလိုက်ရင် အမေ့လက်ရာကို ပြန်သတိရစေပါတယ်။",en:"Onion, garlic and ginger cooked slowly until the oil separates into a deep golden gravy. The chicken turns meltingly tender — spoon it over hot rice and it tastes just like home.",ko:"양파, 마늘, 생강을 기름이 분리될 때까지 천천히 볶아 만든 진한 황금빛 커리. 부드러운 닭고기를 따끈한 밥에 비벼 드시면 집밥의 맛 그대로입니다."},
+"shan noodles":{my:"ချောမွေ့တဲ့ ဆန်ခေါက်ဆွဲပေါ်မှာ ခရမ်းချဉ်သီးနဲ့ ချက်ထားတဲ့ ကြက်သားနုပ်နုပ် အနှစ်၊ မြေပဲလှော်၊ ကြက်သွန်ဖြူဆီ ဖြန့်ထားပါတယ်။ မုန်ညင်းချဉ်လေးနဲ့ တွဲစားရင် ချိုချို ချဉ်ချဉ် ငံငံ မွှေးမွှေး — ရှမ်းပြည်ရဲ့ အေးမြတဲ့ မနက်ခင်းလို လန်းဆန်းပါတယ်။",en:"Silky rice noodles topped with tomato-braised minced chicken, roasted peanuts and garlic oil, served with tangy mustard-green pickles. Sweet, savoury and fresh, like a cool morning in the Shan hills.",ko:"부드러운 쌀국수 위에 토마토로 조린 다진 닭고기, 볶은 땅콩, 마늘 기름. 새콤한 갓 피클과 함께 달콤하고 고소한 샨 지방의 아침 맛."},
+"coconut noodle soup":{my:"အုန်းနို့ ဆိမ့်ဆိမ့်နဲ့ ကြက်သားဟင်းရည်ကို ပဲမှုန့်လေး ထည့်ပြီး ပျစ်ပျစ် ချက်ထားပါတယ်။ ခေါက်ဆွဲနူးနူး၊ ဘဲဥ၊ ကြက်သွန်နီ စိမ်းစိမ်း၊ ငရုတ်သီးမှုန့်နဲ့ သံပုရာ — တစ်ဇွန်းနဲ့တင် ကိုယ်ထဲ နွေးသွားပါမယ်။",en:"Creamy coconut and chicken broth, gently thickened with chickpea flour, over soft egg noodles with boiled egg, raw shallot, chilli and lime. One spoonful and you feel warm inside.",ko:"병아리콩 가루로 걸쭉하게 끓인 코코넛 치킨 국물에 부드러운 면, 달걀, 생양파, 고춧가루, 라임. 한 숟갈에 몸이 따뜻해집니다."},
+"mixed fritters":{my:"ဘူးသီး၊ ပဲ၊ ကြက်သွန်နီကို ဆန်မှုန့် နှံ့ပြီး မှာတာနဲ့ ပူပူ ကြော်ပေးပါတယ်။ အပြင်က ရွှေရောင် ကြွပ်ကြွပ်၊ အတွင်းက နူးနူး — မန်ကျည်းချဉ်ရည် ငရုတ်သီးလေး တို့စားလိုက်ရင် မိုးရွာညနေတွေကို သတိရစေပါတယ်။",en:"Gourd, split pea and onion dipped in a light rice batter and fried to order — golden and shatteringly crisp outside, soft inside. Dip into our tamarind chilli sauce and think of rainy evenings.",ko:"박, 콩, 양파에 쌀 반죽을 입혀 주문 즉시 튀겨 냅니다. 겉은 황금빛으로 바삭, 속은 촉촉. 타마린드 칠리 소스에 찍어 드세요."},
+"green mango salad":{my:"သရက်သီးစိမ်း ချဉ်ချဉ်ကို လှီးပြီး ပုစွန်ခြောက်မှုန့်၊ ကြက်သွန်ကြော်၊ ငါးငံပြာရည်နဲ့ နယ်ထားလို့ ချဉ်စပ်ငံ အရသာ ပြည့်စုံပါတယ်။",en:"Shredded sour green mango tossed with dried shrimp, crispy shallots and fish sauce — bright, tangy and refreshing.",ko:"새콤한 그린 망고에 건새우, 바삭한 샬롯, 액젓을 버무린 상큼한 샐러드."},
+"pork belly curry":{my:"ဝက်သားသုံးထပ်သားကို ကြက်သွန်ဖြူ၊ ချင်း၊ ငရုတ်သီးခြောက်နဲ့ မီးအေးအေး နာရီကြာကြာ နှပ်ထားလို့ အဆီက ပါးစပ်ထဲ အရည်ပျော်သွားပါတယ်။ ဟင်းနှစ်က အနီရဲရဲ ချိုမွှေးမွှေး — ထမင်းတစ်ပန်းကန် မလောက်တော့ပါဘူး။",en:"Pork belly slow-braised for hours with garlic, ginger and dried chilli until it melts in your mouth. A glossy red, gently sweet gravy — one bowl of rice will not be enough.",ko:"삼겹살을 마늘, 생강, 건고추와 함께 몇 시간 동안 약불에 조려 입에서 녹는 식감. 윤기 나는 붉은 양념에 밥 한 공기로는 부족합니다."},
+"rakhine steamed fish":{my:"ငါးလတ်လတ်ကို ငရုတ်သီး၊ ကြက်သွန်ဖြူ၊ သံပုရာ၊ နံနံပင်နဲ့ ရခိုင်စတိုင် ပေါင်းထားပါတယ်။ စပ်စပ် ချဉ်ချဉ် လန်းလန်း — ပင်လယ်လေ ရနံ့ကို ခံစားရပါမယ်။",en:"Fresh fish steamed Rakhine-style with chilli, garlic, lime and coriander — fiery, tangy and full of sea-breeze freshness.",ko:"신선한 생선을 고추, 마늘, 라임, 고수와 함께 라카인식으로 쪄 낸 매콤 새콤한 요리."},
+"burmese milk tea":{my:"လက်ဖက်ခြောက် ပြင်းပြင်းကို ကြာကြာ ကျိုပြီး နို့ဆီ၊ နို့ဖတ်နဲ့ ပေါ့ကျ၊ ဆိမ့်ကျ၊ ချိုကျ — စိတ်ကြိုက် ဖျော်ပေးပါတယ်။ ရန်ကုန်လမ်းဘေး လက်ဖက်ရည်ဆိုင်က အရသာအတိုင်းပါ။",en:"Strong black tea brewed long and pulled with condensed and evaporated milk, made just how you like it — light, creamy or sweet. Exactly like a Yangon street-side tea shop.",ko:"진하게 우린 홍차에 연유와 무가당 연유를 섞어 취향대로 — 연하게, 진하게, 달게. 양곤 길거리 찻집의 맛 그대로."},
+"palm sugar falooda":{my:"ထန်းလျက်ရည် မွှေးမွှေး၊ ကျောက်ကျော၊ နို့အေးနဲ့ ရေခဲမုန့်တစ်လုံး — အပူပြေ အချိုပွဲပါ။",en:"Fragrant palm sugar syrup, jelly, cold milk and a scoop of ice cream — the perfect sweet cool-down.",ko:"향긋한 팜슈가 시럽, 젤리, 차가운 우유와 아이스크림 한 스쿱."},
+"lime soda":{my:"သံပုရာသီး လတ်လတ် ညှစ်ပြီး ဆိုဒါ အေးအေး၊ ဆားလေး နည်းနည်း — စပ်ပြီးနောက် လန်းဆန်းစေပါတယ်။",en:"Freshly squeezed lime, ice-cold soda and a pinch of salt — the best reset after something spicy.",ko:"갓 짠 라임, 차가운 소다, 소금 한 꼬집. 매운 음식 뒤에 딱입니다."}};
+const BT={my:{viewBook:"📖 မီနူးစာအုပ်",viewList:"☰ စာရင်း",grp_all:"အားလုံး",grp_snack:"မုန့်နှင့်အသုပ်",grp_rice:"ထမင်းဟင်း",grp_drink:"အအေးနှင့်လက်ဖက်ရည်",pageOf:"စာမျက်နှာ <b>{a}</b> / {b}",best:"★ လူကြိုက်အများဆုံး",newT:"✦ အသစ်",ingr:"ပါဝင်ပစ္စည်း",addOrder:"+ ထည့်မည်",addedN:"✓ {n} ပွဲ ထည့်ပြီးပါပြီ",menuWord:"Menu",contents:"မာတိကာ",flipHint:"စာမျက်နှာလှန်ရန် ပွတ်ဆွဲပါ (သို့) မြှားကို နှိပ်ပါ →",maxed:"ကျန်တာအကုန် ထည့်ပြီးပါပြီ"},
+en:{viewBook:"📖 Menu Book",viewList:"☰ List",grp_all:"All",grp_snack:"Noodles & Salads",grp_rice:"Rice & Curries",grp_drink:"Tea & Drinks",pageOf:"Page <b>{a}</b> / {b}",best:"★ Best Seller",newT:"✦ New",ingr:"Ingredients",addOrder:"+ Add to Order",addedN:"✓ {n} added",menuWord:"Menu",contents:"Contents",flipHint:"Swipe or tap the arrows to turn the page →",maxed:"All remaining portions added"},
+ko:{viewBook:"📖 메뉴북",viewList:"☰ 목록",grp_all:"전체",grp_snack:"국수 & 샐러드",grp_rice:"밥 & 커리",grp_drink:"차 & 음료",pageOf:"<b>{a}</b> / {b} 페이지",best:"★ 베스트셀러",newT:"✦ NEW",ingr:"재료",addOrder:"+ 주문 담기",addedN:"✓ {n}개 담았습니다",menuWord:"Menu",contents:"목차",flipHint:"밀어서 또는 화살표로 페이지를 넘기세요 →",maxed:"남은 수량을 모두 담았습니다"}};
+for(const l in BT)Object.assign(T[l],BT[l]);
+let bp=0,flipping=false,bq={},viewMode=localStorage.getItem("sm_menuView")||"book";
+const grpOf=c=>c==="noodle"||c==="starter"?"snack":c==="main"?"rice":c==="drink"?"drink":c;
+const GORD=["snack","rice","drink"];
+function groups(){return [...GORD.filter(g=>MENU.some(m=>grpOf(m.cat)===g)),...new Set(MENU.map(m=>grpOf(m.cat)).filter(g=>!GORD.includes(g)))];}
+function bookItems(){return groups().flatMap(g=>MENU.filter(m=>grpOf(m.cat)===g));}
+const isSingle=()=>innerWidth<900;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const gName=g=>t("grp_"+g)||t("cat_"+g)||g;
+const nmOf=m=>(m.name&&(m.name[lang]||m.name.en))||"";
+function storyOf(m){const k=((m.name&&m.name.en)||"").toLowerCase().trim();const s=(m.story&&(m.story[lang]||m.story.en))||(STORY[k]&&(STORY[k][lang]||STORY[k].en));return s||"";}
+function bigImg(m){let s=m.img||localImg(m)||"";if(!s)return"";if(s.includes("-sm.webp"))return s.replace("-sm.webp",".webp");if(s.includes("images.unsplash.com"))return s.replace(/w=\d+/,"w=1400");return s;}
+function stockLeft(m){return m.stock!==""&&m.stock!=null?Number(m.stock):null;}
+function brandName(){const b=document.querySelector('.brand b');return b?b.textContent:"ရွှေမြန်မာ";}
+function photoHTML(m){const src=bigImg(m),o=isOut(m);
+ return `<div class="pgPhoto">${src?`<img src="${esc(src)}" alt="${esc(nmOf(m))}" loading="lazy" decoding="async">`:`<div class="plate"><div class="ring"><span>${esc(nmOf(m))}</span></div></div>`}${o?`<div class="sold">${t("soldOut")}</div>`:""}${src&&m.name&&m.name.en&&lang!=="en"?`<div class="cap">${esc(m.name.en)}</div>`:""}</div>`;}
+function infoHTML(m,i,N){const o=isOut(m),s=stockLeft(m),q=bq[m.id]||1;const best=m.sig||/best/i.test(m.tag||""),nw=m.isNew||m.new||/new/i.test(m.tag||"");
+ const reg=m.tag&&!/best|new/i.test(m.tag)?`<span class="btag reg">${esc(m.tag)}</span>`:"";const story=storyOf(m),d=m.desc&&(m.desc[lang]||m.desc.en);
+ return `<div class="pgIn"><span class="cat">${esc(gName(grpOf(m.cat)))}</span><h3>${esc(nmOf(m))}</h3>${lang!=="en"&&m.name&&m.name.en?`<span class="en">${esc(m.name.en)}</span>`:""}
+ <div class="btags">${best?`<span class="btag best">${t("best")}</span>`:""}${nw?`<span class="btag new">${t("newT")}</span>`:""}${reg}</div>
+ ${story?`<p class="story">${esc(story)}</p>`:""}${d?`<div class="ingr"><b>${t("ingr")}</b>${esc(d)}</div>`:""}
+ <div class="buy"><div><div class="bp">${money(m.price)}</div>${o?`<span class="bl out">${t("soldOut")}</span>`:s!=null?`<span class="bl${s<=5?" low":""}">● ${t("left",{n:s})}</span>`:""}</div>
+ ${o?"":`<div class="bqty"><button onclick="bqChg('${m.id}',-1)" aria-label="-">−</button><span data-q="${m.id}">${q}</span><button onclick="bqChg('${m.id}',1)" aria-label="+">+</button></div>`}
+ <button class="badd" data-add="${m.id}" ${o?"disabled":""} onclick="bookAdd('${m.id}')">${o?t("soldOut"):t("addOrder")}</button></div></div><div class="pno">— ${i+1} —</div>`;}
+function coverHTML(){return `<div class="cover"><div class="em">❖</div><b>${esc(brandName())}</b><small>SHWE MYANMAR</small><div class="mn">${t("menuWord")}</div><div class="orn"><i>◆</i></div><div class="hint">${t("flipHint")}</div></div>`;}
+function tocHTML(){const items=bookItems();let html=`<div class="pgIn toc"><h3>${t("contents")}</h3>`;
+ groups().forEach(g=>{html+=`<div class="g">${esc(gName(g))}</div>`;items.forEach((m,i)=>{if(grpOf(m.cat)===g)html+=`<a class="${isOut(m)?"out":""}" onclick="flipTo(${i+1})">${esc(nmOf(m))}<i></i><em>${i+2}</em></a>`;});});
+ return html+`</div>`;}
+function pageL(i){const it=bookItems();return i===0?coverHTML():photoHTML(it[i-1]);}
+function pageR(i){const it=bookItems();return i===0?tocHTML():infoHTML(it[i-1],i,it.length+1);}
+function pageS(i){const it=bookItems();if(i===0)return `<div class="sp">${coverHTML()}${tocHTML()}</div>`;const m=it[i-1];return `<div class="sp"><div class="ph">${photoHTML(m)}</div>${infoHTML(m,i,it.length+1)}</div>`;}
+function renderBook(){const el=$("#book");if(!el||flipping)return;const N=bookItems().length+1;bp=Math.max(0,Math.min(bp,N-1));const one=isSingle();
+ el.classList.toggle("single",one);
+ el.innerHTML=one?`<div class="spread"><div class="pg info">${pageS(bp)}</div></div>`:`<div class="spread"><div class="pg l">${pageL(bp)}</div><div class="pg r info">${pageR(bp)}</div></div>`;
+ $("#bpn").innerHTML=t("pageOf",{a:bp+1,b:N});
+ ["#bprev","#bprev2"].forEach(s=>$(s).disabled=bp<=0);["#bnext","#bnext2"].forEach(s=>$(s).disabled=bp>=N-1);
+ const cur=bp?grpOf(bookItems()[bp-1].cat):"all";
+ $("#btabs").innerHTML=["all",...groups()].map(g=>{const idx=g==="all"?0:bookItems().findIndex(m=>grpOf(m.cat)===g)+1;return `<button class="${g===cur?"on":""}" onclick="flipTo(${idx})">${esc(gName(g))}</button>`}).join("");}
+function flipTo(b){const N=bookItems().length+1;if(flipping||b<0||b>=N||b===bp)return;const a=bp,fwd=b>a,el=$("#book"),one=isSingle();
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){bp=b;renderBook();return;}
+ flipping=true;let st,lf,from,to;
+ if(one){const h=el.offsetHeight;el.style.minHeight=h+"px";
+  if(fwd){st=pageS(b);lf=`<div class="leaf full"><div class="pf info">${pageS(a)}</div><div class="pf b blank"></div></div>`;from=0;to=-180;}
+  else{st=pageS(a);lf=`<div class="leaf full"><div class="pf info">${pageS(b)}</div><div class="pf b blank"></div></div>`;from=-180;to=0;}
+  el.innerHTML=`<div class="spread"><div class="pg info">${st}</div></div>`+lf;}
+ else if(fwd){el.innerHTML=`<div class="spread"><div class="pg l">${pageL(a)}</div><div class="pg r info">${pageR(b)}</div></div><div class="leaf r"><div class="pf info">${pageR(a)}</div><div class="pf b">${pageL(b)}</div></div>`;from=0;to=-180;}
+ else{el.innerHTML=`<div class="spread"><div class="pg l">${pageL(b)}</div><div class="pg r info">${pageR(a)}</div></div><div class="leaf l"><div class="pf">${pageL(a)}</div><div class="pf b info">${pageR(b)}</div></div>`;from=0;to=180;}
+ const leaf=el.querySelector(".leaf");leaf.style.transform=`rotateY(${from}deg)`;void leaf.offsetWidth;leaf.classList.add("go");leaf.style.transform=`rotateY(${to}deg)`;
+ let done=false;const fin=()=>{if(done)return;done=true;flipping=false;bp=b;el.style.minHeight="";renderBook();
+  if(one){const top=$("#bookArea").getBoundingClientRect().top;if(top<0)$("#btabs").scrollIntoView({behavior:"smooth",block:"start"});}};
+ leaf.addEventListener("transitionend",fin,{once:true});setTimeout(fin,1100);}
+function bqChg(id,d){const m=MENU.find(x=>x.id===id);if(!m)return;const s=stockLeft(m);let q=(bq[id]||1)+d;const room=s==null?99:Math.max(1,s-(cart[id]||0));q=Math.max(1,Math.min(q,room));bq[id]=q;document.querySelectorAll(`[data-q="${id}"]`).forEach(e=>e.textContent=q);}
+function bookAdd(id){const m=MENU.find(x=>x.id===id);if(!m||isOut(m))return;const s=stockLeft(m),have=cart[id]||0;let q=bq[id]||1;if(s!=null)q=Math.min(q,s-have);
+ const btns=document.querySelectorAll(`[data-add="${id}"]`);
+ if(q<=0){btns.forEach(b=>{b.textContent=t("maxed");setTimeout(()=>b.textContent=t("addOrder"),1500)});return;}
+ cart[id]=have+q;bq[id]=1;document.querySelectorAll(`[data-q="${id}"]`).forEach(e=>e.textContent=1);renderCart();
+ btns.forEach(b=>{b.classList.add("bOk");b.textContent=t("addedN",{n:q});clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("bOk");b.textContent=t("addOrder")},1500)});
+ const cb=$("#cartbtn");cb.animate([{transform:"scale(1)"},{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:400});}
+function setView(v){viewMode=v;localStorage.setItem("sm_menuView",v);$("#menu").classList.toggle("listMode",v==="list");document.querySelectorAll("#vtog button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));if(v==="book")renderBook();}
+document.querySelectorAll("#vtog button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+(()=>{const el=$("#book");let x0=null,y0=0;el.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ el.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)flipTo(bp+(dx<0?1:-1));},{passive:true});
+ addEventListener("keydown",e=>{if($("#lb").classList.contains("open")||viewMode!=="book"||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const r=$("#bookArea").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==="ArrowRight")flipTo(bp+1);if(e.key==="ArrowLeft")flipTo(bp-1);});
+ let w=isSingle();addEventListener("resize",()=>{if(isSingle()!==w){w=isSingle();renderBook();}});})();
+
+function renderAll(){renderSig();renderTabs();renderMenu();renderCart();if(viewMode==="book")renderBook();
  const lv=$("#live");lv.classList.toggle("off",!live);lv.lastElementChild.textContent=live?t("liveOn"):t("liveOff");}
 function renderSig(){$("#sig").innerHTML=MENU.filter(m=>m.sig).slice(0,3).map((m,i)=>`<article class="card rv in ${isOut(m)?"out":""}"><div class="im"><img loading="lazy" src="${m.img||U("1547592180-85f173990554")}" alt=""></div><div class="tx"><h3>${m.name[lang]}</h3><p>${m.desc[lang]}</p><span class="pr">${money(m.price)}</span>${!isOut(m)&&m.stock!==""&&m.stock!=null?` <span class="left${Number(m.stock)<=5?" low":""}">${t("left",{n:Number(m.stock)})}</span>`:""}<br>${isOut(m)?`<span class="so">${t("soldOut")}</span>`:`<button class="add" style="margin-top:12px" onclick="addItem('${m.id}')">${t("add")}</button>`}</div></article>`).join("");}
 function renderTabs(){const cats=["all",...new Set(MENU.map(m=>m.cat))];$("#tabs").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}" onclick="cat='${c}';renderTabs();renderMenu()">${t("cat_"+c)||c}</button>`).join("");}
@@ -735,7 +933,7 @@ function addItem(id){const m=MENU.find(x=>x.id===id);if(!m||isOut(m))return;cons
 function chg(id,d){cart[id]=(cart[id]||0)+d;const m=MENU.find(x=>x.id===id);if(m&&m.stock!==""&&m.stock!=null&&cart[id]>Number(m.stock))cart[id]=Number(m.stock);if(cart[id]<=0)delete cart[id];renderCart();}
 function renderCart(){const ids=Object.keys(cart);const n=ids.reduce((s,i)=>s+cart[i],0);$("#ccount").textContent=n;$("#cartbtn").classList.toggle("show",n>0);
  $("#citems").innerHTML=ids.length?ids.map(i=>{const m=MENU.find(x=>x.id===i);return m?`<div class="ci"><div class="nm">${m.name[lang]}<small>${money(m.price)}</small></div><div class="qty"><button onclick="chg('${i}',-1)">−</button><span>${cart[i]}</span><button onclick="chg('${i}',1)">+</button></div></div>`:""}).join(""):`<p class="lead" style="margin:20px 0">${t("empty")}</p>`;
- $("#ctotal").textContent=money(ids.reduce((s,i)=>{const m=MENU.find(x=>x.id===i);return s+(m?m.price*cart[i]:0)},0));
+ const _tot=ids.reduce((s,i)=>{const m=MENU.find(x=>x.id===i);return s+(m?m.price*cart[i]:0)},0);$("#ctotal").textContent=money(_tot);$("#cbtot").textContent=n?"· "+money(_tot):"";document.body.classList.toggle("hasCart",n>0);
  $("#tables").innerHTML=TABLES.map(x=>`<button type="button" class="${table===x.no?"on":""}" ${x.open?"":"disabled"} onclick="table=(table===${x.no}?null:${x.no});renderCart()">${x.no}</button>`).join("");}
 function openCart(){$("#drawer").classList.add("open");renderCart();}
 function closeCart(){$("#drawer").classList.remove("open");}
@@ -827,7 +1025,7 @@ $("#year").textContent=new Date().getFullYear();
 document.querySelector('#rf [name=date]').min=new Date().toISOString().slice(0,10);
 
 MENU.forEach(m=>{const li=localImg(m);if(li&&(!m.img||m.img.includes("images.unsplash.com")))m.img=li});
-setLang(localStorage.getItem("sm_lang")||"my");loadMenu();setInterval(loadMenu,15000);
+setView(viewMode);setLang(localStorage.getItem("sm_lang")||"my");loadMenu();setInterval(loadMenu,15000);
 const pending=localStorage.getItem("sm_order");if(pending&&API_URL){orderId=pending;startPoll();}
 
 /* ===== premium layer ===== */
