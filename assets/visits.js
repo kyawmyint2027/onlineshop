@@ -1,6 +1,6 @@
 /* visitor counter: eye button in the header, counts stored in the shop's own Google Sheet */
 (()=>{
-const URL_="https://script.google.com/macros/s/AKfycbxUaufwEHRJ6092MTCMul1U1yZgi0LMZsw2ZR_a_D5DUavJP2PiY2iepFnka7Ah2FLL/exec";
+const URL_="https://script.google.com/macros/s/AKfycbxJthN1xnl33k0ShRWEegh_cIBzzlmRAMHuPipA4StERVPwICd0HPvbey8H3FcjmV40dw/exec";
 const host=document.querySelector("header .right");if(!host)return;
 let id;try{id=localStorage.getItem("sm_vid");if(!id){id=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);localStorage.setItem("sm_vid",id);}}catch(e){return;}
 const L={my:{btn:"ဝင်ကြည့်သူ မှတ်တမ်း",total:"စုစုပေါင်း ဝင်ကြည့်သူ",today:"ဒီနေ့",unit:" ယောက်",days:"နောက်ဆုံး ရက်များ"},
