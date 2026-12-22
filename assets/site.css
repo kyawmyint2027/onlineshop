@@ -518,6 +518,12 @@ html:lang(my) .toc .g{letter-spacing:0}
 .curl b{position:absolute;left:13px;top:17px;display:flex;flex-direction:column;align-items:center;color:#2a180f;font:600 .86rem/1.5 Montserrat,"Noto Sans Myanmar","Noto Sans KR",sans-serif}
 .curl b span{font-size:1.05rem;line-height:1}
 @keyframes curlLift{50%{transform:scale(1.14)}}
+/* left corner: turn back */
+.curl.p{right:auto;left:0;transform-origin:0 100%;background:linear-gradient(45deg,#140c08 0 49%,rgba(0,0,0,.45) 50%,transparent 58%);filter:drop-shadow(5px -5px 8px rgba(0,0,0,.45))}
+.curl.p i{clip-path:polygon(0 0,100% 100%,94% 14%,86% 6%);background:linear-gradient(45deg,#cdbd9c 50%,#f6eedc 62%,#fffdf8)}
+.curl.p b{left:auto;right:13px}.curl.p b span{display:inline-block;transform:scaleX(-1)}
+.hasBack .pgPhoto .cap{left:18px;top:16px;bottom:auto}
+@media(max-width:600px){.curl{width:86px;height:86px}.curl b{left:9px;top:11px;font-size:.74rem}.curl.p b{left:auto;right:9px}}
 /* phone: keep the page buttons clear of the floating call / top / cart buttons */
 @media(max-width:600px){body.inBook .callcard,body.inBook #totop{display:none}body.inBook.hasCart .bnav{bottom:72px}}
 html{overflow-x:clip}
