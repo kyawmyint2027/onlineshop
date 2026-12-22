@@ -91,6 +91,7 @@ function doGet(e) {
     if (!r) return json({ ok: false });
     return json({ ok: true, status: r[h.indexOf("status")], confirmed: bool(r[h.indexOf("confirmed")]) });
   }
+  if (a === "visits") return json(visitStats());
   if (a === "reviews") return json({ ok: true, reviews: readReviews() });
   return json({ ok: true, menu: readMenu(), tables: readTables(), settings: readSettings(), gallery: readGallery() });
 }
@@ -106,6 +107,7 @@ function doPost(e) {
     if (d.action === "reserve") return json(reserve(d));
     if (d.action === "reserveAdd") return json(reserveAdd(d));
     if (d.action === "review") return json(addReview(d));
+    if (d.action === "visit") return json(addVisit(d));
     return json({ ok: false, error: "unknown action" });
   } finally { lock.releaseLock(); }
 }
@@ -370,4 +372,30 @@ function readReviews() {
   return v.filter(r => r[1] && r[3] && r[4] !== false)
     .map(r => ({ time: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), name: String(r[1]).replace(/^'/, ""), rating: Number(r[2]) || 0, msg: String(r[3]).replace(/^'/, "") }))
     .reverse().slice(0, 60);
+}
+
+/* ---------- visitor counter: "Visits" sheet (one row per browser per day) ---------- */
+function visitSheet() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName("Visits");
+  if (!sh) { sh = ss.insertSheet("Visits"); sh.appendRow(["date", "time", "visitor"]); sh.setFrozenRows(1); }
+  return sh;
+}
+const visitDay = v => v instanceof Date ? Utilities.formatDate(v, "Asia/Seoul", "yyyy-MM-dd") : String(v);
+function addVisit(d) {
+  const id = String(d.id || "").replace(/[^a-z0-9-]/g, "").slice(0, 40);
+  if (id.length < 8) return { ok: false, error: "bad id" };
+  const sh = visitSheet(), now = new Date();
+  const today = Utilities.formatDate(now, "Asia/Seoul", "yyyy-MM-dd");
+  const seen = sh.getDataRange().getValues().some((r, i) => i && visitDay(r[0]) === today && r[2] === id);
+  if (!seen) sh.appendRow(["'" + today, "'" + Utilities.formatDate(now, "Asia/Seoul", "HH:mm:ss"), id]);
+  return visitStats();
+}
+function visitStats() {
+  const v = visitSheet().getDataRange().getValues().slice(1);
+  const people = {}, days = {};
+  v.forEach(r => { people[r[2]] = 1; const d = visitDay(r[0]); days[d] = (days[d] || 0) + 1; });
+  const today = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd");
+  return { ok: true, total: Object.keys(people).length, today: days[today] || 0,
+    days: Object.keys(days).sort().reverse().slice(0, 7).map(d => ({ date: d, count: days[d] })) };
 }
