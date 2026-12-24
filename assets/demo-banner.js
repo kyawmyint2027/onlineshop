@@ -1,0 +1,55 @@
+/* Demo website running banner (English / မြန်မာ / 한국어) */
+(function () {
+  function start() {
+    var T = {
+      my: 'ဤသည်မှာ Demo Website ဖြစ်ပါသည် · ကြည့်ရှုရန်အတွက်သာ ဖြစ်ပါသည် (Demo Account)',
+      en: 'This is a demo website · For viewing purposes only (Demo Account)',
+      ko: '이 사이트는 데모 웹사이트입니다 · 둘러보기 전용입니다 (데모 계정)'
+    };
+    var H = 34;
+    var style = document.createElement('style');
+    style.textContent =
+      '#demoBar{position:fixed;top:0;left:0;right:0;height:' + H + 'px;overflow:hidden;z-index:60;' +
+      'background:#c9a25e;color:#1d1410;font-size:14px;font-weight:600;line-height:' + H + 'px;white-space:nowrap}' +
+      '#demoBar div{display:inline-flex;animation:demoRun 30s linear infinite}' +
+      '#demoBar span{padding-right:64px}' +
+      '#hdr{top:' + H + 'px!important}' +
+      'html,body{overflow-x:clip}' +
+      '@keyframes demoRun{to{transform:translateX(-50%)}}';
+    document.head.appendChild(style);
+
+    var bar = document.createElement('div');
+    bar.id = 'demoBar';
+    var track = document.createElement('div');
+    bar.appendChild(track);
+    document.body.prepend(bar);
+
+    var sel = document.getElementById('lang');
+    function render() {
+      var lang = (sel && sel.value) || document.documentElement.lang;
+      var text = T[lang] || T.en;
+      track.innerHTML = ('<span>★ ' + text + '</span>').repeat(12);
+    }
+    if (sel) sel.addEventListener('change', render);
+    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    render();
+
+    /* Keep sticky bars (category tabs, memory form) below the pushed-down header */
+    var hdr = document.getElementById('hdr');
+    function fixSticky() {
+      if (!hdr) return;
+      document.querySelectorAll('#tabs, .memForm').forEach(function (el) {
+        el.style.top = '';
+        if (getComputedStyle(el).position === 'sticky') {
+          el.style.top = (hdr.offsetHeight + H) + 'px';
+        }
+      });
+    }
+    window.addEventListener('resize', fixSticky);
+    window.addEventListener('load', fixSticky);
+    if (hdr && window.ResizeObserver) new ResizeObserver(fixSticky).observe(hdr);
+    fixSticky();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
