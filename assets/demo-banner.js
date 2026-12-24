@@ -1,10 +1,10 @@
-/* Demo website running banner (English / မြန်မာ / 한국어) */
+/* Sample website running banner (English / မြန်မာ / 한국어) */
 (function () {
   function start() {
     var T = {
-      my: 'ဤသည်မှာ Demo Website ဖြစ်ပါသည် · ကြည့်ရှုရန်အတွက်သာ ဖြစ်ပါသည် (Demo Account)',
-      en: 'This is a demo website · For viewing purposes only (Demo Account)',
-      ko: '이 사이트는 데모 웹사이트입니다 · 둘러보기 전용입니다 (데모 계정)'
+      my: 'လုပ်ငန်းရှင်များအတွက် နမူနာ Website ဖြစ်ပါသည် · သင့်လုပ်ငန်းအတွက်လည်း ဤကဲ့သို့ ဖန်တီးပေးပါသည်',
+      en: 'Sample website for business owners · We can build one like this for your business',
+      ko: '사업자를 위한 샘플 웹사이트입니다 · 사장님의 가게에도 이런 홈페이지를 만들어 드립니다'
     };
     var H = 34;
     var style = document.createElement('style');
