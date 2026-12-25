@@ -5,15 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Shwe Myanmar — Myanmar restaurant demo website in Myanmar, English and Korean.">
 <title>ရွှေမြန်မာ | Shwe Myanmar Restaurant</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shwe Myanmar Online Shop">
+<meta property="og:title" content="Shwe Myanmar Online Shop">
+<meta property="og:description" content="အဝတ်အစား · ကုန်ခြောက် · အစားအသောက် အွန်လိုင်းဆိုင်">
+<meta property="og:url" content="https://onlineshop5.com/">
+<meta property="og:image" content="https://onlineshop5.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://onlineshop5.com/img/share.jpg">
+<link rel="image_src" href="https://onlineshop5.com/img/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/responsive.css">
 </head>
 <body data-page="home">
 <div id="pre"><div class="em"><svg viewBox="0 0 100 100"><path d="M50 6 L58 30 L50 26 L42 30 Z M50 26 V44 M30 56 Q50 30 70 56 M22 70 Q50 40 78 70 M14 84 H86 M20 84 V70 M80 84 V70 M50 44 L64 56 L50 66 L36 56 Z"/></svg><b data-s="brand">ရွှေမြန်မာ</b><small data-s="brandEn">SHWE MYANMAR</small></div></div>
 <div id="pgx"><div class="pgxIn"><b>✦</b><span id="pgxL"></span></div></div>
-<div id="mnav"><button class="x" onclick="mnav.classList.remove('open')">×</button><a href="#journey" data-i="navAbout"></a><a href="#memories" data-i="navMem"></a><a href="#visit" data-i="navVisit"></a><div class="orn"><i>◆</i></div><a class="mfash" href="food.html" onclick="return goPage(event,'food.html','navFood')">🍜 <span data-i="navFood"></span></a><a class="mfash" href="fashion.html" onclick="return goPage(event,'fashion.html','navFashion')">✦ <span data-i="navFashion"></span></a><a class="mfash" href="goods.html" onclick="return goPage(event,'goods.html','navGoods')">🛒 <span data-i="navGoods"></span></a></div>
+<div id="mnav"><button class="x" onclick="mnav.classList.remove('open')">×</button><a href="#journey" data-i="navAbout"></a><a href="#memories" data-i="navMem"></a><a href="#visit" data-i="navVisit"></a><div class="orn"><i>◆</i></div><a class="mfash" href="fashion.html" onclick="return goPage(event,'fashion.html','navFashion')">✦ <span data-i="navFashion"></span></a><a class="mfash" href="goods.html" onclick="return goPage(event,'goods.html','navGoods')">🛒 <span data-i="navGoods"></span></a><a class="mfash" href="food.html" onclick="return goPage(event,'food.html','navFood')">🍜 <span data-i="navFood"></span></a></div>
 <button id="totop" aria-label="Top" onclick="scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg>↑</button>
 <div id="notice"><span id="noticeTx"></span><button onclick="notice.remove()">×</button></div>
 <header id="hdr">
@@ -24,13 +36,13 @@
   </nav>
   <div class="right">
    <select class="lang" id="lang" aria-label="Language"><option value="my">မြန်မာ</option><option value="en">English</option><option value="ko">한국어</option></select>
-   <a class="fashTab caps" href="food.html" onclick="return goPage(event,'food.html','navFood')"><i>🍜</i><em data-i="navFood"></em></a>
    <a class="fashTab caps" href="fashion.html" onclick="return goPage(event,'fashion.html','navFashion')"><i>✦</i><em data-i="navFashion"></em></a>
    <a class="fashTab caps" href="goods.html" onclick="return goPage(event,'goods.html','navGoods')"><i>🛒</i><em data-i="navGoods"></em></a>
+   <a class="fashTab caps" href="food.html" onclick="return goPage(event,'food.html','navFood')"><i>🍜</i><em data-i="navFood"></em></a>
    <button class="burger" aria-label="Menu" onclick="mnav.classList.add('open')">☰</button>
   </div>
  </div>
- <nav class="shopBar" aria-label="Shops"><a class="sb" href="food.html" onclick="return goPage(event,'food.html','navFood')"><span>🍜</span><em data-i="navFood"></em></a><a class="sb" href="fashion.html" onclick="return goPage(event,'fashion.html','navFashion')"><span>✦</span><em data-i="navFashion"></em></a><a class="sb" href="goods.html" onclick="return goPage(event,'goods.html','navGoods')"><span>🛒</span><em data-i="navGoods"></em></a></nav>
+ <nav class="shopBar" aria-label="Shops"><a class="sb" href="fashion.html" onclick="return goPage(event,'fashion.html','navFashion')"><span>✦</span><em data-i="navFashion"></em></a><a class="sb" href="goods.html" onclick="return goPage(event,'goods.html','navGoods')"><span>🛒</span><em data-i="navGoods"></em></a><a class="sb" href="food.html" onclick="return goPage(event,'food.html','navFood')"><span>🍜</span><em data-i="navFood"></em></a></nav>
 </header>
 
 <main id="top">
@@ -98,5 +110,6 @@
 <script src="assets/site.js"></script>
 <script src="assets/visits.js"></script>
 <script src="assets/demo-banner.js"></script>
+<script src="assets/responsive.js"></script>
 </body>
 </html>

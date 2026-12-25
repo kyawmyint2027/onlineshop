@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ရွှေမြန်မာ ကုန်ခြောက်ဆိုင် | SHWE MYANMAR Grocery</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shwe Myanmar Online Shop">
+<meta property="og:title" content="Shwe Myanmar Online Shop">
+<meta property="og:description" content="အဝတ်အစား · ကုန်ခြောက် · အစားအသောက် အွန်လိုင်းဆိုင်">
+<meta property="og:url" content="https://onlineshop5.com/goods.html">
+<meta property="og:image" content="https://onlineshop5.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://onlineshop5.com/img/share.jpg">
+<link rel="image_src" href="https://onlineshop5.com/img/share.jpg">
 <meta name="description" content="Shwe Myanmar Grocery — အသင့်စား ထုပ်ပိုးအစားအစာနှင့် ကုန်ခြောက်ဆိုင်">
 <meta name="theme-color" content="#1a120e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -265,6 +276,7 @@ html:lang(my) .caps,html:lang(my) .col small,html:lang(my) .opt label{letter-spa
 .grocery footer small{display:block;margin-top:10px;font-size:.72rem}
 @media(max-width:600px){.grocery .heroTx{padding:150px 0 30px}.grocery .tabs{top:116px}}
 </style>
+<link rel="stylesheet" href="assets/responsive.css">
 </head>
 <body class="grocery">
 <div id="pgx"><div class="pgxIn"><b>✦</b><span data-i="brandShop"></span></div></div>
@@ -275,11 +287,12 @@ html:lang(my) .caps,html:lang(my) .col small,html:lang(my) .opt label{letter-spa
   <a class="brand" href="#top"><b>ရွှေမြန်မာ</b><small>SHWE GROCERY</small></a>
   <div class="right">
    <select class="lang" id="lang" aria-label="Language"><option value="my">မြန်မာ</option><option value="en">English</option><option value="ko">한국어</option></select>
+   <a class="foodTab" href="fashion.html" onclick="return goTo(event,'fashion.html')" aria-label="Fashion"><span>✦</span><em data-i="fashShop"></em></a>
    <a class="foodTab" href="food.html" onclick="return goTo(event,'food.html')" aria-label="Food Store"><span>🍜</span><em data-i="foodShop"></em></a>
    <button class="cartBtn" id="cartBtn" aria-label="Cart" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="n" id="cartN">0</span></button>
   </div>
  </div>
- <nav class="shopBar" aria-label="Shops"><a class="sb" href="food.html" onclick="return goTo(event,'food.html')"><span>🍜</span><em data-i="foodShop"></em></a><a class="sb" href="fashion.html" onclick="return goTo(event,'fashion.html')"><span>✦</span><em data-i="fashShop"></em></a><a class="sb on" href="#top"><span>🛒</span><em data-i="grocShop"></em></a></nav>
+ <nav class="shopBar" aria-label="Shops"><a class="sb" href="fashion.html" onclick="return goTo(event,'fashion.html')"><span>✦</span><em data-i="fashShop"></em></a><a class="sb on" href="#top"><span>🛒</span><em data-i="grocShop"></em></a><a class="sb" href="food.html" onclick="return goTo(event,'food.html')"><span>🍜</span><em data-i="foodShop"></em></a></nav>
 </header>
 
 <div class="hero" id="top"><div class="wrap"><div class="heroTx">
@@ -486,5 +499,6 @@ setLang(lang);
 </script>
 <script src="assets/visits.js"></script>
 <script src="assets/demo-banner.js"></script>
+<script src="assets/responsive.js"></script>
 </body>
 </html>
