@@ -276,7 +276,11 @@ html:lang(my) .caps,html:lang(my) .col small,html:lang(my) .opt label{letter-spa
 .depts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
 .depts button{flex:1 1 140px;max-width:240px;min-height:50px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold2);font-weight:600;cursor:pointer}
 .depts button.on{background:var(--gold);color:var(--bg)}
-.kg{display:flex;gap:8px}.kg .sz{flex:1;height:36px}
+.step{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.step button{width:44px;height:42px;border:0;background:var(--bg3);color:var(--gold2);font-size:1.35rem;cursor:pointer;touch-action:manipulation}
+.step button:active{background:var(--gold);color:var(--bg)}
+.step span{font-weight:600;font-size:.9rem;text-align:center;flex:1;white-space:nowrap}
+.grocery .it .qty span{min-width:58px;text-align:center}
 .grocery #shop{scroll-margin-top:90px}
 .grocery footer small{display:block;margin-top:10px;font-size:.72rem}
 @media(max-width:600px){.grocery .heroTx{padding:150px 0 30px}.grocery .tabs{top:116px}}
@@ -426,9 +430,9 @@ ko:{brandShop:"쉐 미얀마 패션",backFood:"쉐 미얀마",foodShop:"레스�
 
 const OVER={"my": {"brandShop": "ရွှေမြန်မာ ကုန်ခြောက်", "grocShop": "ကုန်ခြောက်ဆိုင်", "heroEyebrow": "Ready-made & Grocery", "heroTitle": "ကုန်ခြောက်ဆိုင်", "heroDesc": "အသင့်စား ထုပ်ပိုးအစားအစာ၊ ခေါက်ဆွဲခြောက်၊ ကွာစေ့၊ မုန့်မျိုးစုံကို အိမ်အရောက် ပို့ပေးပါတယ်။", "shopTitle": "ထုပ်ပိုးပစ္စည်းများ", "shopDesc": "လိုချင်တာကို ခြင်းထဲထည့်ပြီး မှာယူလိုက်ပါ။ ဓာတ်ပုံနဲ့ ဈေးနှုန်းများသည် နမူနာသာ ဖြစ်ပါသည်။", "cat_all": "အားလုံး", "cat_noodle": "ခေါက်ဆွဲခြောက်", "cat_seed": "ကွာစေ့ / မြေပဲ", "cat_snack": "မုန့်", "cat_drink": "အချိုရည် / ကော်ဖီ", "cat_cook": "ဟင်းချက်ကုန်ခြောက်"}, "en": {"brandShop": "Shwe Myanmar Grocery", "grocShop": "Grocery", "heroEyebrow": "Ready-made & Grocery", "heroTitle": "Grocery Store", "heroDesc": "Packaged foods, instant noodles, seeds and snacks delivered to your door.", "shopTitle": "Packaged Goods", "shopDesc": "Add what you like to your bag and order. Photos and prices are samples.", "cat_all": "All", "cat_noodle": "Noodles", "cat_seed": "Seeds & Nuts", "cat_snack": "Snacks", "cat_drink": "Drinks & Coffee", "cat_cook": "Pantry"}, "ko": {"brandShop": "쉐 미얀마 식료품", "grocShop": "식료품점", "heroEyebrow": "Ready-made & Grocery", "heroTitle": "식료품점", "heroDesc": "포장 식품, 라면, 씨앗류와 간식을 집까지 배송해 드립니다.", "shopTitle": "포장 상품", "shopDesc": "원하는 상품을 담아 주문하세요. 사진과 가격은 샘플입니다.", "cat_all": "전체", "cat_noodle": "면류", "cat_seed": "씨앗·견과", "cat_snack": "과자", "cat_drink": "음료·커피", "cat_cook": "요리 재료"}};
 for(const l in OVER)Object.assign(T[l],OVER[l]);
-Object.assign(T.my,{deptDry:"ကုန်ခြောက်",deptMeat:"အသားငါးဆိုင်",meatTitle:"အသားငါး ထုပ်ပိုးပြီးသား",meatDesc:"ကီလိုရွေးပြီး ခြင်းထဲ ထည့်ပါ။ ဓာတ်ပုံနဲ့ ဈေးနှုန်းများသည် နမူနာသာ ဖြစ်ပါသည်။",cat_chicken:"ကြက်သား",cat_pork:"ဝက်သား",cat_beef:"အမဲသား",cat_fish:"ငါး",cat_sea:"ပင်လယ်စာ",kg:"ကီလို"});
-Object.assign(T.en,{deptDry:"Grocery",deptMeat:"Meat & Fish",meatTitle:"Packed Meat & Fish",meatDesc:"Choose the weight, then add to your bag. Photos and prices are samples.",cat_chicken:"Chicken",cat_pork:"Pork",cat_beef:"Beef",cat_fish:"Fish",cat_sea:"Seafood",kg:"kg"});
-Object.assign(T.ko,{deptDry:"식료품",deptMeat:"정육·수산",meatTitle:"포장 정육·수산",meatDesc:"중량을 고른 뒤 장바구니에 담으세요. 사진과 가격은 샘플입니다.",cat_chicken:"닭고기",cat_pork:"돼지고기",cat_beef:"소고기",cat_fish:"생선",cat_sea:"해산물",kg:"kg"});
+Object.assign(T.my,{deptDry:"ကုန်ခြောက်",deptMeat:"အသားငါးဆိုင်",meatTitle:"အသားငါး ထုပ်ပိုးပြီးသား",meatDesc:"+ ခလုတ်နဲ့ ကီလိုရွေးပြီး ခြင်းထဲ ထည့်ပါ။ ဓာတ်ပုံနဲ့ ဈေးနှုန်းများသည် နမူနာသာ ဖြစ်ပါသည်။",cat_chicken:"ကြက်သား",cat_pork:"ဝက်သား",cat_beef:"အမဲသား",cat_fish:"ငါး",cat_sea:"ပင်လယ်စာ",kg:"ကီလို",pack:"ထုပ်",pc:"ခု"});
+Object.assign(T.en,{deptDry:"Grocery",deptMeat:"Meat & Fish",meatTitle:"Packed Meat & Fish",meatDesc:"Set the weight with +, then add to your bag. Photos and prices are samples.",cat_chicken:"Chicken",cat_pork:"Pork",cat_beef:"Beef",cat_fish:"Fish",cat_sea:"Seafood",kg:"kg",pack:"pack",pc:"pc"});
+Object.assign(T.ko,{deptDry:"식료품",deptMeat:"정육·수산",meatTitle:"포장 정육·수산",meatDesc:"중량을 고른 뒤 장바구니에 담으세요. 사진과 가격은 샘플입니다.",cat_chicken:"닭고기",cat_pork:"돼지고기",cat_beef:"소고기",cat_fish:"생선",cat_sea:"해산물",kg:"kg",pack:"봉",pc:"개"});
 
 const $=s=>document.querySelector(s);
 let lang=localStorage.getItem("sm_lang")||"my"; if(!T[lang])lang="my";
@@ -439,8 +443,12 @@ const t=(k,v={})=>(T[lang][k]??T.en[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
 const money=n=>CURRENCY+Math.round(n).toLocaleString("en-US");
 const DEPT={dry:["all","noodle","seed","snack","drink","cook"],meat:["all","chicken","pork","beef","fish","sea"]};
 let dept=location.hash==="#meat"?"meat":"dry";
-const pickKg={}; // meat id => 1 or 2
-const unit=(p,kg)=>kg===2?p.price2:p.price;
+const pickQty={}; // id => packs (grocery) or kg (meat)
+/* meat: every 2 kg is charged at price2 */
+const cost=(p,n)=>p.dept==="meat"?Math.floor(n/2)*p.price2+(n%2)*p.price:p.price*n;
+const uom=p=>t(p.dept==="meat"?"kg":["drink","cook"].includes(p.cat)?"pc":"pack");
+/* carts saved by the earlier 1kg / 2kg version */
+cart=cart.reduce((out,l)=>{const q=l.qty*(l.kg||1),e=out.find(o=>o.id===l.id);if(e)e.qty+=q;else out.push({id:l.id,qty:q});return out},[]);
 const P=id=>PRODUCTS.find(p=>p.id===id);
 const nm=p=>p.name[lang]||p.name.en;
 
@@ -460,34 +468,36 @@ document.querySelectorAll("#depts button").forEach(b=>b.onclick=()=>{dept=b.data
 
 function renderGrid(anim){
  const list=PRODUCTS.filter(p=>(p.dept||"dry")===dept&&(cat==="all"||p.cat===cat));
- $("#grid").innerHTML=list.map((p,i)=>{const meat=p.dept==="meat",kg=pickKg[p.id]||1;
+ $("#grid").innerHTML=list.map((p,i)=>{const n=pickQty[p.id]||1;
   return `<article class="card" style="animation-delay:${anim?Math.min(i,12)*50:0}ms${anim?"":";animation-duration:0s"}">
    <div class="pic"><img src="${src(p)}" alt="${nm(p)}" loading="lazy"></div>
    <div class="info"><h3>${nm(p)}</h3>
-    ${meat?`<div class="kg">${[1,2].map(k=>`<button type="button" class="sz${kg===k?" on":""}" onclick="setKg('${p.id}',${k})">${k} ${t("kg")}</button>`).join("")}</div>`:""}
-    <div class="price">${money(meat?unit(p,kg):p.price)}</div>
+    <div class="price" id="pr-${p.id}">${money(cost(p,n))}</div>
+    <div class="step"><button type="button" onclick="setQty('${p.id}',-1)" aria-label="-">−</button><span id="n-${p.id}">${n} ${uom(p)}</span><button type="button" onclick="setQty('${p.id}',1)" aria-label="+">+</button></div>
     <button class="add" id="add-${p.id}" onclick="addToCart('${p.id}')">${t("addCart")}</button></div></article>`}).join("");
 }
-function setKg(id,k){pickKg[id]=k;renderGrid(false);}
+function setQty(id,d){const p=P(id),n=Math.max(1,Math.min(99,(pickQty[id]||1)+d));pickQty[id]=n;
+ $("#n-"+id).textContent=n+" "+uom(p);$("#pr-"+id).textContent=money(cost(p,n));}
 
 /* cart */
 function save(){localStorage.setItem("sg_cart",JSON.stringify(cart));}
-function addToCart(id){const p=P(id),kg=p.dept==="meat"?(pickKg[id]||1):0,ex=cart.find(x=>x.id===id&&(x.kg||0)===kg);
- if(ex)ex.qty=Math.min(99,ex.qty+1);else cart.push({id,kg,qty:1});
- save();renderCart();toast(t("toastAdd",{x:label({id,kg})}));
+function addToCart(id){const p=P(id),n=pickQty[id]||1,ex=cart.find(x=>x.id===id);
+ if(ex)ex.qty=Math.min(99,ex.qty+n);else cart.push({id,qty:n});
+ save();renderCart();toast(t("toastAdd",{x:nm(p)+" "+n+" "+uom(p)}));
+ pickQty[id]=1;$("#n-"+id).textContent="1 "+uom(p);$("#pr-"+id).textContent=money(cost(p,1));
  const b=$("#add-"+id);b.classList.add("ok");b.textContent=t("added");setTimeout(()=>{b.classList.remove("ok");b.textContent=t("addCart")},1300);
  const cb=$("#cartBtn");cb.classList.remove("bump");void cb.offsetWidth;cb.classList.add("bump");}
-const label=x=>nm(P(x.id))+(x.kg?` (${x.kg} ${t("kg")})`:"");
-const lineUnit=x=>unit(P(x.id),x.kg);
-function sums(){const sub=cart.reduce((a,x)=>a+lineUnit(x)*x.qty,0);const del=!sub||sub>=FREE_DELIVERY_FROM?0:DELIVERY_FEE;return{sub,del,tot:sub+del};}
+const label=x=>nm(P(x.id));
+const lineCost=x=>cost(P(x.id),x.qty);
+function sums(){const sub=cart.reduce((a,x)=>a+lineCost(x),0);const del=!sub||sub>=FREE_DELIVERY_FROM?0:DELIVERY_FEE;return{sub,del,tot:sub+del};}
 function renderCart(){
  const n=cart.reduce((a,x)=>a+x.qty,0);$("#cartN").textContent=n;$("#cartN").classList.toggle("on",n>0);
  if(!cart.length){$("#items").innerHTML=`<div class="cempty"><b>◇</b>${t("cartEmpty")}</div>`;$("#df").hidden=true;return;}
  $("#df").hidden=false;
  $("#items").innerHTML=cart.map((x,i)=>{const p=P(x.id);return `<div class="it"><img src="${src(p)}" alt="">
-  <div><h4>${label(x)}</h4><div class="meta">${money(lineUnit(x))}</div>
-   <div class="qty"><button onclick="chQty(${i},-1)" aria-label="-">−</button><span>${x.qty}</span><button onclick="chQty(${i},1)" aria-label="+">+</button></div></div>
-  <div class="r"><b>${money(lineUnit(x)*x.qty)}</b><button class="rm" onclick="rmItem(${i})">${t("remove")}</button></div></div>`}).join("");
+  <div><h4>${label(x)}</h4><div class="meta">${money(P(x.id).price)} / 1 ${uom(P(x.id))}</div>
+   <div class="qty"><button onclick="chQty(${i},-1)" aria-label="-">−</button><span>${x.qty} ${uom(P(x.id))}</span><button onclick="chQty(${i},1)" aria-label="+">+</button></div></div>
+  <div class="r"><b>${money(lineCost(x))}</b><button class="rm" onclick="rmItem(${i})">${t("remove")}</button></div></div>`}).join("");
  const s=sums();$("#sub").textContent=money(s.sub);$("#del").textContent=s.del?money(s.del):t("free");$("#tot").textContent=money(s.tot);}
 function chQty(i,d){const x=cart[i],q=x.qty+d;if(q<1)return rmItem(i);x.qty=Math.min(99,q);save();renderCart();}
 function rmItem(i){cart.splice(i,1);save();renderCart();}
@@ -497,7 +507,7 @@ function closeAll(){closeCart();closeCo();}
 
 /* checkout */
 function openCo(){if(!cart.length)return;const s=sums();
- $("#coSum").innerHTML=cart.map(x=>{const p=P(x.id);return `<div><span>${label(x)} × ${x.qty}</span><span>${money(lineUnit(x)*x.qty)}</span></div>`}).join("")+`<div><span>${t("delivery")}</span><span>${s.del?money(s.del):t("free")}</span></div><div class="t"><span>${t("total")}</span><b>${money(s.tot)}</b></div>`;
+ $("#coSum").innerHTML=cart.map(x=>{const p=P(x.id);return `<div><span>${label(x)} × ${x.qty} ${uom(P(x.id))}</span><span>${money(lineCost(x))}</span></div>`}).join("")+`<div><span>${t("delivery")}</span><span>${s.del?money(s.del):t("free")}</span></div><div class="t"><span>${t("total")}</span><b>${money(s.tot)}</b></div>`;
  $("#coForm").hidden=false;$("#coDone").hidden=true;$("#coErr").textContent="";
  closeCart();$("#co").classList.add("on");document.body.classList.add("lock");}
 function closeCo(){$("#co").classList.remove("on");document.body.classList.remove("lock");}
@@ -508,7 +518,7 @@ async function submitOrder(e){e.preventDefault();const f=e.target,v=k=>f[k].valu
  if(!slipData){$("#coErr").textContent=t("errSlip");return;}
  const s=sums(),id="SG"+Date.now().toString().slice(-9);
  const order={action:"goodsOrder",orderId:id,name:v("name"),phone:v("phone"),address:v("address"),note:v("note"),
-  items:cart.map(x=>({id:x.id,name:P(x.id).name.en,kg:x.kg||undefined,qty:x.qty,price:lineUnit(x)})),
+  items:cart.map(x=>({id:x.id,name:P(x.id).name.en,unit:P(x.id).dept==="meat"?"kg":"pc",qty:x.qty,price:P(x.id).price,amount:lineCost(x)})),
   subtotal:s.sub,delivery:s.del,total:s.tot,slip:slipData,lang};
  const b=$("#coBtn");b.disabled=true;b.innerHTML='<span class="spin"></span>';$("#coErr").textContent="";
  try{
