@@ -615,3 +615,7 @@ html:lang(my) .hubCta .eyebrow{letter-spacing:.02em;text-transform:none;font-siz
  header .nav{height:62px}header .fashTab{display:none}
  section[id],#btabs{scroll-margin-top:118px}
 }
+
+/* three shop buttons on the home header: icons only where space is tight */
+@media(min-width:601px) and (max-width:1180px){body[data-page=home] header .fashTab em{display:none}body[data-page=home] header .fashTab i{display:inline;font-size:1rem}body[data-page=home] header .fashTab{padding:7px 11px}}
+@media(min-width:601px) and (max-width:720px){body[data-page=food] header .fashTab em{display:none}body[data-page=food] header .fashTab i{display:inline;font-size:1rem}body[data-page=food] header .fashTab{padding:7px 10px}}
