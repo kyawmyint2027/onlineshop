@@ -1,7 +1,7 @@
 /* phone / tablet / computer fixes shared by every page */
 header .brand b,header .brand small,header .homeBack .hb{white-space:nowrap}
 header#hdr{transition:transform .3s ease,background .4s,border-color .4s,box-shadow .4s}
-body.barhide header#hdr{transform:translateY(-100%)}
+body.barhide header#hdr{transform:translateY(calc(-100% - 40px));box-shadow:none}
 body.barhide #tabs{top:34px!important}
 #tabs.stuck{transition:opacity .25s,transform .3s ease,visibility .3s}
 body.barhide #tabs.stuck{opacity:0;transform:translateY(-100%);visibility:hidden;pointer-events:none}
